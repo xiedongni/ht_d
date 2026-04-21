@@ -1,0 +1,165 @@
+openapi: 3.0.3
+info:
+  title: Policy800 Diversity Frontend API
+  version: 1.0.0
+  description: |
+    策略800多样性评估前端消费接口规范（基于静态JSON/CSV文件）。
+servers:
+  - url: /api/policy800
+paths:
+  /quantitative/tests:
+    get:
+      summary: 获取总体定量检验结果
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuantitativeTests'
+  /quantitative/policies:
+    get:
+      summary: 获取策略汇总表
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PolicyRow'
+  /heatmap/{method}:
+    get:
+      summary: 获取聚类方法热力图数据
+      parameters:
+        - in: path
+          name: method
+          required: true
+          schema:
+            type: string
+            enum: [kmeans, gmm, agglomerative, spectral]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HeatmapPayload'
+  /scatter/episodes:
+    get:
+      summary: 获取回合级散点图数据
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScatterEpisode'
+  /scatter/centroids:
+    get:
+      summary: 获取策略质心散点数据
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PolicyCentroid'
+  /quadrants/policies:
+    get:
+      summary: 获取策略象限结果
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuadrantPolicy'
+  /quadrants/success-vs-length:
+    get:
+      summary: 获取成功率-回合长度象限边界与点位
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /trajectories/index:
+    get:
+      summary: 获取轨迹索引
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrajectoryIndex'
+components:
+  schemas:
+    QuantitativeTests:
+      type: object
+      properties:
+        kruskal:
+          type: object
+          additionalProperties: true
+        chi_square:
+          type: object
+          additionalProperties: true
+        pairwise:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    PolicyRow:
+      type: object
+      properties:
+        policy: {type: string}
+        win_rate: {type: number}
+        mean_episode_length: {type: number}
+        mean_reward: {type: number}
+        cluster_main: {type: string}
+    HeatmapPayload:
+      type: object
+      properties:
+        x_labels:
+          type: array
+          items: {type: string}
+        y_labels:
+          type: array
+          items: {type: string}
+        values:
+          type: array
+          items:
+            type: array
+            items: {type: number}
+    ScatterEpisode:
+      type: object
+      additionalProperties: true
+    PolicyCentroid:
+      type: object
+      additionalProperties: true
+    QuadrantPolicy:
+      type: object
+      properties:
+        policy: {type: string}
+        quadrant: {type: string}
+        x: {type: number}
+        y: {type: number}
+    TrajectoryIndex:
+      type: object
+      properties:
+        base_path: {type: string}
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true

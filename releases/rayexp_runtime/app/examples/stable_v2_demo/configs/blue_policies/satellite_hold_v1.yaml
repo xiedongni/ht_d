@@ -1,0 +1,10 @@
+name: satellite_hold_v1
+export_name: satellite_hold_v1
+
+blue_policy:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteHoldImpulsePolicy
+  inference_only: true

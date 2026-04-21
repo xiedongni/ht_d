@@ -1,0 +1,9 @@
+name: train_eval_satellite_http_quick_smoke
+
+experiment:
+  task: train_and_evaluate
+  environment: satellite_1v1_http_quick_hybrid_smoke_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_satellite_http_quick_smoke
+  storage: local_default
+  blue_policy: satellite_greedy_impulse_v1

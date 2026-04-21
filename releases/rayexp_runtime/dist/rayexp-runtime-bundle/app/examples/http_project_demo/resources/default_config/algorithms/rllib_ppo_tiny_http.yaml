@@ -1,0 +1,11 @@
+name: rllib_ppo_tiny_http
+
+training:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: PPO
+  total_timesteps: 16
+  checkpoint_dir: ./outputs/checkpoints
+
+run:
+  max_steps: 1

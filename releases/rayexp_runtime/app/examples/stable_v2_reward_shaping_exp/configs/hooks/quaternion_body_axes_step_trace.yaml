@@ -1,0 +1,12 @@
+name: quaternion_body_axes_step_trace
+export_name: quaternion_body_axes_step_trace
+
+evaluation:
+  step_trace:
+    enabled: true
+    include_info: true
+    hooks:
+      - name: quat_to_axes
+        executor:
+          module: src.hooks.step_trace_hooks
+          name: quaternion_body_axes_hook

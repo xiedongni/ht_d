@@ -1,0 +1,31 @@
+name: simulation_http_project_demo_satellite_sensor_only_sparse
+slot: simulation
+replaceable: true
+title: 卫星 Sensor-Only 稀疏仿真模板
+description: 用于 sensor-only 稀疏奖励训练的卫星仿真模板。
+tags: [project, simulation, satellite, sensor_only]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  simulation_backend:
+    module: src.envs.satellite_backends
+    class: OrbitalMechanicsSimulationBackend
+  action_mode: thruster_control
+  observation_mode: sensor_only
+  initial_state_mode: random
+  random_seed: 20260408
+  random_red_distance_range: [0.0, 40.0]
+  random_blue_distance_range: [950.0, 1100.0]
+  random_red_speed_range: [0.0, 0.002]
+  random_blue_speed_range: [0.0, 0.005]
+  random_pair_distance_range: [950.0, 1100.0]
+  max_episode_steps: 24
+  dt: 10.0
+  R_cap: 900.0
+  capture_bonus: 1.0
+  capture_requires_visibility: false
+  capture_relative_speed_threshold: 8.0
+  propagation_backend: sequential
+  propagation_workers: 1
+schema:
+  type: object
+  additional_properties: true

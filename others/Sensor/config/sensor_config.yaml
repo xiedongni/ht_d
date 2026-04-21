@@ -1,0 +1,13 @@
+# 敏感器配置文件
+sensor:
+  fov_deg: 60.0                # 相机视场半锥角（度）
+  enable_sun: true             # 是否启用太阳干扰检查，如果为false，sun_avoid_deg 和 sun_radius_deg 将被忽略（这两个参数也可不设置）
+  sun_avoid_deg: 20.0          # 太阳规避角（度）
+  sun_radius_deg: 0.25         # 太阳视半径（度）
+  enable_noise: true           # 是否启用测量噪声，如果为false，angle_noise_std_deg、range_noise_fixed 和 range_noise_relative 将被忽略（这三个参数也可不设置）
+  angle_noise_std_deg: 0.1     # 角度噪声标准差（度）
+  range_noise_fixed: 1.0       # 距离噪声固定部分标准差（米）
+  range_noise_relative: 0.001  # 距离噪声相对部分标准差（比例，0.001 表示 0.1%）
+  noise_seed: 42               # 随机数种子（用于噪声可重复性）
+  cam_axis_body: [0, 0, 1]     # 相机光轴在本体系中的方向向量
+  cam_position_body: [0, 0, 2] # 相机光心在本体系中的位置（米）

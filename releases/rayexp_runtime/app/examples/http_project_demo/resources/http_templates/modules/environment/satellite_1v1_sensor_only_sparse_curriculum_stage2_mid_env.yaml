@@ -1,0 +1,31 @@
+name: env_http_project_demo_satellite_sensor_only_sparse_curriculum_stage2_mid
+slot: environment
+replaceable: true
+title: 卫星 Sensor-Only Curriculum Stage2 环境模板
+description: 课程学习中期难度的 sensor-only 卫星环境模板。
+tags: [project, environment, satellite, sensor_only, curriculum]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  simulation_ref: satellite_1v1_sensor_only_sparse_curriculum_stage2_mid_simulation
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.envs.ob_gym_multi_satellite]
+    class:
+      type: string
+      enum: [MultiAgentOrbitalSatelliteGraphEnv]
+    training_agent_key:
+      type: string
+    multi_agent_env:
+      type: boolean
+    use_compute_graph_proxy:
+      type: boolean
+    simulation_ref:
+      type: string

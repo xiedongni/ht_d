@@ -1,0 +1,30 @@
+{
+  "training": {
+    "total_timesteps": 32768,
+    "learning_rate": 7.314791453839064e-05,
+    "ent_coef": 1.8559980846490597e-04,
+    "entropy_coeff_schedule": [
+      [0, 1.8559980846490597e-04],
+      [16384, 2.2337537071469844e-05],
+      [32768, 0.0]
+    ],
+    "n_eval_episodes": 12,
+    "best_checkpoint_metric": "win_rate",
+    "best_checkpoint_mode": "max",
+    "best_checkpoint_eval_interval": 1,
+    "best_checkpoint_num_episodes": 12,
+    "restore_best_checkpoint_after_training": true
+  },
+  "evaluation": {
+    "num_episodes": 12
+  },
+  "environment": {
+    "reward_scale": 0.02216968971838151,
+    "capture_bonus": 92.4756431632238,
+    "timeout_penalty": 25.916701118526944,
+    "step_penalty": 0.014561457009902096,
+    "red_guidance_reward_weight": 1.223705789444759,
+    "capture_requires_visibility": false,
+    "capture_relative_speed_threshold": 7.9529140491285855
+  }
+}

@@ -1,0 +1,12 @@
+name: satellite_greedy_impulse_v1
+export_name: satellite_greedy_impulse_v1
+
+blue_policy:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteGreedyImpulsePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0

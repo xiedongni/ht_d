@@ -1,0 +1,41 @@
+name: reward_study_sparse
+
+experiment:
+  task: train_and_evaluate
+  environment: satellite_1v1_reward_study_sparse_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_satellite_step_trace_demo
+  storage: local_default
+  blue_policy: satellite_greedy_impulse_v1
+  training:
+    total_timesteps: 24576
+    learning_rate: 5.0e-05
+    n_steps: 64
+    batch_size: 512
+    n_epochs: 4
+    n_eval_episodes: 24
+    seed: 20260407
+    evaluation_seed: 20261407
+    best_checkpoint_metric: mean_reward
+    best_checkpoint_eval_interval: 4
+    best_checkpoint_num_episodes: 8
+    restore_best_checkpoint_after_training: true
+    tensorboard_log: false
+    rllib:
+      num_env_runners: 1
+      num_envs_per_env_runner: 1
+      num_cpus_per_env_runner: 1
+      train_batch_size: 512
+      minibatch_size: 256
+      rollout_fragment_length: 64
+  evaluation:
+    num_episodes: 24
+  logging:
+    tensorboard_export:
+      enabled: false
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process

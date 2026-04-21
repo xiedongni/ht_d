@@ -1,0 +1,38 @@
+{
+  "name": "train_sync",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/train",
+        "json": {
+          "template": "../templates/payloads/tiny_train_base.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/train_sync/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/train_sync/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.result.train_success": true
+        },
+        "exists": [
+          "data.result.checkpoint_path"
+        ]
+      },
+      "capture": {
+        "model_path": "data.result.checkpoint_path"
+      }
+    },
+    {
+      "action": "assert_path_exists",
+      "path": "{{ model_path }}"
+    }
+  ]
+}

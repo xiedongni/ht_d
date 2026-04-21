@@ -1,0 +1,80 @@
+{
+  "name": "files_list_paths",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/files/list",
+        "json": {
+          "path": "{{ browse_root }}",
+          "include_hidden": false
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.resolvedPath": "{{ browse_root }}",
+          "data.pathKind": "local_path",
+          "data.isDirectory": true
+        },
+        "text_contains": [
+          "subdir",
+          "example.txt"
+        ]
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/files/list",
+        "json": {
+          "path": "{{ browse_root_uri }}"
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.pathKind": "file_url"
+        },
+        "text_contains": [
+          "example.txt"
+        ]
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/files/list",
+        "json": {
+          "path": "{{ network_browse_root }}"
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.pathKind": "network_path"
+        },
+        "text_contains": [
+          "subdir"
+        ]
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/files/list",
+        "json": {}
+      },
+      "expect": {
+        "status_code": 400,
+        "json_equals": {
+          "detail.type": "validation_error"
+        }
+      }
+    }
+  ]
+}

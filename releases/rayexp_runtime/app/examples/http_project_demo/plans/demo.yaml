@@ -1,0 +1,17 @@
+name: http_demo_plan
+
+plan:
+  execution:
+    mode: sequential
+    fail_fast: true
+    poll_interval_s: 5
+
+  steps:
+    - id: tiny_train
+      name: Tiny HTTP Train
+      experiment_ref: experiments/train_tiny_http.yaml
+      outputs:
+        checkpoint_path: ${result.checkpoint_path}
+
+  outputs:
+    checkpoint_path: ${steps.tiny_train.outputs.checkpoint_path}

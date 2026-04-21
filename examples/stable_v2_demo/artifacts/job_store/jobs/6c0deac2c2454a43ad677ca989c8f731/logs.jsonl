@@ -1,0 +1,5 @@
+{"message": "job accepted", "stage": "submit", "time": "2026-04-10T05:04:08.725568+00:00"}
+{"message": "job startup queued", "stage": "queue", "time": "2026-04-10T05:04:08.731255+00:00"}
+{"message": "creating managed job actor", "stage": "queue", "time": "2026-04-10T05:04:08.731683+00:00"}
+{"message": "managed job actor submitted to Ray scheduler", "stage": "queue", "time": "2026-04-10T05:04:08.749064+00:00"}
+{"extra": {"message": "The actor died unexpectedly before finishing this task.\n\tclass_name: ManagedJobActor\n\tactor_id: eafbe8e83375818388d3295b01000000\n\tpid: 2492413\n\tnamespace: f84dd29b-5f60-40bc-b2ab-c8c58cbd9792\n\tip: 172.17.0.2\nThe actor is dead because its owner has died. Owner Id: d40675d4cecaa9c64c2595b0d153e37ec3204b60960a694ac8a43b11 Owner Ip address: 172.17.0.2 Owner worker exit type: SYSTEM_ERROR Worker exit detail: Owner's node has crashed.\nThe actor never ran - it was cancelled before it started running.", "type": "ActorDiedError"}, "message": "failed to start managed job actor", "stage": "error", "time": "2026-04-10T05:04:09.316937+00:00"}

@@ -1,0 +1,75 @@
+name: storage_http_file_server
+slot: storage
+replaceable: false
+title: HTTP 文件服务存储模板
+description: 用于描述 HTTP file server 后端下的存储配置、下载缓存和资源路径约束。这是固定模块，不参与可插拔替换。
+tags: [module, storage, http_file_server]
+tasks: [train, evaluate, run, train_and_evaluate]
+config_fragment:
+  enabled: true
+  backend: http_file_server
+  root_dir: demo/rayrl/run-001
+  local_cache_dir: /tmp/rayrl-http-storage/run-001
+  file_server:
+    base_url: http://127.0.0.1:8088
+schema:
+  type: object
+  fields:
+    enabled:
+      type: boolean
+    backend:
+      type: string
+      enum: [http_file_server, http, file_server_http]
+    root_dir:
+      type: string
+      description: 文件服务内部远端相对目录。
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    remote_root_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    local_cache_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    staging_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    file_server:
+      type: object
+      fields:
+        base_url:
+          type: string
+    inputs:
+      type: array
+      description: 可选的资源输入声明。用于描述模型、workspace、模板文件等外部依赖。
+      items:
+        type: object
+        fields:
+          key:
+            type: string
+          paths:
+            type: array
+            items:
+              type: string
+              path_spec:
+                path_kind: either
+                cardinality: one
+          cardinality:
+            type: string
+            enum: [one, many]
+          expected_kind:
+            type: string
+            enum: [file, directory, either]
+          required:
+            type: boolean
+          allow_http_url:
+            type: boolean
+          description:
+            type: string

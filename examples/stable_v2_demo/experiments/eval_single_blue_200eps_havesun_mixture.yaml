@@ -1,0 +1,31 @@
+name: eval_single_blue_200eps_havesun_mixture
+
+experiment:
+  task: evaluate
+  environment: default_satellite_env_have_sun
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_sensor_only_sparse_lstm
+  storage: minio_remote_242
+  blue_policy: satellite_greedy_tangential_mixture_v1
+  model_path: http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train_and_evaluate-85178fe6d834/train_and_evaluate/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T134140Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=0206f6ad71e45746be4f4b68bb5bd492ebdbc02cc339e7eb099a410f74d4b817
+  evaluation:
+    num_episodes: 200
+    output_dir: ./outputs/evaluation_single_blue_200eps_havesun_mixture
+    step_trace:
+      enabled: true
+  logging:
+    tensorboard_export:
+      enabled: true
+      include_training_history: true
+      include_evaluation_results: true
+      include_evaluation_metrics: true
+      include_episode_rewards: true
+      include_episode_lengths: true
+      include_episode_successes: true
+      include_text_logs: true
+      max_episode_points: 200
+  parallelism:
+    experiment_parallelism: 1
+    evaluation_parallelism:
+      mode: threads
+      num_workers: 4

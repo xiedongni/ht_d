@@ -1,0 +1,8 @@
+name: mul_env_satellite
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+simulation_ref: mul_env_satellite

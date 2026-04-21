@@ -1,0 +1,115 @@
+{
+  "name": "nfs_and_admin",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/files/nfs-mounts"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.count": "{{ expected_nfs_mount_count }}"
+        }
+      }
+    },
+    {
+      "when": "{{ expect_mock_nfs_details }}",
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/files/nfs-mounts"
+      },
+      "expect": {
+        "status_code": 200,
+        "text_contains": [
+          "{{ mock_nfs_mount_point }}",
+          "{{ mock_nfs_server }}"
+        ]
+      }
+    },
+    {
+      "when": "{{ enable_nfs_mutation_tests }}",
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/files/mount-nfs",
+        "json": {
+          "server": "{{ mock_nfs_server }}",
+          "export_path": "{{ mock_nfs_export_path }}",
+          "mount_point": "{{ mock_nfs_mount_point }}",
+          "port": 2050,
+          "options": [
+            "rw"
+          ]
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.mounted": true,
+          "data.mountPoint": "{{ mock_nfs_mount_point }}"
+        }
+      }
+    },
+    {
+      "when": "{{ enable_nfs_mutation_tests }}",
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/files/unmount-nfs",
+        "json": {
+          "mount_point": "{{ mock_nfs_mount_point }}",
+          "lazy": true,
+          "force": false
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.unmounted": true,
+          "data.mountPoint": "{{ mock_nfs_mount_point }}",
+          "data.lazy": true
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/admin/reset-job-manager",
+        "json": {
+          "ray_address": "{{ mock_ray_address }}"
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.name": "rayrl_job_manager",
+          "data.namespace": "rayrl_service",
+          "data.ray_address": "{{ mock_ray_address }}"
+        }
+      }
+    },
+    {
+      "when": "{{ using_embedded_service }}",
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/admin/reset-job-manager",
+        "json": {
+          "ray_address": "{{ mock_ray_address }}"
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.found": false,
+          "data.deleted": false
+        }
+      }
+    }
+  ]
+}

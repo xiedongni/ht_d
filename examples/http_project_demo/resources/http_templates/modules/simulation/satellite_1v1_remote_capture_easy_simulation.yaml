@@ -1,0 +1,25 @@
+name: simulation_http_project_demo_satellite_remote_capture_easy
+slot: simulation
+replaceable: true
+title: 卫星固定初始捕获评估仿真模板
+description: 固定起始位置、用于快速验证 checkpoint 捕获能力的仿真模板。
+tags: [project, simulation, satellite, evaluate]
+tasks: [evaluate, train_and_evaluate, run]
+config_fragment:
+  simulation_backend:
+    module: src.envs.satellite_backends
+    class: OrbitalMechanicsSimulationBackend
+  action_mode: thruster_control
+  observation_mode: hybrid
+  initial_state_mode: fixed
+  random_seed: 20260411
+  max_episode_steps: 24
+  capture_bonus: 20.0
+  timeout_penalty: 5.0
+  reward_scale: 0.4
+  red_reward_mode: capture_aligned
+  capture_aligned_progress_weight: 2.5
+  capture_aligned_ready_weight: 8.0
+schema:
+  type: object
+  additional_properties: true

@@ -1,0 +1,5 @@
+environment:
+  wrappers:
+    - module: "src.envs.wrappers"
+      name: "RewardScaleWrapper"
+      scale: 2.0

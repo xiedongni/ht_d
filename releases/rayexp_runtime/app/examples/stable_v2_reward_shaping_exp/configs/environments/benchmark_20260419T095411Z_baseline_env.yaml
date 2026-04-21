@@ -1,0 +1,12 @@
+name: benchmark_20260419T095411Z_baseline_env
+export_name: benchmark_20260419T095411Z_baseline_env
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  adapter:
+    module: demo_ext.reward_shaping.adapter
+    name: ProjectSingleAgentAdapter
+simulation_ref: satellite_1v1_sensor_only_sparse_simulation

@@ -1,0 +1,57 @@
+name: benchmark_20260419T095411Z_baseline_train_eval
+experiment:
+  task: train_and_evaluate
+  environment: benchmark_20260419T095411Z_baseline_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_sensor_only_sparse_lstm
+  storage: minio_remote_242
+  blue_policy: satellite_greedy_impulse_v1
+  ray:
+    address: ray://192.168.99.242:10001
+    dependency_strategy: cluster_preinstalled
+    include_default_service_pip: false
+    auto_required_pip: false
+  training:
+    total_timesteps: 393216
+    n_steps: 32
+    batch_size: 512
+    n_epochs: 6
+    n_eval_episodes: 24
+    seed: 20260408
+    evaluation_seed: 20261408
+    best_checkpoint_metric: win_rate
+    best_checkpoint_eval_interval: 4
+    best_checkpoint_num_episodes: 24
+    restore_best_checkpoint_after_training: true
+    tensorboard_log: true
+    rllib:
+      num_env_runners: 2
+      num_envs_per_env_runner: 2
+      num_cpus_per_env_runner: 1
+      train_batch_size: 1024
+      minibatch_size: 256
+      rollout_fragment_length: 32
+      model:
+        fcnet_hiddens:
+        - 128
+        - 128
+        fcnet_activation: tanh
+        use_lstm: true
+        lstm_cell_size: 128
+        max_seq_len: 24
+        lstm_use_prev_action: true
+        lstm_use_prev_reward: true
+  evaluation:
+    num_episodes: 64
+  logging:
+    tensorboard_export:
+      enabled: true
+      include_training_history: true
+      include_evaluation_results: true
+      include_text_logs: true
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 2
+    simulation_parallelism:
+      mode: local_process

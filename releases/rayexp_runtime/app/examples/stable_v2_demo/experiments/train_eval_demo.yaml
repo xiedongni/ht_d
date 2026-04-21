@@ -1,0 +1,36 @@
+name: train_eval_demo
+
+experiment:
+  task: train_and_evaluate
+  environment: demo_counter_env
+  task_definition: demo_reward_task
+  algorithm: rllib_ppo_tiny
+  storage: local_default
+  training:
+    total_timesteps: 512
+    n_steps: 32
+    batch_size: 128
+    n_epochs: 4
+    n_eval_episodes: 8
+    tensorboard_log: true
+    rllib:
+      num_env_runners: 2
+      num_envs_per_env_runner: 1
+      num_cpus_per_env_runner: 1
+      train_batch_size: 128
+      minibatch_size: 64
+      rollout_fragment_length: 32
+  evaluation:
+    num_episodes: 8
+  logging:
+    tensorboard_export:
+      enabled: true
+      include_training_history: true
+      include_evaluation_results: true
+      include_text_logs: true
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 2
+    simulation_parallelism:
+      mode: local_process

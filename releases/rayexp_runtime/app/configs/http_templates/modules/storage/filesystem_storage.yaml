@@ -1,0 +1,54 @@
+name: storage_filesystem
+slot: storage
+replaceable: false
+title: 本地文件系统存储模板
+description: 用于描述本地文件系统后端下的产物保存和资源路径约束。这是固定模块，不参与可插拔替换。
+tags: [module, storage, filesystem]
+tasks: [train, evaluate, run, train_and_evaluate]
+config_fragment:
+  enabled: true
+  backend: filesystem
+  root_dir: ./artifacts/demo-run
+schema:
+  type: object
+  fields:
+    enabled:
+      type: boolean
+    backend:
+      type: string
+      enum: [filesystem]
+    root_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    base_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    inputs:
+      type: array
+      description: 可选的资源输入声明。用于描述外部文件/目录依赖，不影响现有存储主流程。
+      items:
+        type: object
+        fields:
+          key:
+            type: string
+          paths:
+            type: array
+            items:
+              type: string
+              path_spec:
+                path_kind: either
+                cardinality: one
+          cardinality:
+            type: string
+            enum: [one, many]
+          expected_kind:
+            type: string
+            enum: [file, directory, either]
+          required:
+            type: boolean
+          description:
+            type: string

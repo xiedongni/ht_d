@@ -1,0 +1,8 @@
+name: train_tiny_http
+
+experiment:
+  task: train
+  environment: tiny_counter_env
+  task_definition: default_task
+  algorithm: rllib_ppo_tiny_http
+  storage: local_default

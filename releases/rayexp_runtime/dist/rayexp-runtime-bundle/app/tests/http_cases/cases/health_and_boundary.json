@@ -1,0 +1,102 @@
+{
+  "name": "health_and_boundary",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/health"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.status": "up"
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/jobs/submit",
+        "json": {
+          "config": ""
+        }
+      },
+      "expect": {
+        "status_code": 400,
+        "json_equals": {
+          "detail.type": "validation_error"
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/train/async",
+        "json": {
+          "config": "[]"
+        }
+      },
+      "expect": {
+        "status_code": 400,
+        "json_equals": {
+          "detail.type": "validation_error"
+        },
+        "text_contains": [
+          "must decode to a JSON object"
+        ]
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/jobs/query",
+        "json": {
+          "job_ids": []
+        }
+      },
+      "expect": {
+        "status_code": 400,
+        "json_equals": {
+          "detail.type": "validation_error"
+        },
+        "text_contains": [
+          "'job_ids' must be a non-empty array"
+        ]
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ missing_job_id }}"
+      },
+      "expect": {
+        "status_code": 404,
+        "json_equals": {
+          "detail.type": "not_found"
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/files/does-not-exist"
+      },
+      "expect": {
+        "status_code": 404,
+        "json_equals": {
+          "detail.type": "route_not_found"
+        },
+        "text_contains": [
+          "/files/does-not-exist"
+        ]
+      }
+    }
+  ]
+}

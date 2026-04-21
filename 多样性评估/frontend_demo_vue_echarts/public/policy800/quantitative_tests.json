@@ -1,0 +1,132 @@
+{
+  "policy_level_table": [
+    {
+      "policy": "切向逃逸策略",
+      "n_episodes": 800,
+      "success_count": 428,
+      "success_rate": 0.535,
+      "success_rate_wilson_lo": 0.500352,
+      "success_rate_wilson_hi": 0.569314,
+      "mean_episode_length": 15.86,
+      "mean_episode_length_boot_ci_lo": 15.287469,
+      "mean_episode_length_boot_ci_hi": 16.400125,
+      "mean_blue_fuel_used": 1.512372,
+      "mean_blue_fuel_boot_ci_lo": 1.483519,
+      "mean_blue_fuel_boot_ci_hi": 1.539338,
+      "mean_red_fuel_used": 3.368958,
+      "mean_red_fuel_boot_ci_lo": 3.342567,
+      "mean_red_fuel_boot_ci_hi": 3.39465
+    },
+    {
+      "policy": "贪心切向混合策略",
+      "n_episodes": 800,
+      "success_count": 352,
+      "success_rate": 0.44,
+      "success_rate_wilson_lo": 0.40597,
+      "success_rate_wilson_hi": 0.474604,
+      "mean_episode_length": 17.645,
+      "mean_episode_length_boot_ci_lo": 17.09,
+      "mean_episode_length_boot_ci_hi": 18.16125,
+      "mean_blue_fuel_used": 1.226118,
+      "mean_blue_fuel_boot_ci_lo": 1.186741,
+      "mean_blue_fuel_boot_ci_hi": 1.263792,
+      "mean_red_fuel_used": 3.436288,
+      "mean_red_fuel_boot_ci_lo": 3.414025,
+      "mean_red_fuel_boot_ci_hi": 3.455829
+    },
+    {
+      "policy": "贪心脉冲策略",
+      "n_episodes": 800,
+      "success_count": 316,
+      "success_rate": 0.395,
+      "success_rate_wilson_lo": 0.361703,
+      "success_rate_wilson_hi": 0.4293,
+      "mean_episode_length": 18.595,
+      "mean_episode_length_boot_ci_lo": 18.071156,
+      "mean_episode_length_boot_ci_hi": 19.076375,
+      "mean_blue_fuel_used": 1.664832,
+      "mean_blue_fuel_boot_ci_lo": 1.642526,
+      "mean_blue_fuel_boot_ci_hi": 1.686492,
+      "mean_red_fuel_used": 3.451541,
+      "mean_red_fuel_boot_ci_lo": 3.43142,
+      "mean_red_fuel_boot_ci_hi": 3.470197
+    },
+    {
+      "policy": "距离切换策略",
+      "n_episodes": 800,
+      "success_count": 352,
+      "success_rate": 0.44,
+      "success_rate_wilson_lo": 0.40597,
+      "success_rate_wilson_hi": 0.474604,
+      "mean_episode_length": 17.25,
+      "mean_episode_length_boot_ci_lo": 16.70875,
+      "mean_episode_length_boot_ci_hi": 17.773781,
+      "mean_blue_fuel_used": 1.564387,
+      "mean_blue_fuel_boot_ci_lo": 1.536349,
+      "mean_blue_fuel_boot_ci_hi": 1.590661,
+      "mean_red_fuel_used": 3.402179,
+      "mean_red_fuel_boot_ci_lo": 3.377245,
+      "mean_red_fuel_boot_ci_hi": 3.425271
+    },
+    {
+      "policy": "速度感知逃逸策略",
+      "n_episodes": 800,
+      "success_count": 276,
+      "success_rate": 0.345,
+      "success_rate_wilson_lo": 0.31287,
+      "success_rate_wilson_hi": 0.378612,
+      "mean_episode_length": 19.195,
+      "mean_episode_length_boot_ci_lo": 18.699969,
+      "mean_episode_length_boot_ci_hi": 19.655031,
+      "mean_blue_fuel_used": 1.692056,
+      "mean_blue_fuel_boot_ci_lo": 1.671891,
+      "mean_blue_fuel_boot_ci_hi": 1.711035,
+      "mean_red_fuel_used": 3.489387,
+      "mean_red_fuel_boot_ci_lo": 3.475197,
+      "mean_red_fuel_boot_ci_hi": 3.502532
+    },
+    {
+      "policy": "随机脉冲策略",
+      "n_episodes": 800,
+      "success_count": 414,
+      "success_rate": 0.5175,
+      "success_rate_wilson_lo": 0.482872,
+      "success_rate_wilson_hi": 0.551961,
+      "mean_episode_length": 16.27875,
+      "mean_episode_length_boot_ci_lo": 15.702469,
+      "mean_episode_length_boot_ci_hi": 16.792531,
+      "mean_blue_fuel_used": 1.549868,
+      "mean_blue_fuel_boot_ci_lo": 1.52197,
+      "mean_blue_fuel_boot_ci_hi": 1.575591,
+      "mean_red_fuel_used": 3.391095,
+      "mean_red_fuel_boot_ci_lo": 3.366204,
+      "mean_red_fuel_boot_ci_hi": 3.414779
+    }
+  ],
+  "tests": {
+    "chi2_policy_vs_success": {
+      "statistic_chi2": 83.89649145124642,
+      "pvalue": 1.282265401161111e-16,
+      "dof": 5,
+      "note": "六策略成功率是否同质（列联表检验）。p 小表示策略与成功/失败相关。"
+    },
+    "kruskal_episode_length": {
+      "statistic": 129.75182713012452,
+      "pvalue": 2.686827896987024e-26,
+      "epsilon_squared": 0.026022,
+      "note": "六策略回合长度分布是否相同（非参数）。"
+    },
+    "kruskal_blue_fuel_used": {
+      "statistic": 361.69716655837755,
+      "pvalue": 5.301415224400073e-76,
+      "epsilon_squared": 0.074405,
+      "note": "六策略蓝方燃料消耗分布是否相同。"
+    },
+    "kruskal_red_fuel_used": {
+      "statistic": 44.343228057115894,
+      "pvalue": 1.972821284980257e-08,
+      "epsilon_squared": 0.008207,
+      "note": "六策略红方燃料消耗分布是否相同。"
+    }
+  }
+}

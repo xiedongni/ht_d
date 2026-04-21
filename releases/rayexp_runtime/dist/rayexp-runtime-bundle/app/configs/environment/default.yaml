@@ -1,0 +1,48 @@
+# 环境配置
+
+# 环境模块和类名
+module: "src.envs.ob_gym2"
+class: "OrbitalRendezvousEnv"
+
+B_policy: {module: src.envs.ob_gym2, name: greedy_B_impulse}
+# B_policy: random_B_impulse
+
+max_processes: 2  # 最大并行进程数
+
+# 环境并行度
+parallel:
+  num_envs: 4  # 环境数量，应与configs列表长度匹配
+  vectorized: true
+  async_reset: true
+
+# # 观察空间配置
+# observation:
+#   type: "Box"
+#   shape: [84, 84, 3]  # 示例：Atari风格观察
+#   low: 0
+#   high: 255
+#   dtype: "uint8"
+
+# # 动作空间配置
+# action:
+#   type: "Discrete"
+#   n: 4  # 动作数量
+
+# # 奖励配置
+# reward:
+#   sparse: false
+#   scale: 1.0
+#   clip: [-10, 10]
+#   shaping: true
+
+# # 终止条件
+# termination:
+#   max_steps: 1000
+#   success_threshold: 0.95
+#   failure_threshold: -10.0
+
+# # 初始化配置
+# initialization:
+#   seed: 42
+#   randomize: true
+#   start_state: "random"

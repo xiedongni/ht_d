@@ -1,0 +1,23 @@
+name: reward_shaping_artifact_top
+export_name: reward_shaping_artifact_top
+
+training:
+  module: demo_ext.reward_shaping.job_algorithms
+  name: RewardShapingArtifactTrainerAlgorithm
+  checkpoint_dir: ./outputs/checkpoints
+  tensorboard_log: false
+  dataset_path: ./outputs/reward_shaping/datasets/satellite_sensor_only_sparse/default
+  artifact_output_dir: ./outputs/reward_shaping/artifacts/satellite_sensor_only_sparse/default
+  trainer:
+    algorithm: top
+    device: cpu
+    representation_epochs: 20
+    subgoal_epochs: 20
+    batch_size: 512
+    latent_dim: 64
+    representation_hidden_dims: [128, 128]
+    subgoal_hidden_dims: [128, 128]
+    task_type: goal_conditioned
+    goal_subgoal_n: -1
+    train_ratio: 0.8
+    seed: 20260419

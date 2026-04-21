@@ -1,0 +1,29 @@
+name: simulation_http_project_demo_satellite_step_trace
+slot: simulation
+replaceable: true
+title: 卫星 Step Trace 仿真模板
+description: 固定初始状态、带 step trace 导出的调试仿真模板。
+tags: [project, simulation, satellite, step_trace]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  simulation_backend:
+    module: src.envs.satellite_backends
+    class: OrbitalMechanicsSimulationBackend
+  action_mode: thruster_control
+  observation_mode: hybrid
+  initial_state_mode: fixed
+  max_episode_steps: 24
+  dt: 10.0
+  R_cap: 900.0
+  capture_bonus: 20.0
+  capture_requires_visibility: false
+  capture_relative_speed_threshold: 8.0
+  timeout_penalty: 5.0
+  fixed_initial_states:
+    red_0: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    blue_0: [1050.0, 0.0, 0.0, 0.0, 0.01, 0.0]
+  propagation_backend: sequential
+  propagation_workers: 1
+schema:
+  type: object
+  additional_properties: true

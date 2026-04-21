@@ -1,0 +1,4 @@
+{
+  "template": "tiny_train_base.json",
+  "task": "train_and_evaluate"
+}

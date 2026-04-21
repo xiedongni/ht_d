@@ -1,0 +1,38 @@
+name: blue_policy_satellite_distance_switch_v1
+slot: blue_policy
+replaceable: true
+title: 卫星距离切换蓝方策略模板
+description: 根据目标距离在不同机动策略之间切换的蓝方策略模板。
+tags: [project, blue_policy, satellite, distance_switch]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteDistanceSwitchPolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    distance_threshold: 1800.0
+    near_policy: greedy
+    far_policy: tangential
+    reference_axis: z
+    radial_mix: 0.2
+schema:
+  type: object
+  fields:
+    selector:
+      type: object
+      additional_properties: true
+    module:
+      type: string
+      enum: [demo_ext.blue_policies]
+    class:
+      type: string
+      enum: [SatelliteDistanceSwitchPolicy]
+    inference_only:
+      type: boolean
+    params:
+      type: object
+      additional_properties: true

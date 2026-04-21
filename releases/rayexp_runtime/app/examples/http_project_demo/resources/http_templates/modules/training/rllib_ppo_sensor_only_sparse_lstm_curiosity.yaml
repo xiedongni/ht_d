@@ -1,0 +1,111 @@
+name: training_http_project_demo_satellite_ppo_sensor_only_sparse_lstm_curiosity
+slot: training
+replaceable: true
+title: 卫星 Sensor-Only Curiosity LSTM PPO 训练模板
+description: 带 Curiosity exploration 的 sensor-only LSTM PPO 训练模板。
+tags: [project, training, satellite, ppo, sensor_only, lstm, curiosity]
+tasks: [train, train_and_evaluate, evaluate, run]
+config_fragment:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: PPO
+  framework: torch
+  total_timesteps: 393216
+  learning_rate: 3.0e-04
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 5.0e-04
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  n_envs: 4
+  n_steps: 32
+  batch_size: 512
+  n_epochs: 6
+  n_eval_episodes: 24
+  deterministic_eval: true
+  checkpoint_dir: ./outputs/checkpoints/sensor_only_sparse_lstm_curiosity
+  tensorboard_log: true
+  rllib:
+    disable_env_checking: true
+    num_env_runners: 2
+    num_envs_per_env_runner: 2
+    num_cpus_per_env_runner: 1
+    num_gpus_per_env_runner: 0
+    num_learners: 0
+    num_gpus_per_learner: 0
+    train_batch_size: 1024
+    minibatch_size: 256
+    rollout_fragment_length: 32
+    explore: true
+    exploration_config:
+      type: Curiosity
+      eta: 0.05
+      beta: 0.2
+      lr: 0.0005
+      feature_dim: 64
+      inverse_net_hiddens: [128]
+      forward_net_hiddens: [128]
+      sub_exploration:
+        type: StochasticSampling
+    model:
+      fcnet_hiddens: [128, 128]
+      fcnet_activation: tanh
+      use_lstm: true
+      lstm_cell_size: 128
+      max_seq_len: 24
+      lstm_use_prev_action: true
+      lstm_use_prev_reward: true
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.impl.rllib_rl]
+    name:
+      type: string
+      enum: [RLlibRL]
+    algorithm:
+      type: string
+      enum: [PPO]
+    framework:
+      type: string
+      enum: [torch]
+    total_timesteps:
+      type: integer
+    learning_rate:
+      type: number
+    gamma:
+      type: number
+    gae_lambda:
+      type: number
+    clip_range:
+      type: number
+    ent_coef:
+      type: number
+    vf_coef:
+      type: number
+    max_grad_norm:
+      type: number
+    n_envs:
+      type: integer
+    n_steps:
+      type: integer
+    batch_size:
+      type: integer
+    n_epochs:
+      type: integer
+    n_eval_episodes:
+      type: integer
+    deterministic_eval:
+      type: boolean
+    checkpoint_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    tensorboard_log:
+      type: boolean
+    rllib:
+      type: object
+      additional_properties: true

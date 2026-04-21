@@ -1,0 +1,22 @@
+name: satellite_1v1_sensor_only_sparse_noise_env
+export_name: satellite_1v1_sensor_only_sparse_noise_env
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  wrappers:
+    - module: demo_ext.env_wrappers
+      name: ProjectObservationNoiseWrapper
+      distribution: student_t
+      mode: additive
+      scale: 0.02
+      df: 6.0
+      seed: 20260410
+
+simulation_ref: satellite_1v1_sensor_only_sparse_simulation
+
+simulation:
+  max_episode_steps: 8

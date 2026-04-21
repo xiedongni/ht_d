@@ -1,0 +1,5 @@
+{
+  "template": "tiny_train_base.json",
+  "task": "evaluate",
+  "model_path": "{{ model_path }}"
+}

@@ -1,0 +1,17 @@
+name: satellite_distance_switch_v1
+export_name: satellite_distance_switch_v1
+
+blue_policy:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteDistanceSwitchPolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    distance_threshold: 1800.0
+    near_policy: greedy
+    far_policy: tangential
+    reference_axis: z
+    radial_mix: 0.2

@@ -1,0 +1,26 @@
+name: satellite_1v1_sensor_only_sparse_top_shaping_env
+export_name: satellite_1v1_sensor_only_sparse_top_shaping_env
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  adapter:
+    module: demo_ext.reward_shaping.adapter
+    name: ProjectSingleAgentAdapter
+  reward_shaping:
+    enabled: true
+    algorithm: top
+    artifact_path: ./outputs/reward_shaping/artifacts/satellite_sensor_only_sparse/default/artifact_manifest.json
+    gamma: 0.99
+    beta: 0.2
+    beta_start: 0.0
+    beta_warmup_steps: 4096
+    phi_cap: 0.001
+    subgoal_update_interval: 8
+    use_tanh: true
+    device: cpu
+
+simulation_ref: satellite_1v1_sensor_only_sparse_simulation

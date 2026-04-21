@@ -1,0 +1,85 @@
+# 计算图配置
+
+# 输入数据配置
+input_data:
+  state: [[0.1, 0.2, 0.3], [0.4, 0.5, 0.6], [0.7, 0.8, 0.9]]  # 示例状态数据
+  action: 0  # 默认动作
+  parameters:
+    learning_rate: 0.01
+    batch_size: 32
+    num_iterations: 100
+
+# 节点并行度配置
+parallelism:
+  default_degree: 1
+  max_degree: 8
+  auto_tune: true
+  resource_aware: true
+
+# Ray远程函数配置
+ray_remote:
+  num_cpus: 1
+  num_gpus: 0
+  memory: 1000000000  # 1GB
+  max_retries: 3
+  retry_exceptions: true
+
+# 执行策略
+execution:
+  strategy: "topological"  # topological, level, custom
+  batch_size: 10
+  timeout: 3600  # 秒
+  checkpoint_interval: 100
+
+# 流水线配置
+pipeline:
+  enabled: true
+  depth: 3
+  buffer_size: 100
+
+# 监控配置
+monitoring:
+  enabled: true
+  metrics_interval: 10
+  log_level: "INFO"
+  visualize_progress: true
+
+# 输出配置
+output:
+  save_results: true
+  output_dir: "./compute_graph_output"
+  format: "json"  # json, pickle, numpy
+  compress: false
+
+# 可视化配置
+visualization:
+  enabled: true
+  save_path: "./compute_graph_visualization"
+  format: "png"  # png, pdf, svg
+  dpi: 300
+  show_labels: true
+  color_scheme: "category10"
+
+# 验证配置
+validation:
+  enabled: true
+  check_cycles: true
+  check_inputs: true
+  check_outputs: true
+  timeout_validation: true
+
+# 性能优化
+optimization:
+  fuse_nodes: true
+  memory_optimization: true
+  lazy_execution: false
+  cache_intermediate: true
+  cache_size: 1000
+
+# 错误处理
+error_handling:
+  continue_on_error: false
+  retry_on_failure: true
+  max_retries: 3
+  fallback_strategy: "skip"  # skip, default_value, terminate
+  log_errors: true

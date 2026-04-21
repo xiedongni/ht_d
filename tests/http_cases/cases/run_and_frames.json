@@ -1,0 +1,143 @@
+{
+  "name": "run_and_frames",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/jobs/submit",
+        "json": {
+          "template": "../templates/payloads/tiny_train_base.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/run/train/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/run/train/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.task": "train"
+        }
+      },
+      "capture": {
+        "train_job_id": "data.job_id"
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ train_job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "equals": "succeeded"
+      },
+      "timeout": 120.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.status": "succeeded"
+        },
+        "exists": [
+          "data.result.checkpoint_path"
+        ]
+      },
+      "capture": {
+        "model_path": "data.result.checkpoint_path"
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/run",
+        "json": {
+          "template": "../templates/payloads/tiny_run.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/run/job/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/run/job/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.task": "run"
+        }
+      },
+      "capture": {
+        "job_id": "data.job_id"
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "equals": "succeeded"
+      },
+      "timeout": 120.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.status": "succeeded"
+        },
+        "json_gte": {
+          "data.result.frame_count": 1
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}/latest-frame"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "message": "success",
+          "data.jobId": "{{ job_id }}"
+        },
+        "exists": [
+          "data.step",
+          "data.simTime",
+          "data.agents.0.id"
+        ]
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}/frames",
+        "params": {
+          "limit": 10
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_gte": {
+          "data.frameCount": 1
+        },
+        "exists": [
+          "data.items.0.jobId",
+          "data.items.0.step"
+        ]
+      }
+    }
+  ]
+}

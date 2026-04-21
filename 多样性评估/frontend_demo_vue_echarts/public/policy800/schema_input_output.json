@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "source_analysis_dir": "analysis_outputs/policy800_cluster_eval",
+  "frontend_bundle_dir": "前端对接/policy800_frontend",
+  "inputs_required_for_regeneration": [
+    "策略800/*/evaluation_steps.jsonl",
+    "策略800/*/evaluation_results.json"
+  ],
+  "outputs": {
+    "quantitative_policy_table_csv": "quantitative_policy_table.csv",
+    "quantitative_tests_json": "quantitative_tests.json",
+    "heatmap_kmeans_json": "heatmap_kmeans.json",
+    "heatmap_gmm_json": "heatmap_gmm.json",
+    "heatmap_agglomerative_json": "heatmap_agglomerative.json",
+    "heatmap_spectral_json": "heatmap_spectral.json",
+    "scatter_episodes_csv": "scatter_episodes.csv",
+    "scatter_policy_centroids_json": "scatter_policy_centroids.json",
+    "quadrant_policies_json": "quadrant_policies.json",
+    "quadrant_success_vs_length_json": "quadrant_success_vs_length.json",
+    "trajectories_index_json": "trajectories_index.json",
+    "trajectories_glob": "trajectories/*.json",
+    "figures_png_glob": "figures/*.png"
+  }
+}

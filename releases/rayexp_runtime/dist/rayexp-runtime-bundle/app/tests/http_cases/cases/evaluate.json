@@ -1,0 +1,99 @@
+{
+  "name": "evaluate",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/train",
+        "json": {
+          "template": "../templates/payloads/tiny_train_base.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/evaluate/train/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/evaluate/train/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.result.train_success": true
+        },
+        "exists": [
+          "data.result.checkpoint_path"
+        ]
+      },
+      "capture": {
+        "model_path": "data.result.checkpoint_path"
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/evaluate",
+        "json": {
+          "template": "../templates/payloads/tiny_evaluate.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/evaluate/job/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/evaluate/job/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.task": "evaluate"
+        }
+      },
+      "capture": {
+        "job_id": "data.job_id"
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "equals": "succeeded"
+      },
+      "timeout": 120.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.status": "succeeded"
+        },
+        "exists": [
+          "data.result.mean_reward"
+        ]
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}/result"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.jobId": "{{ job_id }}",
+          "data.status": "succeeded"
+        },
+        "exists": [
+          "data.result.mean_reward"
+        ]
+      }
+    }
+  ]
+}

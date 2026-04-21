@@ -1,0 +1,35 @@
+name: blue_policy_satellite_velocity_aware_escape_v1
+slot: blue_policy
+replaceable: true
+title: 卫星速度感知蓝方策略模板
+description: 综合相对位置和相对速度信息的蓝方逃逸策略。
+tags: [project, blue_policy, satellite]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteVelocityAwareEscapePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    position_weight: 0.7
+    velocity_weight: 0.3
+schema:
+  type: object
+  fields:
+    selector:
+      type: object
+      additional_properties: true
+    module:
+      type: string
+      enum: [demo_ext.blue_policies]
+    class:
+      type: string
+      enum: [SatelliteVelocityAwareEscapePolicy]
+    inference_only:
+      type: boolean
+    params:
+      type: object
+      additional_properties: true

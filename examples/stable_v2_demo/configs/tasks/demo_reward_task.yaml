@@ -1,0 +1,13 @@
+name: demo_reward_task
+export_name: demo_reward_task
+
+task:
+  type: single_agent_counter
+  objective: maximize_reward
+  observation:
+    mode: biased_counter
+  reward:
+    dense_scale: 1.0
+  success:
+    min_reward: 0.25
+

@@ -1,0 +1,35 @@
+name: blue_policy_satellite_zigzag_escape_v1
+slot: blue_policy
+replaceable: true
+title: 卫星 ZigZag 蓝方策略模板
+description: 在切向方向上交替变向的 ZigZag 逃逸蓝方策略模板。
+tags: [project, blue_policy, satellite, zigzag]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteZigZagEscapePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    reference_axis: z
+    radial_mix: 0.25
+schema:
+  type: object
+  fields:
+    selector:
+      type: object
+      additional_properties: true
+    module:
+      type: string
+      enum: [demo_ext.blue_policies]
+    class:
+      type: string
+      enum: [SatelliteZigZagEscapePolicy]
+    inference_only:
+      type: boolean
+    params:
+      type: object
+      additional_properties: true

@@ -1,0 +1,111 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Policy800 Diversity Frontend API",
+    "version": "1.0.0",
+    "description": "策略800多样性评估前端消费接口规范"
+  },
+  "servers": [
+    {
+      "url": "/api/policy800"
+    }
+  ],
+  "paths": {
+    "/quantitative/tests": {
+      "get": {
+        "summary": "获取总体定量检验结果",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/quantitative/policies": {
+      "get": {
+        "summary": "获取策略汇总表",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/heatmap/{method}": {
+      "get": {
+        "summary": "获取聚类方法热力图数据",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "method",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kmeans",
+                "gmm",
+                "agglomerative",
+                "spectral"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/scatter/episodes": {
+      "get": {
+        "summary": "获取回合级散点图数据",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/scatter/centroids": {
+      "get": {
+        "summary": "获取策略质心散点数据",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/quadrants/policies": {
+      "get": {
+        "summary": "获取策略象限结果",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/quadrants/success-vs-length": {
+      "get": {
+        "summary": "获取成功率-回合长度象限数据",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/trajectories/index": {
+      "get": {
+        "summary": "获取轨迹索引",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

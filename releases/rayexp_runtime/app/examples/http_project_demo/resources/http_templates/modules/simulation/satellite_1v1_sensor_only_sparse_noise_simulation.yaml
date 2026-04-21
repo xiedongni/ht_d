@@ -1,0 +1,22 @@
+name: simulation_http_project_demo_satellite_sensor_only_sparse_noise
+slot: simulation
+replaceable: true
+title: 卫星 Sensor-Only 噪声仿真模板
+description: 配合 project noise wrapper 使用的短回合 sensor-only 仿真模板。
+tags: [project, simulation, satellite, sensor_only, noise]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  simulation_backend:
+    module: src.envs.satellite_backends
+    class: OrbitalMechanicsSimulationBackend
+  action_mode: thruster_control
+  observation_mode: sensor_only
+  initial_state_mode: random
+  random_seed: 20260408
+  max_episode_steps: 8
+  capture_bonus: 1.0
+  reward_scale: 0.0
+  red_reward_mode: absolute
+schema:
+  type: object
+  additional_properties: true

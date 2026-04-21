@@ -1,0 +1,60 @@
+{
+  "best_config": "others/train_satellite_1v1_random_cpu_parallel_64.json",
+  "best_result_file": "tmp/tune_random_64.json",
+  "experiments": [
+    {
+      "name": "ppo_random_32x1",
+      "config": "others/train_satellite_1v1_random_cpu_parallel.json",
+      "result": "tmp/tune_random_32.json",
+      "elapsed_s": 36.457,
+      "win_rate": 0.25,
+      "mean_length": 63.75
+    },
+    {
+      "name": "ppo_random_64x1",
+      "config": "others/train_satellite_1v1_random_cpu_parallel_64.json",
+      "result": "tmp/tune_random_64.json",
+      "elapsed_s": 39.482,
+      "win_rate": 0.3333333333333333,
+      "mean_length": 55.583333333333336
+    },
+    {
+      "name": "ppo_random_32x2",
+      "config": "tmp override on others/train_satellite_1v1_random_cpu_parallel.json",
+      "result": "tmp/tune_random_32x2.json",
+      "elapsed_s": 35.039,
+      "win_rate": 0.08333333333333333,
+      "mean_length": 68.5
+    },
+    {
+      "name": "ppo_random_64x1_long",
+      "config": "others/train_satellite_1v1_random_cpu_parallel_64_long.json",
+      "result": "tmp/tune_random_64_long.json",
+      "elapsed_s": 57.321,
+      "win_rate": 0.0,
+      "mean_length": 72.0
+    },
+    {
+      "name": "ppo_random_64x1_curriculum",
+      "config": "others/train_satellite_1v1_random_cpu_parallel_64.json + others/train_satellite_1v1_random_cpu_curriculum.json",
+      "result": "tmp/tune_random_curriculum.json",
+      "elapsed_s": 91.121,
+      "win_rate": 0.25,
+      "mean_length": 67.58333333333333
+    },
+    {
+      "name": "sac_random_32x1",
+      "config": "others/train_satellite_1v1_random_cpu_sac_32.json",
+      "result": "tmp/tune_random_sac_32.json",
+      "elapsed_s": 46.517,
+      "win_rate": 0.08333333333333333,
+      "mean_length": 70.75
+    }
+  ],
+  "notes": [
+    "For this task, PPO outperformed SAC under the tested CPU-only settings.",
+    "Increasing total_timesteps alone did not improve win rate.",
+    "A lightweight curriculum was stable but did not beat the best direct PPO baseline.",
+    "Using more env runners with one env per runner worked better than fewer runners with multiple envs per runner."
+  ]
+}

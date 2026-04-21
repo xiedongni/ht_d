@@ -1,0 +1,27 @@
+name: rllib_ppo_tiny_tensorboard
+export_name: rllib_ppo_tiny_tensorboard
+
+training:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: PPO
+  framework: torch
+  total_timesteps: 32
+  n_envs: 1
+  n_steps: 8
+  batch_size: 16
+  n_epochs: 1
+  n_eval_episodes: 1
+  checkpoint_dir: ./outputs/checkpoints
+  tensorboard_log: true
+  rllib:
+    disable_env_checking: true
+    num_env_runners: 1
+    num_envs_per_env_runner: 1
+    num_cpus_per_env_runner: 1
+    num_gpus_per_env_runner: 0
+    num_learners: 0
+    num_gpus_per_learner: 0
+    train_batch_size: 16
+    minibatch_size: 16
+    rollout_fragment_length: 8

@@ -1,0 +1,65 @@
+{
+  "total_score_0_100": 53.5,
+  "level": "多样性不足",
+  "dimension_scores_0_100": {
+    "A_behavior_separation": 63.67,
+    "B_coverage_balance": 88.95,
+    "C_efficiency_discriminability": 43.73,
+    "D_action_distribution_diversity": 6.39
+  },
+  "dimension_weights": {
+    "A_behavior_separation": 0.3,
+    "B_coverage_balance": 0.25,
+    "C_efficiency_discriminability": 0.25,
+    "D_action_distribution_diversity": 0.2
+  },
+  "method_weights": {
+    "kmeans": 0.3,
+    "gmm": 0.3,
+    "agglomerative": 0.2,
+    "spectral": 0.2
+  },
+  "method_dimension_scores_0_100": [
+    {
+      "method": "kmeans",
+      "weight": 0.3,
+      "A_behavior_separation": 91.89,
+      "B_coverage_balance": 87.85,
+      "C_efficiency_discriminability": 44.59,
+      "D_action_distribution_diversity": 6.39
+    },
+    {
+      "method": "gmm",
+      "weight": 0.3,
+      "A_behavior_separation": 44.97,
+      "B_coverage_balance": 94.75,
+      "C_efficiency_discriminability": 38.81,
+      "D_action_distribution_diversity": 6.39
+    },
+    {
+      "method": "agglomerative",
+      "weight": 0.2,
+      "A_behavior_separation": 83.04,
+      "B_coverage_balance": 87.95,
+      "C_efficiency_discriminability": 44.5,
+      "D_action_distribution_diversity": 6.39
+    },
+    {
+      "method": "spectral",
+      "weight": 0.2,
+      "A_behavior_separation": 30.0,
+      "B_coverage_balance": 82.89,
+      "C_efficiency_discriminability": 49.03,
+      "D_action_distribution_diversity": 6.39
+    }
+  ],
+  "D_action_detail": {
+    "raw_jsd": {
+      "mag_jsd": 0.000632864065211754,
+      "dir_jsd": 0.0015758850280527884,
+      "temporal_jsd": 0.021594288996335965
+    },
+    "scaled_formula": "D = 0.5*clip(mag_jsd/0.08)+0.3*clip(dir_jsd/0.08)+0.2*clip(temporal_jsd/0.08)",
+    "data_dir": "/Users/nixiedong/Desktop/HT_PJ/HT-EXP_stable/策略800_nosum"
+  }
+}

@@ -1,0 +1,47 @@
+name: rllib_ppo_sensor_only_sparse_lstm
+export_name: rllib_ppo_sensor_only_sparse_lstm
+
+training:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: PPO
+  framework: torch
+  total_timesteps: 131072
+  learning_rate: 3.0e-04
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 5.0e-04
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  n_envs: 4
+  n_steps: 32
+  batch_size: 512
+  n_epochs: 6
+  n_eval_episodes: 16
+  deterministic_eval: true
+  checkpoint_dir: ./outputs/checkpoints
+  tensorboard_log: true
+  rllib:
+    disable_env_checking: true
+    num_env_runners: 2
+    num_envs_per_env_runner: 2
+    num_cpus_per_env_runner: 1
+    num_gpus_per_env_runner: 0
+    num_learners: 0
+    num_gpus_per_learner: 0
+    train_batch_size: 1024
+    minibatch_size: 256
+    rollout_fragment_length: 32
+    model:
+      fcnet_hiddens: [128, 128]
+      fcnet_activation: tanh
+      use_lstm: true
+      lstm_cell_size: 128
+      max_seq_len: 24
+      lstm_use_prev_action: true
+      lstm_use_prev_reward: true
+
+evaluation:
+  num_episodes: 16
+  output_dir: ./outputs/evaluation

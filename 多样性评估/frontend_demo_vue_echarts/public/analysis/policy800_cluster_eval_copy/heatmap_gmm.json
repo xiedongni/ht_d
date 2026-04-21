@@ -1,0 +1,80 @@
+{
+  "row_labels": [
+    "satellite_distance_switch_v1",
+    "satellite_greedy_impulse_v1",
+    "satellite_greedy_tangential_mixture_v1",
+    "satellite_random_impulse_v1",
+    "satellite_tangential_escape_v1",
+    "satellite_velocity_aware_escape_v1"
+  ],
+  "column_labels": [
+    0,
+    1,
+    2
+  ],
+  "counts": [
+    [
+      448,
+      168,
+      184
+    ],
+    [
+      484,
+      164,
+      152
+    ],
+    [
+      448,
+      168,
+      184
+    ],
+    [
+      386,
+      170,
+      244
+    ],
+    [
+      372,
+      168,
+      260
+    ],
+    [
+      524,
+      148,
+      128
+    ]
+  ],
+  "row_normalized_proportions": [
+    [
+      0.56,
+      0.21,
+      0.23
+    ],
+    [
+      0.605,
+      0.205,
+      0.19
+    ],
+    [
+      0.56,
+      0.21,
+      0.23
+    ],
+    [
+      0.4825,
+      0.2125,
+      0.305
+    ],
+    [
+      0.465,
+      0.21,
+      0.325
+    ],
+    [
+      0.655,
+      0.185,
+      0.16
+    ]
+  ],
+  "description": "行=策略，列=簇编号；row_normalized_proportions 每行和为1，用于热力图着色。"
+}

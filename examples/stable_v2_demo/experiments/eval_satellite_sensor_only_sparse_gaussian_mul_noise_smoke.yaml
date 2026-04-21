@@ -1,0 +1,19 @@
+name: eval_satellite_sensor_only_sparse_gaussian_mul_noise_smoke
+
+experiment:
+  task: evaluate
+  environment: satellite_1v1_sensor_only_sparse_eval_gaussian_mul_noise_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_satellite_noise_smoke
+  storage: local_default
+  blue_policy: satellite_greedy_impulse_v1
+  model_path: /absolute/path/to/artifacts/exported/jobs/<replace-with-train-job-id>/train_and_evaluate/checkpoints/model.zip
+  evaluation:
+    num_episodes: 2
+    output_dir: ./outputs/evaluation_satellite_sensor_only_sparse_gaussian_mul_noise_smoke
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process

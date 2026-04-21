@@ -1,0 +1,369 @@
+{
+  "task": "train",
+  "evaluate_after_training": false,
+  "ray": {
+    "address": "ray://192.168.99.242:10001",
+    "remote": { "num_cpus_per_task": 1, "num_gpus_per_task": 0 }
+  },
+  "environment": {
+    "module": "src.envs.ob_gym_multi_satellite",
+    "class": "MultiAgentOrbitalSatelliteGraphEnv",
+    "training_agent_key": "red_0",
+    "multi_agent_env": true,
+    "use_compute_graph_proxy": true,
+    "initial_state_mode": "fixed",
+    "max_episode_steps": 4,
+    "dt": 30,
+    "R_cap": 3000,
+    "n": 0.0000727,
+    "have_sun": false,
+    "have_fuel_constraint": false,
+    "sun_visibility_angle": 0.5235987756,
+    "sun_phase": 0,
+    "reference_orbit_radius": 6771,
+    "propagation_workers": 1,
+    "num_red": 2,
+    "num_blue": 2,
+    "red_names": ["red_0", "red_1"],
+    "blue_names": ["blue_0", "blue_1"],
+    "adapter": {
+      "module": "src.engine.rllib_env",
+      "name": "SingleAgentRLlibAdapter"
+    },
+    "wrappers": [],
+    "agents": {
+      "red_1": {
+        "config_type": "default",
+        "config_path": "configs/agents/red_agent.yaml",
+        "satellite_config": "",
+        "inference_only": true
+      },
+      "blue_0": {
+        "config_type": "default",
+        "config_path": "configs/agents/blue_agent.yaml",
+        "satellite_config": ""
+      },
+      "blue_1": {
+        "config_type": "manual",
+        "module": "src.impl.basic_policy",
+        "name": "BasicPolicy",
+        "policy_module": "src.ob_gym_multi_satellite",
+        "policy": "random_B_impulse",
+        "satellite_config": ""
+      }
+    },
+    "reward_scale": 0.0001,
+    "red_reward_threshold": 3000,
+    "red_team_weight": 0.5,
+    "red_personal_weight": 0.5,
+    "simulation_backend": {
+      "module": "src.envs.satellite_backends",
+      "class": "OrbitalMechanicsSimulationBackend"
+    },
+    "orbital_config": {
+      "module": "src.envs.ob_gym_multi_satellite",
+      "name": "OrbitalMechanics",
+      "orbit_type": "six_elements",
+      "propagate_type": "one",
+      "time": "2026-01-01 12:00:00",
+      "time_unit": "s",
+      "delta": 30,
+      "steps": 1,
+      "J2": { "enabled": false },
+      "J3": { "enabled": false },
+      "drag": { "enabled": false, "C_D": 2.2, "A_over_m": 0.01, "rho0": 1e-9 },
+      "radiation": {
+        "enabled": false,
+        "C_R": 1.5,
+        "A_over_m": 0.01,
+        "Wdivc_s": 0.00000456,
+        "star_position_function": "sun_position"
+      },
+      "third_body": [
+        { "name": "sun", "enabled": false },
+        { "name": "moon", "enabled": false }
+      ],
+      "a": 7000,
+      "ecc": 0.001,
+      "inc": 28.5,
+      "raan": 0,
+      "argp": 0,
+      "nu": 0
+    },
+    "red_satellite": {
+      "spacecraft": {
+        "name": "通信卫星",
+        "dry_mass": 5000,
+        "center_of_mass": [0, 0, 0]
+      },
+      "A_over_m": 0.02,
+      "C_R": 1.2,
+      "C_D": 2.2,
+      "frontal_area_m2": 0.3,
+      "sunlit_area_m2": 0.4,
+      "main_engines": [
+        {
+          "engine_type": "main",
+          "thruster_type": "CHEMICAL",
+          "name": "化学常温主推进器",
+          "fuel_type": "Hydrazine",
+          "fuel_density": 1010,
+          "fuel_efficiency": 0.95,
+          "current_fuel": 100,
+          "max_fuel": 200,
+          "position": [0, 0, -1],
+          "direction": [0, 0, 1],
+          "chemical_subtype": "STORABLE",
+          "max_thrust": 100,
+          "isp": 0,
+          "max_gimbal_angle": 5
+        }
+      ],
+      "attitude_engines": [
+        {
+          "engine_type": "attitude",
+          "thruster_type": "MONOPROPELLANT",
+          "name": "姿控推进器",
+          "fuel_type": "Hydrazine",
+          "fuel_density": 1010,
+          "fuel_efficiency": 0.9,
+          "current_fuel": 20,
+          "max_fuel": 50,
+          "position": [1, 0, 0],
+          "direction": [-1, 0, 0],
+          "monoprop_subtype": "HYDRAZINE",
+          "rated_thrust": 2,
+          "ips": 200,
+          "min_impulse_bit": 0.001,
+          "max_impulse_duration": 100,
+          "min_impulse_duration": 1
+        }
+      ],
+      "actuators": [
+        { "id": "act-sat-001-1", "type": "thruster", "max_thrust_n": 100 },
+        {
+          "id": "act-sat-001-2",
+          "type": "attitude_thruster",
+          "max_thrust_n": 5
+        }
+      ],
+      "sensors": ["姿态敏感器1", "导航敏感器1"]
+    },
+    "blue_satellite": {
+      "spacecraft": {
+        "name": "遥感卫星",
+        "dry_mass": 3500,
+        "center_of_mass": [0, 0, 0]
+      },
+      "A_over_m": 0.02,
+      "C_R": 1.2,
+      "C_D": 2.2,
+      "frontal_area_m2": 0.3,
+      "sunlit_area_m2": 0.4,
+      "main_engines": [
+        {
+          "engine_type": "main",
+          "thruster_type": "ELECTRIC",
+          "name": "电推进器",
+          "fuel_type": "Xenon",
+          "fuel_density": 2940,
+          "fuel_efficiency": 0.9,
+          "current_fuel": 50,
+          "max_fuel": 100,
+          "position": [0, 0, -1],
+          "direction": [0, 0, 1],
+          "electric_subtype": "ION_THRUSTER",
+          "max_thrust": 10,
+          "isp": 0,
+          "max_gimbal_angle": 2
+        }
+      ],
+      "attitude_engines": [
+        {
+          "engine_type": "attitude",
+          "thruster_type": "MONOPROPELLANT",
+          "name": "姿控推进器",
+          "fuel_type": "Hydrazine",
+          "fuel_density": 1010,
+          "fuel_efficiency": 0.9,
+          "current_fuel": 20,
+          "max_fuel": 50,
+          "position": [0, 1, 0],
+          "direction": [0, -1, 0],
+          "monoprop_subtype": "HYDRAZINE",
+          "rated_thrust": 2,
+          "ips": 200,
+          "min_impulse_bit": 0.001,
+          "max_impulse_duration": 100,
+          "min_impulse_duration": 1
+        }
+      ],
+      "actuators": [
+        { "id": "act-sat-002-1", "type": "thruster", "max_thrust_n": 10 },
+        {
+          "id": "act-sat-002-2",
+          "type": "attitude_thruster",
+          "max_thrust_n": 5
+        }
+      ],
+      "sensors": ["成像敏感器1", "光谱敏感器1"]
+    },
+    "satellite_agent": {
+      "spacecraft": {
+        "name": "通信卫星",
+        "dry_mass": 5000,
+        "center_of_mass": [0, 0, 0]
+      },
+      "A_over_m": 0.02,
+      "C_R": 1.2,
+      "C_D": 2.2,
+      "frontal_area_m2": 0.3,
+      "sunlit_area_m2": 0.4,
+      "main_engines": [
+        {
+          "engine_type": "main",
+          "thruster_type": "CHEMICAL",
+          "name": "化学常温主推进器",
+          "fuel_type": "Hydrazine",
+          "fuel_density": 1010,
+          "fuel_efficiency": 0.95,
+          "current_fuel": 100,
+          "max_fuel": 200,
+          "position": [0, 0, -1],
+          "direction": [0, 0, 1],
+          "chemical_subtype": "STORABLE",
+          "max_thrust": 100,
+          "isp": 0,
+          "max_gimbal_angle": 5
+        }
+      ],
+      "attitude_engines": [
+        {
+          "engine_type": "attitude",
+          "thruster_type": "MONOPROPELLANT",
+          "name": "姿控推进器",
+          "fuel_type": "Hydrazine",
+          "fuel_density": 1010,
+          "fuel_efficiency": 0.9,
+          "current_fuel": 20,
+          "max_fuel": 50,
+          "position": [1, 0, 0],
+          "direction": [-1, 0, 0],
+          "monoprop_subtype": "HYDRAZINE",
+          "rated_thrust": 2,
+          "ips": 200,
+          "min_impulse_bit": 0.001,
+          "max_impulse_duration": 100,
+          "min_impulse_duration": 1
+        }
+      ],
+      "actuators": [
+        { "id": "act-sat-001-1", "type": "thruster", "max_thrust_n": 100 },
+        {
+          "id": "act-sat-001-2",
+          "type": "attitude_thruster",
+          "max_thrust_n": 5
+        }
+      ],
+      "sensors": ["姿态敏感器1", "导航敏感器1"]
+    },
+    "satellite_configs": {
+      "red_1": {
+        "actuators": [
+          { "id": "act-sat-001-1", "type": "thruster", "max_thrust_n": 100 },
+          {
+            "id": "act-sat-001-2",
+            "type": "attitude_thruster",
+            "max_thrust_n": 5
+          }
+        ]
+      },
+      "blue_0": {
+        "actuators": [
+          { "id": "act-sat-002-1", "type": "thruster", "max_thrust_n": 10 },
+          {
+            "id": "act-sat-002-2",
+            "type": "attitude_thruster",
+            "max_thrust_n": 5
+          }
+        ]
+      },
+      "blue_1": {
+        "actuators": [
+          { "id": "act-sat-002-1", "type": "thruster", "max_thrust_n": 10 },
+          {
+            "id": "act-sat-002-2",
+            "type": "attitude_thruster",
+            "max_thrust_n": 5
+          }
+        ]
+      }
+    }
+  },
+  "training": {
+    "algorithm": "PPO",
+    "batch_size": 8,
+    "checkpoint_dir": "./checkpoints",
+    "clip_range": 0.2,
+    "deterministic_eval": true,
+    "ent_coef": 0,
+    "framework": "torch",
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "learning_rate": 0.0003,
+    "log_dir": "./logs",
+    "max_grad_norm": 0.5,
+    "module": "src.impl.rllib_rl",
+    "n_epochs": 1,
+    "n_eval_episodes": 0,
+    "n_steps": 4,
+    "name": "RLlibRL",
+    "num_envs": 1,
+    "policy": "MlpPolicy",
+    "rllib": {
+      "disable_env_checking": true,
+      "minibatch_size": 8,
+      "model": {},
+      "multi_agent": {
+        "count_steps_by": "env_steps",
+        "enabled": true,
+        "policies_to_train": [],
+        "shared_policy": true
+      },
+      "num_cpus_per_env_runner": 1,
+      "num_cpus_per_learner": 1,
+      "num_env_runners": 1,
+      "num_envs_per_env_runner": 1,
+      "num_gpus_per_env_runner": 0,
+      "num_gpus_per_learner": 0,
+      "num_learners": 0,
+      "rollout_fragment_length": 4,
+      "train_batch_size": 8,
+      "use_new_api_stack": false
+    },
+    "save_freq": 1000,
+    "tensorboard_log": null,
+    "total_timesteps": 32,
+    "vf_coef": 0.5
+  },
+  "service": { "disable_train_runtime_env": true },
+  "run": { "max_steps": 1000, "frame_buffer_size": 200, "deterministic": true },
+  "logging": { "level": "INFO", "file": "framework.log", "dir": "./logs" },
+    "redis": {
+        "enabled": true,
+        "url": "redis://192.168.99.242:24381/0",
+        "stream_key": "rayrl:evaluate:events",
+        "job_stream_key": "rayrl:job:events",
+        "maxlen": 100000
+    },
+    "storage": {
+        "enabled": true,
+        "backend": "http_file_server",
+        "root_dir": "demo/satellite-http-storage/run-001",
+        "local_cache_dir": "/tmp/rayrl-http-storage/run-001",
+        "file_server": {
+            "base_url": "http://192.168.99.240:8088"
+        }
+    },
+  "config_processors": []
+}

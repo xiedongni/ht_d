@@ -1,0 +1,98 @@
+{
+  "name": "train_async_cancel",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/train/async",
+        "json": {
+          "template": "../templates/payloads/tiny_train_async_long.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/train_async_cancel/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/train_async_cancel/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.task": "train"
+        }
+      },
+      "capture": {
+        "job_id": "data.job_id"
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "in": [
+          "running",
+          "succeeded"
+        ]
+      },
+      "timeout": 60.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_in": {
+          "data.status": [
+            "running",
+            "succeeded"
+          ]
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/jobs/{{ job_id }}/cancel"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_in": {
+          "data.status": [
+            "canceling",
+            "canceled",
+            "succeeded"
+          ]
+        }
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "in": [
+          "canceled",
+          "succeeded"
+        ]
+      },
+      "timeout": 120.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_in": {
+          "data.status": [
+            "canceled",
+            "succeeded"
+          ]
+        }
+      }
+    }
+  ]
+}

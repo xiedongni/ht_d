@@ -1,0 +1,61 @@
+name: benchmark_20260419T133100Z_round2_collect2000_alg
+export_name: benchmark_20260419T133100Z_round2_collect2000_alg
+
+training:
+  module: demo_ext.reward_shaping.job_algorithms
+  name: PolicyTrajectoryCollectorAlgorithm
+  checkpoint_dir: ./outputs/checkpoints
+  tensorboard_log: false
+  dataset_dir: outputs/reward_shaping/benchmark_runs/20260419T133100Z_round2/dataset
+  model_path: http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train_and_evaluate-ebd9a6adaa6f/train_and_evaluate/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260419%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260419T132126Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=3e90dd8ba03a03616fc3facfce5fc80e24dba83c6cc83a47e8c78ebcb58e5a2d
+  num_episodes: 2000
+  deterministic: true
+  evaluation_seed: 20261408
+  policy:
+    module: src.impl.rllib_rl
+    name: RLlibRL
+    algorithm: PPO
+    framework: torch
+    total_timesteps: 393216
+    learning_rate: 0.0003
+    gamma: 0.995
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.0005
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+    n_envs: 4
+    n_steps: 32
+    batch_size: 512
+    n_epochs: 6
+    n_eval_episodes: 24
+    deterministic_eval: true
+    checkpoint_dir: /workspace/HT-EXP/examples/stable_v2_reward_shaping_exp/outputs/checkpoints
+    tensorboard_log: true
+    rllib:
+      disable_env_checking: true
+      num_env_runners: 2
+      num_envs_per_env_runner: 2
+      num_cpus_per_env_runner: 1
+      num_gpus_per_env_runner: 0
+      num_learners: 0
+      num_gpus_per_learner: 0
+      train_batch_size: 1024
+      minibatch_size: 256
+      rollout_fragment_length: 32
+      model:
+        fcnet_hiddens:
+        - 128
+        - 128
+        fcnet_activation: tanh
+        use_lstm: true
+        lstm_cell_size: 128
+        max_seq_len: 24
+        lstm_use_prev_action: true
+        lstm_use_prev_reward: true
+    seed: 20260408
+    evaluation_seed: 20261408
+    best_checkpoint_metric: win_rate
+    best_checkpoint_eval_interval: 4
+    best_checkpoint_num_episodes: 24
+    restore_best_checkpoint_after_training: true

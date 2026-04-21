@@ -1,0 +1,27 @@
+name: benchmark_20260419T133100Z_round2_artifact2000_alg
+export_name: benchmark_20260419T133100Z_round2_artifact2000_alg
+
+training:
+  module: demo_ext.reward_shaping.job_algorithms
+  name: RewardShapingArtifactTrainerAlgorithm
+  checkpoint_dir: ./outputs/checkpoints
+  tensorboard_log: false
+  dataset_path: http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train-7ef727c2e789/train/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260419%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260419T133754Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=2f6d1e227e8ca843077025547a63445c52d44b159f1b4834f1c5fa1b3ea7e50e
+  artifact_output_dir: outputs/reward_shaping/benchmark_runs/20260419T133100Z_round2/artifact
+  trainer:
+    algorithm: top
+    device: cpu
+    representation_epochs: 20
+    subgoal_epochs: 20
+    batch_size: 512
+    latent_dim: 64
+    representation_hidden_dims:
+    - 128
+    - 128
+    subgoal_hidden_dims:
+    - 128
+    - 128
+    task_type: goal_conditioned
+    goal_subgoal_n: -1
+    train_ratio: 0.8
+    seed: 20260419

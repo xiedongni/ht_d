@@ -1,0 +1,214 @@
+name: training_rllib_ppo
+slot: training
+replaceable: true
+title: RLlib PPO 训练模板
+description: 基于 RLlib PPOConfig 的完整 PPO 训练模板，适合单智能体场景，也保留可选的 multi_agent 配置块。
+tags: [module, training, ppo]
+tasks: [train, train_and_evaluate, evaluate, run]
+config_fragment:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: PPO
+  framework: torch
+  total_timesteps: 30000
+  n_envs: 2
+  learning_rate: 5.0e-5
+  lr_schedule: null
+  gamma: 0.99
+  use_critic: true
+  use_gae: true
+  gae_lambda: 1.0
+  use_kl_loss: true
+  kl_coeff: 0.2
+  kl_target: 0.01
+  ent_coef: 0.0
+  entropy_coeff_schedule: null
+  vf_coef: 1.0
+  vf_clip_param: 10.0
+  max_grad_norm: null
+  n_steps: 200
+  batch_size: 128
+  n_epochs: 30
+  clip_range: 0.3
+  checkpoint_dir: ./checkpoints/ppo
+  save_freq: 10000
+  n_eval_episodes: 10
+  deterministic_eval: true
+  evaluate_after_training: false
+  rllib:
+    disable_env_checking: true
+    num_env_runners: 2
+    num_envs_per_env_runner: 1
+    num_cpus_per_env_runner: 1
+    num_gpus_per_env_runner: 0
+    num_learners: 0
+    num_gpus_per_learner: 0
+    train_batch_size: 4000
+    minibatch_size: 128
+    rollout_fragment_length: auto
+    model: {}
+    multi_agent:
+      enabled: false
+      shared_policy: true
+      policies_to_train: []
+      count_steps_by: env_steps
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.impl.rllib_rl]
+    name:
+      type: string
+      enum: [RLlibRL]
+    algorithm:
+      type: string
+      enum: [PPO]
+    framework:
+      type: string
+      enum: [torch]
+    total_timesteps:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    n_envs:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    learning_rate:
+      type: number
+      range:
+        kind: interval
+        minimum: 0
+        maximum: null
+        minimum_inclusive: false
+        maximum_inclusive: false
+    lr_schedule:
+      type: array
+      nullable: true
+      items:
+        type: array
+        items:
+          type: number
+    gamma:
+      type: number
+      range:
+        kind: interval
+        minimum: 0
+        maximum: 1
+        minimum_inclusive: false
+        maximum_inclusive: true
+    use_critic:
+      type: boolean
+    use_gae:
+      type: boolean
+    gae_lambda:
+      type: number
+    use_kl_loss:
+      type: boolean
+    kl_coeff:
+      type: number
+    kl_target:
+      type: number
+    ent_coef:
+      type: number
+    entropy_coeff_schedule:
+      type: array
+      nullable: true
+      items:
+        type: array
+        items:
+          type: number
+    vf_coef:
+      type: number
+    vf_clip_param:
+      type: number
+    max_grad_norm:
+      type: number
+      nullable: true
+    n_steps:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    batch_size:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    n_epochs:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    clip_range:
+      type: number
+    checkpoint_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    save_freq:
+      type: integer
+    n_eval_episodes:
+      type: integer
+    deterministic_eval:
+      type: boolean
+    evaluate_after_training:
+      type: boolean
+    rllib:
+      type: object
+      fields:
+        disable_env_checking:
+          type: boolean
+        num_env_runners:
+          type: integer
+        num_envs_per_env_runner:
+          type: integer
+        num_cpus_per_env_runner:
+          type: number
+        num_gpus_per_env_runner:
+          type: number
+        num_learners:
+          type: integer
+        num_gpus_per_learner:
+          type: number
+        train_batch_size:
+          type: integer
+        minibatch_size:
+          type: integer
+        rollout_fragment_length:
+          type: [integer, string]
+        model:
+          type: object
+          additional_properties: true
+        multi_agent:
+          type: object
+          fields:
+            enabled:
+              type: boolean
+            shared_policy:
+              type: boolean
+            policies_to_train:
+              type: array
+              items:
+                type: string
+            count_steps_by:
+              type: string

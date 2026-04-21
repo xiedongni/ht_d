@@ -1,0 +1,54 @@
+# Summary CSV export template for evaluation records.
+# This is the concise version of `export_eval_csv_full_template.yaml`.
+
+roots:
+  - ./artifacts/exported/jobs
+
+storage:
+  backend: minio
+  s3:
+    endpoint_url: http://192.168.99.242:9000
+    access_key_id: htminioadmin
+    secret_access_key: 0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3
+    region_name: us-east-1
+    addressing_style: path
+    verify_ssl: false
+
+recursive: true
+
+filters:
+  tasks: []
+  min_win_rate:
+  max_win_rate:
+  min_success_rate:
+  max_success_rate:
+  created_after:
+  created_before:
+
+query:
+  from: evaluation_records
+  select:
+    - job_id
+    - task
+    - created_at
+    - {expr: "metrics.num_episodes", alias: "num_episodes"}
+    - {expr: "metrics.mean_reward", alias: "mean_reward"}
+    - {expr: "metrics.mean_episode_length", alias: "mean_episode_length"}
+    - {expr: "metrics.success_rate", alias: "success_rate"}
+    - {expr: "metrics.win_rate", alias: "win_rate"}
+    - {expr: "step_trace.enabled", alias: "step_trace_enabled"}
+    - {expr: "paths.tensorboard_path", alias: "tensorboard_path"}
+    - {expr: "paths.evaluation_results_path", alias: "evaluation_results_path"}
+    - {expr: "paths.step_trace_path", alias: "step_trace_path"}
+  where: []
+  group_by: []
+  having: []
+  order_by:
+    - {expr: "created_at", direction: "desc"}
+    - {expr: "win_rate", direction: "desc"}
+  offset: 0
+  limit: 500
+
+output:
+  path: s3://ht-artifacts/demo/stable_v2_remote/exports/evaluation_summary.csv
+  compression:

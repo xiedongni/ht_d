@@ -1,0 +1,12 @@
+name: mul_env_satellite_chase
+
+task:
+  type: multi_agent_chase
+  objective: red_capture_blue
+  reward:
+    reward_scale: 1.0e-4
+    red_reward_threshold: 3000.0
+    red_team_weight: 0.5
+    red_personal_weight: 0.5
+  success:
+    capture_distance_m: 3000.0

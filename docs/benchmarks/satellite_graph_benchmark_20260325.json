@@ -1,0 +1,260 @@
+[
+  {
+    "scenario": "light",
+    "agents": "1v1",
+    "backend": "sequential",
+    "propagation_workers": 1,
+    "parallel_degree": 1,
+    "ray_remote_args": {
+      "_enabled": false
+    },
+    "create_ms": 597.852,
+    "reset_ms": 0.177,
+    "step0_ms": 1546.336,
+    "later_avg_ms": 3.232
+  },
+  {
+    "scenario": "light",
+    "agents": "1v1",
+    "backend": "ray_tasks",
+    "propagation_workers": 2,
+    "parallel_degree": 2,
+    "ray_remote_args": {
+      "_enabled": true
+    },
+    "create_ms": 1.292,
+    "reset_ms": 0.151,
+    "step0_ms": 2331.332,
+    "later_avg_ms": 7.605
+  },
+  {
+    "scenario": "light",
+    "agents": "1v1",
+    "backend": "ray_actors",
+    "propagation_workers": 2,
+    "parallel_degree": 2,
+    "ray_remote_args": {
+      "_enabled": true,
+      "_mode": "actors"
+    },
+    "create_ms": 2.902,
+    "reset_ms": 0.372,
+    "step0_ms": 2298.979,
+    "later_avg_ms": 4.247
+  },
+  {
+    "scenario": "light",
+    "agents": "2v2",
+    "backend": "sequential",
+    "propagation_workers": 1,
+    "parallel_degree": 1,
+    "ray_remote_args": {
+      "_enabled": false
+    },
+    "create_ms": 3.546,
+    "reset_ms": 0.568,
+    "step0_ms": 17.106,
+    "later_avg_ms": 11.97
+  },
+  {
+    "scenario": "light",
+    "agents": "2v2",
+    "backend": "ray_tasks",
+    "propagation_workers": 4,
+    "parallel_degree": 4,
+    "ray_remote_args": {
+      "_enabled": true
+    },
+    "create_ms": 1.424,
+    "reset_ms": 0.231,
+    "step0_ms": 2292.197,
+    "later_avg_ms": 12.769
+  },
+  {
+    "scenario": "light",
+    "agents": "2v2",
+    "backend": "ray_actors",
+    "propagation_workers": 4,
+    "parallel_degree": 4,
+    "ray_remote_args": {
+      "_enabled": true,
+      "_mode": "actors"
+    },
+    "create_ms": 3.269,
+    "reset_ms": 0.568,
+    "step0_ms": 2540.045,
+    "later_avg_ms": 7.231
+  },
+  {
+    "scenario": "light",
+    "agents": "4v4",
+    "backend": "sequential",
+    "propagation_workers": 1,
+    "parallel_degree": 1,
+    "ray_remote_args": {
+      "_enabled": false
+    },
+    "create_ms": 4.2,
+    "reset_ms": 1.12,
+    "step0_ms": 32.196,
+    "later_avg_ms": 14.591
+  },
+  {
+    "scenario": "light",
+    "agents": "4v4",
+    "backend": "ray_tasks",
+    "propagation_workers": 8,
+    "parallel_degree": 8,
+    "ray_remote_args": {
+      "_enabled": true
+    },
+    "create_ms": 1.98,
+    "reset_ms": 0.45,
+    "step0_ms": 39.459,
+    "later_avg_ms": 25.275
+  },
+  {
+    "scenario": "light",
+    "agents": "4v4",
+    "backend": "ray_actors",
+    "propagation_workers": 8,
+    "parallel_degree": 8,
+    "ray_remote_args": {
+      "_enabled": true,
+      "_mode": "actors"
+    },
+    "create_ms": 4.374,
+    "reset_ms": 1.109,
+    "step0_ms": 2573.368,
+    "later_avg_ms": 8.452
+  },
+  {
+    "scenario": "heavy",
+    "agents": "1v1",
+    "backend": "sequential",
+    "propagation_workers": 1,
+    "parallel_degree": 1,
+    "ray_remote_args": {
+      "_enabled": false
+    },
+    "create_ms": 4.689,
+    "reset_ms": 1.153,
+    "step0_ms": 330.216,
+    "later_avg_ms": 7.396
+  },
+  {
+    "scenario": "heavy",
+    "agents": "1v1",
+    "backend": "ray_tasks",
+    "propagation_workers": 2,
+    "parallel_degree": 2,
+    "ray_remote_args": {
+      "_enabled": true
+    },
+    "create_ms": 1.936,
+    "reset_ms": 0.471,
+    "step0_ms": 427.028,
+    "later_avg_ms": 11.262
+  },
+  {
+    "scenario": "heavy",
+    "agents": "1v1",
+    "backend": "ray_actors",
+    "propagation_workers": 2,
+    "parallel_degree": 2,
+    "ray_remote_args": {
+      "_enabled": true,
+      "_mode": "actors"
+    },
+    "create_ms": 4.834,
+    "reset_ms": 1.138,
+    "step0_ms": 2665.601,
+    "later_avg_ms": 6.707
+  },
+  {
+    "scenario": "heavy",
+    "agents": "2v2",
+    "backend": "sequential",
+    "propagation_workers": 1,
+    "parallel_degree": 1,
+    "ray_remote_args": {
+      "_enabled": false
+    },
+    "create_ms": 6.236,
+    "reset_ms": 2.355,
+    "step0_ms": 37.136,
+    "later_avg_ms": 15.32
+  },
+  {
+    "scenario": "heavy",
+    "agents": "2v2",
+    "backend": "ray_tasks",
+    "propagation_workers": 4,
+    "parallel_degree": 4,
+    "ray_remote_args": {
+      "_enabled": true
+    },
+    "create_ms": 2.754,
+    "reset_ms": 0.907,
+    "step0_ms": 447.229,
+    "later_avg_ms": 19.497
+  },
+  {
+    "scenario": "heavy",
+    "agents": "2v2",
+    "backend": "ray_actors",
+    "propagation_workers": 4,
+    "parallel_degree": 4,
+    "ray_remote_args": {
+      "_enabled": true,
+      "_mode": "actors"
+    },
+    "create_ms": 6.26,
+    "reset_ms": 2.202,
+    "step0_ms": 2865.121,
+    "later_avg_ms": 14.151
+  },
+  {
+    "scenario": "heavy",
+    "agents": "4v4",
+    "backend": "sequential",
+    "propagation_workers": 1,
+    "parallel_degree": 1,
+    "ray_remote_args": {
+      "_enabled": false
+    },
+    "create_ms": 12.259,
+    "reset_ms": 4.897,
+    "step0_ms": 44.643,
+    "later_avg_ms": 29.004
+  },
+  {
+    "scenario": "heavy",
+    "agents": "4v4",
+    "backend": "ray_tasks",
+    "propagation_workers": 8,
+    "parallel_degree": 8,
+    "ray_remote_args": {
+      "_enabled": true
+    },
+    "create_ms": 4.283,
+    "reset_ms": 2.058,
+    "step0_ms": 80.531,
+    "later_avg_ms": 33.494
+  },
+  {
+    "scenario": "heavy",
+    "agents": "4v4",
+    "backend": "ray_actors",
+    "propagation_workers": 8,
+    "parallel_degree": 8,
+    "ray_remote_args": {
+      "_enabled": true,
+      "_mode": "actors"
+    },
+    "create_ms": 6.648,
+    "reset_ms": 3.415,
+    "step0_ms": 2865.049,
+    "later_avg_ms": 17.65
+  }
+]

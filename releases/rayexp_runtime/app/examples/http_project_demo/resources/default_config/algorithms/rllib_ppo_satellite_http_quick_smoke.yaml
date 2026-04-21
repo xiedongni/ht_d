@@ -1,0 +1,41 @@
+name: rllib_ppo_satellite_http_quick_smoke
+export_name: rllib_ppo_satellite_http_quick_smoke
+
+training:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: PPO
+  framework: torch
+  total_timesteps: 4096
+  learning_rate: 1.0e-04
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.1
+  ent_coef: 1.0e-03
+  vf_coef: 0.8
+  max_grad_norm: 0.3
+  n_steps: 32
+  batch_size: 256
+  n_epochs: 2
+  n_eval_episodes: 8
+  deterministic_eval: true
+  checkpoint_dir: ./outputs/checkpoints/http_project_demo_satellite_quick_smoke
+  tensorboard_log: false
+  rllib:
+    disable_env_checking: true
+    num_env_runners: 4
+    num_envs_per_env_runner: 1
+    num_cpus_per_env_runner: 1
+    num_gpus_per_env_runner: 0
+    num_learners: 0
+    num_gpus_per_learner: 0
+    train_batch_size: 1024
+    minibatch_size: 256
+    rollout_fragment_length: 32
+    model:
+      fcnet_hiddens: [64, 64]
+      fcnet_activation: tanh
+
+evaluation:
+  num_episodes: 8
+  output_dir: ./outputs/evaluation/http_project_demo_satellite_quick_smoke

@@ -1,0 +1,135 @@
+name: job_http_project_demo_satellite_train_quick_smoke
+slot: job
+replaceable: false
+title: HTTP Project Demo 卫星训练模板
+description: 本地项目内可直接提交的卫星训练模板，适合先产出 checkpoint 再单独评估。
+tags: [project, job, satellite, train]
+tasks: [train]
+config_fragment:
+  task: train
+  training:
+    module: src.impl.rllib_rl
+    name: RLlibRL
+    algorithm: PPO
+    framework: torch
+    total_timesteps: 4096
+    learning_rate: 0.0001
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.1
+    ent_coef: 0.001
+    vf_coef: 0.8
+    max_grad_norm: 0.3
+    n_steps: 32
+    batch_size: 256
+    n_epochs: 2
+    n_eval_episodes: 8
+    deterministic_eval: true
+    checkpoint_dir: ./outputs/checkpoints/http_project_demo_satellite_train_quick_smoke
+    tensorboard_log: false
+    rllib:
+      disable_env_checking: true
+      num_env_runners: 4
+      num_envs_per_env_runner: 1
+      num_cpus_per_env_runner: 1
+      num_gpus_per_env_runner: 0
+      num_learners: 0
+      num_gpus_per_learner: 0
+      train_batch_size: 1024
+      minibatch_size: 256
+      rollout_fragment_length: 32
+      model:
+        fcnet_hiddens: [64, 64]
+        fcnet_activation: tanh
+  storage:
+    enabled: true
+    backend: filesystem
+    root_dir: ./artifacts/exported
+  environment:
+    module: src.envs.ob_gym_multi_satellite
+    class: MultiAgentOrbitalSatelliteGraphEnv
+    training_agent_key: red_0
+    multi_agent_env: true
+    use_compute_graph_proxy: true
+    simulation_ref: satellite_1v1_http_quick_hybrid_smoke_simulation
+    simulation_backend:
+      module: src.envs.satellite_backends
+      class: OrbitalMechanicsSimulationBackend
+    action_mode: thruster_control
+    observation_mode: hybrid
+    initial_state_mode: random
+    random_red_distance_range: [0.0, 60.0]
+    random_blue_distance_range: [800.0, 1200.0]
+    random_red_speed_range: [0.0, 0.01]
+    random_blue_speed_range: [0.0, 0.02]
+    random_pair_distance_range: [900.0, 1100.0]
+    max_episode_steps: 24
+    dt: 10.0
+    R_cap: 900.0
+    capture_bonus: 20.0
+    capture_requires_visibility: false
+    capture_relative_speed_threshold: 8.0
+    timeout_penalty: 10.0
+    n: 7.27e-05
+    have_sun: false
+    have_fuel_constraint: true
+    sun_visibility_angle: 0.1745329252
+    sun_phase: 1.57079632679
+    reference_orbit_radius: 6878.0
+    propagation_backend: sequential
+    propagation_workers: 1
+    num_red: 1
+    num_blue: 1
+    red_names: [red_0]
+    blue_names: [blue_0]
+    reward_scale: 0.5
+    red_reward_threshold: 4000.0
+    red_reward_mode: capture_aligned
+    capture_aligned_progress_weight: 2.0
+    capture_aligned_proximity_weight: 0.5
+    capture_aligned_ready_weight: 4.0
+    capture_aligned_overspeed_penalty_weight: 4.0
+    capture_aligned_shaping_radius: 1200.0
+    capture_aligned_progress_normalizer: 150.0
+    step_penalty: 0.02
+    red_team_weight: 0.7
+    red_personal_weight: 0.3
+    fuel_exhausted_penalty: 0.5
+    red_guidance_reward_weight: 0.0
+    task:
+      type: multi_agent_satellite_capture
+      objective: red_capture_blue
+      evaluation:
+        export_step_trace: true
+        derive_body_axes_from_quaternion: true
+    agents:
+      blue_0:
+        module: src.impl.basic_policy
+        class: BasicPolicy
+        policy_module: demo_ext.blue_policies
+        inference_only: true
+        agent_name: blue_0
+        policy_class: SatelliteGreedyImpulsePolicy
+        parameters:
+          action_gain: 1.0
+schema:
+  type: object
+  fields:
+    task:
+      type: string
+      enum: [train]
+    training:
+      type: object
+      additional_properties: true
+    storage:
+      type: object
+      additional_properties: true
+    environment:
+      type: object
+      additional_properties: true
+    runtime_extensions:
+      type: object
+      additional_properties: true
+    service:
+      type: object
+      additional_properties: true

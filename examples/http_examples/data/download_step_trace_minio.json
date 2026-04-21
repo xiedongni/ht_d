@@ -1,0 +1,20 @@
+{
+  "path": "s3://ht-artifacts/tutorial/http_quick_minio_train_eval/jobs/f96e3ec2dbe84f9bbcc1e34229979603/evaluate/artifact_index.json",
+  "storage": {
+    "backend": "minio",
+    "s3": {
+      "endpoint_url": "http://192.168.99.242:9000",
+      "access_key_id": "htminioadmin",
+      "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+      "region_name": "us-east-1",
+      "addressing_style": "path",
+      "verify_ssl": false
+    }
+  },
+  "format": "jsonl.gz",
+  "episode": 1,
+  "start_step": 0,
+  "end_step": 50,
+  "limit": 5000,
+  "filename": "evaluation_steps_episode_1.jsonl.gz"
+}

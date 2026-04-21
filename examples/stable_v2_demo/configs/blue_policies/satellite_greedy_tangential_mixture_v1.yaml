@@ -1,0 +1,19 @@
+name: satellite_greedy_tangential_mixture_v1
+export_name: satellite_greedy_tangential_mixture_v1
+
+blue_policy:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteWeightedMixturePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    components:
+      - policy: greedy
+        weight: 0.7
+      - policy: tangential
+        weight: 0.3
+        reference_axis: z
+        radial_mix: 0.1

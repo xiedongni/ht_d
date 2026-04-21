@@ -1,0 +1,28 @@
+name: benchmark_20260419T133100Z_round2_shaping2000_env
+export_name: benchmark_20260419T133100Z_round2_shaping2000_env
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  adapter:
+    module: demo_ext.reward_shaping.adapter
+    name: ProjectSingleAgentAdapter
+  reward_shaping:
+    enabled: true
+    algorithm: top
+    artifact_path: http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train-e6002cfbcd25/train/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260419%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260419T134027Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=f9a2cf6dcf22d5b1719382e72f16f14bff9136ba59b7881fb969396c9d428be8
+    gamma: 0.995
+    beta: 0.2
+    beta_start: 0.0
+    beta_warmup_steps: 4096
+    phi_cap: 0.001
+    subgoal_update_interval: 8
+    use_tanh: true
+    device: cpu
+    state_adapter:
+      kind: satellite_sensor_only
+
+simulation_ref: satellite_1v1_sensor_only_sparse_simulation

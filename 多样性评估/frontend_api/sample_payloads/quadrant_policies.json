@@ -1,0 +1,77 @@
+{
+  "x_axis": "mean_blue_fuel_used",
+  "y_axis": "success_rate",
+  "split": {
+    "median_success_rate": 0.44,
+    "median_mean_blue_fuel": 1.5571276137112409
+  },
+  "points": [
+    {
+      "policy": "satellite_distance_switch_v1",
+      "n": 800,
+      "success_rate": 0.44,
+      "mean_episode_length": 17.25,
+      "mean_blue_fuel_used": 1.5643870379295128,
+      "mean_red_fuel_used": 3.4021788378580573,
+      "quadrant": "Q2_高成功_耗蓝方燃料",
+      "split_median_success_rate": 0.44,
+      "split_median_mean_blue_fuel": 1.5571276137112409
+    },
+    {
+      "policy": "satellite_greedy_impulse_v1",
+      "n": 800,
+      "success_rate": 0.395,
+      "mean_episode_length": 18.595,
+      "mean_blue_fuel_used": 1.6648315062262196,
+      "mean_red_fuel_used": 3.4515409285821654,
+      "quadrant": "Q4_低成功_耗蓝方燃料",
+      "split_median_success_rate": 0.44,
+      "split_median_mean_blue_fuel": 1.5571276137112409
+    },
+    {
+      "policy": "satellite_greedy_tangential_mixture_v1",
+      "n": 800,
+      "success_rate": 0.44,
+      "mean_episode_length": 17.645,
+      "mean_blue_fuel_used": 1.2261181681967879,
+      "mean_red_fuel_used": 3.436288272565071,
+      "quadrant": "Q1_高成功_省蓝方燃料",
+      "split_median_success_rate": 0.44,
+      "split_median_mean_blue_fuel": 1.5571276137112409
+    },
+    {
+      "policy": "satellite_random_impulse_v1",
+      "n": 800,
+      "success_rate": 0.5175,
+      "mean_episode_length": 16.27875,
+      "mean_blue_fuel_used": 1.5498681894929691,
+      "mean_red_fuel_used": 3.3910945896347324,
+      "quadrant": "Q1_高成功_省蓝方燃料",
+      "split_median_success_rate": 0.44,
+      "split_median_mean_blue_fuel": 1.5571276137112409
+    },
+    {
+      "policy": "satellite_tangential_escape_v1",
+      "n": 800,
+      "success_rate": 0.535,
+      "mean_episode_length": 15.86,
+      "mean_blue_fuel_used": 1.5123721950043134,
+      "mean_red_fuel_used": 3.3689577693885475,
+      "quadrant": "Q1_高成功_省蓝方燃料",
+      "split_median_success_rate": 0.44,
+      "split_median_mean_blue_fuel": 1.5571276137112409
+    },
+    {
+      "policy": "satellite_velocity_aware_escape_v1",
+      "n": 800,
+      "success_rate": 0.345,
+      "mean_episode_length": 19.195,
+      "mean_blue_fuel_used": 1.6920563682100542,
+      "mean_red_fuel_used": 3.4893866619586835,
+      "quadrant": "Q4_低成功_耗蓝方燃料",
+      "split_median_success_rate": 0.44,
+      "split_median_mean_blue_fuel": 1.5571276137112409
+    }
+  ],
+  "note": "前端可用 split 画十字参考线；点大小可映射 n 或 mean_episode_length。"
+}

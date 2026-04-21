@@ -1,0 +1,12 @@
+name: satellite_capture_eval_task
+export_name: satellite_capture_eval_task
+
+task:
+  type: multi_agent_satellite_capture
+  objective: red_capture_blue
+  evaluation:
+    export_step_trace: true
+    derive_body_axes_from_quaternion: true
+  notes:
+    - 使用真实卫星追击环境代码路径
+    - 通过 step trace hook 对四元数做体轴转换

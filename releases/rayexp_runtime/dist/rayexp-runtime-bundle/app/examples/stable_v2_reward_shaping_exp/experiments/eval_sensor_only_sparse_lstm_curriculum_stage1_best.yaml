@@ -1,0 +1,19 @@
+name: eval_sensor_only_sparse_lstm_curriculum_stage1_best
+
+experiment:
+  task: evaluate
+  environment: satellite_1v1_sensor_only_sparse_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_sensor_only_sparse_lstm
+  storage: local_default
+  blue_policy: satellite_greedy_impulse_v1
+  model_path: /workspace/RayRL_2/HT-EXP/examples/stable_v2_demo/artifacts/exported/jobs/25364012d02445d49daeaac275df03e2/train_and_evaluate/checkpoints/_best_eval/model.zip
+  evaluation:
+    num_episodes: 64
+    output_dir: ./outputs/evaluation_sensor_only_sparse_lstm_curriculum_stage1_best
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 2
+    simulation_parallelism:
+      mode: local_process

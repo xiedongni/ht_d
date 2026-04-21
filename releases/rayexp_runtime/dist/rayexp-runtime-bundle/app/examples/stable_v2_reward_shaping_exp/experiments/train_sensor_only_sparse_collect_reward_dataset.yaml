@@ -1,0 +1,37 @@
+name: train_sensor_only_sparse_collect_reward_dataset
+
+experiment:
+  task: train
+  environment: satellite_1v1_sensor_only_sparse_collect_dataset_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_sensor_only_sparse_lstm
+  storage: local_default
+  blue_policy: satellite_greedy_impulse_v1
+  training:
+    total_timesteps: 24_576
+    n_steps: 32
+    batch_size: 512
+    n_epochs: 4
+    seed: 20260419
+    tensorboard_log: false
+    rllib:
+      num_env_runners: 1
+      num_envs_per_env_runner: 1
+      num_cpus_per_env_runner: 1
+      train_batch_size: 512
+      minibatch_size: 256
+      rollout_fragment_length: 32
+      model:
+        fcnet_hiddens: [128, 128]
+        fcnet_activation: tanh
+        use_lstm: true
+        lstm_cell_size: 128
+        max_seq_len: 24
+        lstm_use_prev_action: true
+        lstm_use_prev_reward: true
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process

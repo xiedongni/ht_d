@@ -1,0 +1,114 @@
+# 航天器推进系统配置
+# 日期: 2026-01-30
+
+spacecraft:
+  name: "测试航天器"
+  center_of_mass: [0.0, 0.0, 0.0]  # 质心位置（m）
+
+# 主推进器配置
+# thruster_type可选值: CHEMICAL, ELECTRIC, SOLID, NUCLEAR, SOLAR_SAIL
+# chemical_subtype可选值: STORABLE, CRYOGENIC, METHANE
+# electric_subtype可选值: ION_THRUSTER, HALL_THRUSTER
+main_engines:
+  - engine_type: "main"
+    thruster_type: "CHEMICAL"  
+    chemical_subtype: "STORABLE"
+    name: "化学常温主推进器"
+    fuel_type: "N2H4/N2O4"
+    fuel_density: 1210.0  # kg/m³
+    max_thrust: 1000000.0  # N
+    isp: 320.0  # s
+    fuel_efficiency: 1.00  # 燃料效率
+    current_fuel: 1500.0  # kg
+    max_fuel: 3000.0  # kg
+    max_gimbal_angle: 8.0  # 度
+    position: [-2.0, 0.0, 0.0]  # m
+    direction: [1.0, 0.0, 0.0]
+    
+  - engine_type: "main"
+    thruster_type: "CHEMICAL"
+    chemical_subtype: "CRYOGENIC"
+    name: "化学低温主推进器"
+    fuel_type: "LOX/LH2"
+    fuel_density: 300.0  # kg/m³
+    max_thrust: 800000.0  # N
+    isp: 450.0  # s
+    fuel_efficiency: 1.00  # 燃料效率
+    current_fuel: 1000.0  # kg
+    max_fuel: 2500.0  # kg
+    max_gimbal_angle: 6.0  # 度
+    position: [-2.0, 0.5, 0.0]  # m
+    direction: [1.0, 0.0, 0.0]
+
+# 姿控推进器配置
+# thruster_type可选值：MONOPROPELLANT, BIPROPELLANT,  COLD_GAS, MICRO_ELECTRIC
+# monoprop_subtype可选值: HYDRAZINE, GREEN
+# micro_subtype可选值: PULSED_PLASMA, FIELD_EMISSION
+attitude_engines:
+  - engine_type: "attitude"
+    thruster_type: "MONOPROPELLANT"
+    monoprop_subtype: "HYDRAZINE"
+    name: "单组元姿控推进器-0"
+    fuel_type: "N2H4"
+    fuel_density: 1010.0  # kg/m³
+    rated_thrust: 4.0  # N
+    ips: 220.0  # s
+    fuel_efficiency: 1.00  # 燃料效率
+    current_fuel: 20.0  # kg
+    max_fuel: 40.0  # kg
+    min_impulse_bit: 0.002  # N·s
+    max_impulse_duration: 0.5  # s
+    min_impulse_duration: 0.01  # s
+    position: [0.0, 1.0, 1.0]  # m
+    direction: [0.0, -1.0, 0.0]
+    
+  - engine_type: "attitude"
+    thruster_type: "MONOPROPELLANT"
+    monoprop_subtype: "HYDRAZINE"
+    name: "单组元姿控推进器-1"
+    fuel_type: "N2H4"
+    fuel_density: 1010.0  # kg/m³
+    rated_thrust: 4.0  # N
+    ips: 220.0  # s
+    fuel_efficiency: 1.00  # 燃料效率
+    current_fuel: 30.0  # kg
+    max_fuel: 40.0  # kg
+    min_impulse_bit: 0.002  # N·s
+    max_impulse_duration: 0.5  # s
+    min_impulse_duration: 0.01  # s
+    position: [0.0, -1.0, 1.0]  # m
+    direction: [0.0, 1.0, 0.0]
+    
+  - engine_type: "attitude"
+    thruster_type: "MONOPROPELLANT"
+    monoprop_subtype: "GREEN"
+    name: "单组元姿控推进器-2"
+    fuel_type: "H2O2"
+    fuel_density: 1450.0  # kg/m³
+    rated_thrust: 3.0  # N
+    ips: 180.0  # s
+    fuel_efficiency: 1.00  # 燃料效率
+    current_fuel: 15.0  # kg
+    max_fuel: 30.0  # kg
+    min_impulse_bit: 0.003  # N·s
+    max_impulse_duration: 0.5  # s
+    min_impulse_duration: 0.01  # s
+    position: [0.0, 1.0, -1.0]  # m
+    direction: [0.0, 0.0, 1.0]
+    
+  - engine_type: "attitude"
+    thruster_type: "MONOPROPELLANT"
+    monoprop_subtype: "GREEN"
+    name: "单组元姿控推进器-3"
+    fuel_type: "H2O2"
+    fuel_density: 1450.0  # kg/m³
+    rated_thrust: 3.0  # N
+    ips: 180.0  # s
+    fuel_efficiency: 1.00  # 燃料效率
+    current_fuel: 15.0  # kg
+    max_fuel: 30.0  # kg
+    min_impulse_bit: 0.003  # N·s
+    max_impulse_duration: 0.5  # s
+    min_impulse_duration: 0.01  # s
+    position: [0.0, -1.0, -1.0]  # m
+    direction: [0.0, 0.0, -1.0]

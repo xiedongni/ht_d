@@ -1,0 +1,22 @@
+{
+  "jobs": {
+    "2fd87087c3814a0e882e4323593360bf": {
+      "completed_iterations": null,
+      "createdAt": "2026-04-10T05:08:07.892201+00:00",
+      "created_at": "2026-04-10T05:08:07.892201+00:00",
+      "finished_at": "2026-04-10T05:08:08.487017+00:00",
+      "jobId": "2fd87087c3814a0e882e4323593360bf",
+      "job_id": "2fd87087c3814a0e882e4323593360bf",
+      "logs_path": "/workspace/RayRL_2/HT-EXP/examples/stable_v2_demo/artifacts/job_store/jobs/2fd87087c3814a0e882e4323593360bf/logs.jsonl",
+      "message": "failed to start managed job actor",
+      "progress_percent": 0.0,
+      "snapshot_path": "/workspace/RayRL_2/HT-EXP/examples/stable_v2_demo/artifacts/job_store/jobs/2fd87087c3814a0e882e4323593360bf/snapshot.json",
+      "started_at": null,
+      "status": "failed",
+      "task": "train_and_evaluate",
+      "total_iterations": null,
+      "updatedAt": "2026-04-10T05:08:07.892222+00:00",
+      "updated_at": "2026-04-10T05:08:08.487033+00:00"
+    }
+  }
+}

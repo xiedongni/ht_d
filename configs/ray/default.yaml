@@ -1,0 +1,29 @@
+# Ray 配置
+
+# Ray集群地址；HTTP 服务管理脚本默认会优先读取这里
+address: "ray://192.168.99.242:10001"
+
+# 本地Ray配置（当address为null时使用）
+local:
+  num_cpus: 4
+  num_gpus: 0
+  object_store_memory: 2000000000  # 2GB
+  dashboard_host: "0.0.0.0"
+  dashboard_port: 8265
+
+# 远程任务配置
+remote:
+  num_cpus_per_task: 1
+  num_gpus_per_task: 1
+  memory_per_task: 1000000000  # 1GB
+  max_concurrent_tasks: 100
+
+# 对象存储配置
+object_store:
+  memory: 4000000000  # 4GB
+  plasma_directory: "/tmp"
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s %(levelname)s %(message)s"

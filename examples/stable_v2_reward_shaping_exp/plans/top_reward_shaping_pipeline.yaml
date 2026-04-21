@@ -1,0 +1,89 @@
+name: top_reward_shaping_pipeline
+
+plan:
+  inputs:
+    baseline_total_timesteps:
+      default: 393216
+      description: Baseline train total timesteps.
+    baseline_eval_episodes:
+      default: 24
+      description: Baseline train internal evaluation episodes.
+    baseline_result_episodes:
+      default: 64
+      description: Baseline final evaluation episodes.
+    dataset_num_episodes:
+      default: 2000
+      description: Offline dataset collection episodes.
+    shaped_total_timesteps:
+      default: 65536
+      description: Reward-shaped train total timesteps.
+    shaped_eval_episodes:
+      default: 16
+      description: Reward-shaped train internal evaluation episodes.
+    shaped_result_episodes:
+      default: 16
+      description: Reward-shaped final evaluation episodes.
+
+  execution:
+    mode: sequential
+    fail_fast: true
+    poll_interval_s: 10
+
+  steps:
+    - id: baseline_train
+      name: Baseline Train And Evaluate
+      experiment_ref: experiments/train_eval_sensor_only_sparse_lstm_plan.yaml
+      bindings:
+        training.total_timesteps: ${inputs.baseline_total_timesteps}
+        training.n_eval_episodes: ${inputs.baseline_eval_episodes}
+        training.best_checkpoint_num_episodes: ${inputs.baseline_eval_episodes}
+        evaluation.num_episodes: ${inputs.baseline_result_episodes}
+      outputs:
+        checkpoint_path: ${result.checkpoint_path}
+        win_rate: ${result.evaluation_results.win_rate}
+        success_rate: ${result.evaluation_results.success_rate}
+
+    - id: collect_dataset
+      name: Collect Offline Dataset
+      experiment_ref: experiments/collect_sensor_only_sparse_top_dataset_plan.yaml
+      depends_on: [baseline_train]
+      bindings:
+        training.model_path: ${steps.baseline_train.outputs.checkpoint_path}
+        training.dataset_dir: ./outputs/reward_shaping/plan_runs/top_pipeline/dataset
+        training.num_episodes: ${inputs.dataset_num_episodes}
+      outputs:
+        dataset_bundle_path: ${result.checkpoint_path}
+
+    - id: train_artifact
+      name: Train TOP Artifact
+      experiment_ref: experiments/train_reward_shaping_artifact_top_plan.yaml
+      depends_on: [collect_dataset]
+      bindings:
+        training.dataset_path: ${steps.collect_dataset.outputs.dataset_bundle_path}
+        training.artifact_output_dir: ./outputs/reward_shaping/plan_runs/top_pipeline/artifact
+      outputs:
+        artifact_bundle_path: ${result.checkpoint_path}
+
+    - id: shaped_train
+      name: Train And Evaluate With TOP Shaping
+      experiment_ref: experiments/train_eval_sensor_only_sparse_lstm_top_shaping_plan.yaml
+      depends_on: [train_artifact]
+      bindings:
+        environment.reward_shaping.artifact_path: ${steps.train_artifact.outputs.artifact_bundle_path}
+        environment.environment.reward_shaping.artifact_path: ${steps.train_artifact.outputs.artifact_bundle_path}
+        training.total_timesteps: ${inputs.shaped_total_timesteps}
+        training.n_eval_episodes: ${inputs.shaped_eval_episodes}
+        training.best_checkpoint_num_episodes: ${inputs.shaped_eval_episodes}
+        evaluation.num_episodes: ${inputs.shaped_result_episodes}
+      outputs:
+        checkpoint_path: ${result.checkpoint_path}
+        win_rate: ${result.evaluation_results.win_rate}
+        success_rate: ${result.evaluation_results.success_rate}
+
+  outputs:
+    baseline_checkpoint_path: ${steps.baseline_train.outputs.checkpoint_path}
+    baseline_win_rate: ${steps.baseline_train.outputs.win_rate}
+    dataset_bundle_path: ${steps.collect_dataset.outputs.dataset_bundle_path}
+    artifact_bundle_path: ${steps.train_artifact.outputs.artifact_bundle_path}
+    shaped_checkpoint_path: ${steps.shaped_train.outputs.checkpoint_path}
+    shaped_win_rate: ${steps.shaped_train.outputs.win_rate}

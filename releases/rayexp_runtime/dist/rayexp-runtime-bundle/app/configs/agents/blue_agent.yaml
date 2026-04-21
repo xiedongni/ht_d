@@ -1,0 +1,4 @@
+module: src.impl.basic_policy
+name: BasicPolicy
+policy: greedy_B_impulse
+# policy: random_B_impulse

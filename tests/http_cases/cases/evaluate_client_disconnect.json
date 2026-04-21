@@ -1,0 +1,73 @@
+{
+  "name": "evaluate_client_disconnect",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/health"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.status": "up"
+        }
+      }
+    },
+    {
+      "when": "{{ using_embedded_service }}",
+      "action": "request_expect_error",
+      "request": {
+        "method": "POST",
+        "path": "/evaluate",
+        "timeout": 0.2,
+        "json": {
+          "config": "",
+          "service": {
+            "test_submit_delay_seconds": 2.0
+          }
+        }
+      },
+      "expect_error": {
+        "type": "ReadTimeout"
+      },
+      "capture": {
+        "error_type": "disconnect_error_type",
+        "error_message": "disconnect_error_message"
+      }
+    },
+    {
+      "when": "{{ using_embedded_service }}",
+      "action": "sleep",
+      "seconds": 2.3
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/health"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.status": "up"
+        }
+      }
+    }
+  ]
+}

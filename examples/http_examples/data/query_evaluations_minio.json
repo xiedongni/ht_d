@@ -1,0 +1,27 @@
+{
+  "roots": [
+    "s3://ht-artifacts/tutorial/http_quick_minio_train_eval/jobs"
+  ],
+  "storage": {
+    "backend": "minio",
+    "s3": {
+      "endpoint_url": "http://192.168.99.242:9000",
+      "access_key_id": "htminioadmin",
+      "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+      "region_name": "us-east-1",
+      "addressing_style": "path",
+      "verify_ssl": false
+    }
+  },
+  "filters": {
+    "tasks": [
+      "evaluate"
+    ],
+    "has_step_trace": true,
+    "min_win_rate": 0.1
+  },
+  "sort_by": "created_at",
+  "sort_order": "desc",
+  "offset": 0,
+  "limit": 20
+}

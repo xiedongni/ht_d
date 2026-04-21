@@ -1,0 +1,3591 @@
+{
+  "schemaVersion": 1,
+  "jobId": "aaec937fbfdf4d039e5629f349939bf5",
+  "task": "evaluate",
+  "createdAt": "2026-04-12T13:44:14.531305+00:00",
+  "storage": {
+    "enabled": true,
+    "backend": "minio",
+    "bucket": "ht-artifacts",
+    "rootDir": "s3://ht-artifacts/demo/stable_v2_remote",
+    "jobRoot": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb",
+    "taskRoot": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate",
+    "endpointUrl": "http://192.168.99.242:9000",
+    "nfs": {}
+  },
+  "artifacts": {
+    "serviceLogPath": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service/evaluate.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T134414Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=1bde976432ca6c882644a99248ea633598820f18a45f1efa975aad34fa34ef0d",
+    "coordinatorLogPath": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T134414Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=35898fe87f921dd3bef4aa4097affd12fc6c293a4d65988e473ea615e9fd62c9",
+    "checkpointPath": null,
+    "modelPath": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train-cc6126fd4b49/train/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T124511Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=31c5c5f0c6bc7bd97229e262638278f3d636648e29a379a141a860030758596b",
+    "evaluationResultsPath": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_results.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T134414Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=e78fea8fea59075bce8dc9d9688cfb10a81a0189bb8ac2557a55ff407b42312c",
+    "tensorboardPath": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard.bundle.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T134414Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=c724fe5a74d4b732afb351d0b017546b12e80931189df6d6ae15a67271c028f7",
+    "trainingHistoryPath": null,
+    "stepTracePath": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_steps.jsonl?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T134414Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=519b46e237bc7917521d4cdd7fc50a94873e161832eddaa73738e2780c4ca083",
+    "artifactIndexPath": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/artifact_index.json"
+  },
+  "source": {
+    "modelPath": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train-cc6126fd4b49/train/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T124511Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=31c5c5f0c6bc7bd97229e262638278f3d636648e29a379a141a860030758596b"
+  },
+  "config": {
+    "submitted": {
+      "task": "evaluate",
+      "ray": {
+        "mode": "remote",
+        "address": "auto",
+        "jobs_api_py_executable": "/opt/python31019/bin/python3.10",
+        "client_runtime_env": {
+          "enabled": true,
+          "storage": {
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "root_dir": "tutorial/rayexp_client_runtime_env",
+            "local_cache_dir": "./artifacts/cache/runtime_env_bundle",
+            "s3": {
+              "endpoint_url": "http://192.168.99.242:9000",
+              "access_key_id": "htminioadmin",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "region_name": "us-east-1",
+              "addressing_style": "path",
+              "presign_expiration_s": 604800,
+              "verify_ssl": false
+            }
+          }
+        },
+        "jobs_api_original_address": "ray://192.168.99.242:10001",
+        "jobs_api_in_cluster": true
+      },
+      "training": {
+        "module": "src.impl.rllib_rl",
+        "name": "RLlibRL",
+        "algorithm": "PPO",
+        "framework": "torch",
+        "total_timesteps": 131072,
+        "learning_rate": 0.0003,
+        "gamma": 0.995,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.0005,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "n_envs": 4,
+        "n_steps": 32,
+        "batch_size": 512,
+        "n_epochs": 6,
+        "n_eval_episodes": 16,
+        "deterministic_eval": true,
+        "checkpoint_dir": "./outputs/checkpoints",
+        "tensorboard_log": true,
+        "rllib": {
+          "disable_env_checking": true,
+          "num_env_runners": 2,
+          "num_envs_per_env_runner": 2,
+          "num_cpus_per_env_runner": 1,
+          "num_gpus_per_env_runner": 0,
+          "num_learners": 0,
+          "num_gpus_per_learner": 0,
+          "train_batch_size": 1024,
+          "minibatch_size": 256,
+          "rollout_fragment_length": 32,
+          "model": {
+            "fcnet_hiddens": [
+              128,
+              128
+            ],
+            "fcnet_activation": "tanh",
+            "use_lstm": true,
+            "lstm_cell_size": 128,
+            "max_seq_len": 24,
+            "lstm_use_prev_action": true,
+            "lstm_use_prev_reward": true
+          }
+        }
+      },
+      "storage": {
+        "enabled": true,
+        "backend": "minio",
+        "bucket": "ht-artifacts",
+        "root_dir": "demo/stable_v2_remote",
+        "local_cache_dir": "./artifacts/cache/minio_remote_242",
+        "s3": {
+          "endpoint_url": "http://192.168.99.242:9000",
+          "access_key_id": "htminioadmin",
+          "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+          "region_name": "us-east-1",
+          "addressing_style": "path",
+          "presign_expiration_s": 604800,
+          "verify_ssl": false
+        }
+      },
+      "environment": {
+        "module": "src.envs.ob_gym_multi_satellite",
+        "class": "MultiAgentOrbitalSatelliteGraphEnv",
+        "environment": {
+          "module": "src.envs.ob_gym_multi_satellite",
+          "class": "MultiAgentOrbitalSatelliteGraphEnv",
+          "training_agent_key": "red_0",
+          "multi_agent_env": true,
+          "use_compute_graph_proxy": true,
+          "observation_mode": "sensor_only",
+          "action_mode": "thruster_control",
+          "initial_state_mode": "random",
+          "random_seed": 20260411,
+          "random_red_distance_range": [
+            0.0,
+            40.0
+          ],
+          "random_blue_distance_range": [
+            950.0,
+            1100.0
+          ],
+          "random_red_speed_range": [
+            0.0,
+            0.002
+          ],
+          "random_blue_speed_range": [
+            0.0,
+            0.005
+          ],
+          "random_pair_distance_range": [
+            950.0,
+            1100.0
+          ],
+          "max_episode_steps": 24,
+          "R_cap": 900.0,
+          "capture_bonus": 1.0,
+          "capture_requires_visibility": false,
+          "capture_relative_speed_threshold": 8.0,
+          "timeout_penalty": 0.0,
+          "n": 1.991e-07,
+          "have_sun": false,
+          "have_fuel_constraint": true,
+          "sun_visibility_angle": 0.1745329252,
+          "sun_phase": 1.57079632679,
+          "reference_orbit_radius": 6878.0,
+          "propagation_backend": "ray_actors",
+          "propagation_workers": 4
+        },
+        "simulation": {
+          "simulation_backend": {
+            "module": "src.envs.satellite_backends",
+            "class": "OrbitalMechanicsSimulationBackend"
+          },
+          "dt": 10.0,
+          "num_red": 1,
+          "num_blue": 1,
+          "red_names": [
+            "red_0"
+          ],
+          "blue_names": [
+            "blue_0"
+          ],
+          "reward_scale": 0.0,
+          "red_reward_threshold": 4000.0,
+          "red_reward_mode": "absolute",
+          "step_penalty": 0.0,
+          "red_team_weight": 1.0,
+          "red_personal_weight": 0.0,
+          "fuel_exhausted_penalty": 0.0,
+          "red_guidance_reward_weight": 0.0,
+          "red_satellite": {
+            "spacecraft": {
+              "name": "Red Chaser",
+              "dry_mass": 25.0,
+              "center_of_mass": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "body_quaternion": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sensor_quaternion": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "fuel_budget_dv": 4.0,
+            "A_over_m": 0.008,
+            "C_R": 1.2,
+            "C_D": 2.2,
+            "frontal_area_m2": 0.12,
+            "sunlit_area_m2": 0.12,
+            "main_engines": [
+              {
+                "engine_type": "main",
+                "thruster_type": "CHEMICAL",
+                "name": "red main",
+                "fuel_type": "Hydrazine",
+                "current_fuel": 1.5,
+                "max_fuel": 1.5,
+                "max_thrust": 2.0,
+                "isp": 230.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "attitude_engines": [
+              {
+                "engine_type": "attitude",
+                "thruster_type": "MONOPROPELLANT",
+                "name": "red attitude 0",
+                "fuel_type": "Hydrazine",
+                "current_fuel": 0.4,
+                "max_fuel": 0.4,
+                "rated_thrust": 0.2,
+                "ips": 200.0,
+                "min_impulse_bit": 0.001,
+                "max_impulse_duration": 0.5,
+                "min_impulse_duration": 0.01,
+                "position": [
+                  0.0,
+                  0.2,
+                  0.0
+                ],
+                "direction": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ]
+              }
+            ],
+            "sensors": [
+              "gyro",
+              {
+                "id": "tracking_sensor",
+                "type": "tracking_sensor",
+                "fov_deg": 60.0,
+                "enable_sun": false,
+                "enable_noise": false,
+                "cam_axis_body": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "cam_position_body": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "blue_satellite": {
+            "spacecraft": {
+              "name": "Blue Evader",
+              "dry_mass": 30.0,
+              "center_of_mass": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "fuel_budget_dv": 2.0,
+            "A_over_m": 0.01,
+            "C_R": 1.2,
+            "C_D": 2.2,
+            "frontal_area_m2": 0.16,
+            "sunlit_area_m2": 0.16,
+            "main_engines": [
+              {
+                "engine_type": "main",
+                "thruster_type": "CHEMICAL",
+                "name": "blue main",
+                "fuel_type": "Hydrazine",
+                "current_fuel": 0.8,
+                "max_fuel": 0.8,
+                "max_thrust": 0.5,
+                "isp": 220.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "sensors": [
+              "gyro",
+              {
+                "id": "tracking_sensor",
+                "type": "tracking_sensor",
+                "fov_deg": 60.0,
+                "enable_sun": false,
+                "enable_noise": false,
+                "cam_axis_body": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "cam_position_body": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "orbital_config": {
+            "orbit_type": "six_elements",
+            "a": 6878.0,
+            "ecc": 0.001,
+            "inc": 28.5,
+            "raan": 15.0,
+            "argp": 5.0,
+            "nu": 40.0,
+            "time": "2026-01-01 12:00:00",
+            "time_unit": "s",
+            "J2": {
+              "enabled": true
+            },
+            "J3": {
+              "enabled": false
+            },
+            "drag": {
+              "enabled": false,
+              "C_D": 2.2,
+              "A_over_m": 0.01,
+              "rho0": 1e-10
+            },
+            "radiation": {
+              "enabled": false,
+              "C_R": 1.5,
+              "A_over_m": 0.01,
+              "Wdivc_s": 4.56e-06,
+              "star_position_function": "sun_position"
+            },
+            "third_body": []
+          }
+        },
+        "task": {
+          "type": "multi_agent_satellite_capture",
+          "objective": "red_capture_blue",
+          "evaluation": {
+            "export_step_trace": true,
+            "derive_body_axes_from_quaternion": true
+          },
+          "notes": [
+            "使用真实卫星追击环境代码路径",
+            "通过 step trace hook 对四元数做体轴转换"
+          ]
+        },
+        "simulation_ref": "default_satellite_simulation",
+        "simulation_backend": {
+          "module": "src.envs.satellite_backends",
+          "class": "OrbitalMechanicsSimulationBackend"
+        },
+        "dt": 10.0,
+        "num_red": 1,
+        "num_blue": 1,
+        "red_names": [
+          "red_0"
+        ],
+        "blue_names": [
+          "blue_0"
+        ],
+        "reward_scale": 0.0,
+        "red_reward_threshold": 4000.0,
+        "red_reward_mode": "absolute",
+        "step_penalty": 0.0,
+        "red_team_weight": 1.0,
+        "red_personal_weight": 0.0,
+        "fuel_exhausted_penalty": 0.0,
+        "red_guidance_reward_weight": 0.0,
+        "red_satellite": {
+          "spacecraft": {
+            "name": "Red Chaser",
+            "dry_mass": 25.0,
+            "center_of_mass": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "body_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sensor_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fuel_budget_dv": 4.0,
+          "A_over_m": 0.008,
+          "C_R": 1.2,
+          "C_D": 2.2,
+          "frontal_area_m2": 0.12,
+          "sunlit_area_m2": 0.12,
+          "main_engines": [
+            {
+              "engine_type": "main",
+              "thruster_type": "CHEMICAL",
+              "name": "red main",
+              "fuel_type": "Hydrazine",
+              "current_fuel": 1.5,
+              "max_fuel": 1.5,
+              "max_thrust": 2.0,
+              "isp": 230.0,
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "attitude_engines": [
+            {
+              "engine_type": "attitude",
+              "thruster_type": "MONOPROPELLANT",
+              "name": "red attitude 0",
+              "fuel_type": "Hydrazine",
+              "current_fuel": 0.4,
+              "max_fuel": 0.4,
+              "rated_thrust": 0.2,
+              "ips": 200.0,
+              "min_impulse_bit": 0.001,
+              "max_impulse_duration": 0.5,
+              "min_impulse_duration": 0.01,
+              "position": [
+                0.0,
+                0.2,
+                0.0
+              ],
+              "direction": [
+                0.0,
+                -1.0,
+                0.0
+              ]
+            }
+          ],
+          "sensors": [
+            "gyro",
+            {
+              "id": "tracking_sensor",
+              "type": "tracking_sensor",
+              "fov_deg": 60.0,
+              "enable_sun": false,
+              "enable_noise": false,
+              "cam_axis_body": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "cam_position_body": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "blue_satellite": {
+          "spacecraft": {
+            "name": "Blue Evader",
+            "dry_mass": 30.0,
+            "center_of_mass": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "fuel_budget_dv": 2.0,
+          "A_over_m": 0.01,
+          "C_R": 1.2,
+          "C_D": 2.2,
+          "frontal_area_m2": 0.16,
+          "sunlit_area_m2": 0.16,
+          "main_engines": [
+            {
+              "engine_type": "main",
+              "thruster_type": "CHEMICAL",
+              "name": "blue main",
+              "fuel_type": "Hydrazine",
+              "current_fuel": 0.8,
+              "max_fuel": 0.8,
+              "max_thrust": 0.5,
+              "isp": 220.0,
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "sensors": [
+            "gyro",
+            {
+              "id": "tracking_sensor",
+              "type": "tracking_sensor",
+              "fov_deg": 60.0,
+              "enable_sun": false,
+              "enable_noise": false,
+              "cam_axis_body": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "cam_position_body": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "orbital_config": {
+          "orbit_type": "six_elements",
+          "a": 6878.0,
+          "ecc": 0.001,
+          "inc": 28.5,
+          "raan": 15.0,
+          "argp": 5.0,
+          "nu": 40.0,
+          "time": "2026-01-01 12:00:00",
+          "time_unit": "s",
+          "J2": {
+            "enabled": true
+          },
+          "J3": {
+            "enabled": false
+          },
+          "drag": {
+            "enabled": false,
+            "C_D": 2.2,
+            "A_over_m": 0.01,
+            "rho0": 1e-10
+          },
+          "radiation": {
+            "enabled": false,
+            "C_R": 1.5,
+            "A_over_m": 0.01,
+            "Wdivc_s": 4.56e-06,
+            "star_position_function": "sun_position"
+          },
+          "third_body": []
+        },
+        "training_agent_key": "red_0",
+        "multi_agent_env": true,
+        "use_compute_graph_proxy": true,
+        "observation_mode": "sensor_only",
+        "action_mode": "thruster_control",
+        "initial_state_mode": "random",
+        "random_seed": 20260411,
+        "random_red_distance_range": [
+          0.0,
+          40.0
+        ],
+        "random_blue_distance_range": [
+          950.0,
+          1100.0
+        ],
+        "random_red_speed_range": [
+          0.0,
+          0.002
+        ],
+        "random_blue_speed_range": [
+          0.0,
+          0.005
+        ],
+        "random_pair_distance_range": [
+          950.0,
+          1100.0
+        ],
+        "max_episode_steps": 24,
+        "R_cap": 900.0,
+        "capture_bonus": 1.0,
+        "capture_requires_visibility": false,
+        "capture_relative_speed_threshold": 8.0,
+        "timeout_penalty": 0.0,
+        "n": 1.991e-07,
+        "have_sun": false,
+        "have_fuel_constraint": true,
+        "sun_visibility_angle": 0.1745329252,
+        "sun_phase": 1.57079632679,
+        "reference_orbit_radius": 6878.0,
+        "propagation_backend": "ray_actors",
+        "propagation_workers": 4,
+        "agents": {
+          "blue_0": {
+            "module": "src.impl.basic_policy",
+            "class": "BasicPolicy",
+            "policy_module": "demo_ext.blue_policies",
+            "inference_only": true,
+            "agent_name": "blue_0",
+            "policy_class": "SatelliteGreedyImpulsePolicy",
+            "parameters": {
+              "action_gain": 1.0
+            }
+          }
+        }
+      },
+      "runtime_extensions": {
+        "workspaces": [
+          {
+            "name": "stable_v2_demo",
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+            "format": "auto",
+            "python_paths": [
+              "src"
+            ],
+            "add_to_pythonpath": true,
+            "exclude_patterns": [
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".pytest_cache",
+              "artifacts",
+              "outputs",
+              ".rayexp/runtime"
+            ],
+            "runtime_env": {
+              "working_dir": true,
+              "py_modules": false
+            },
+            "repo_relative_path": "examples/stable_v2_demo"
+          }
+        ]
+      },
+      "job_store": {
+        "enabled": true,
+        "backend": "minio",
+        "bucket": "ht-artifacts",
+        "root_dir": "tutorial/stable_v2_demo/job_store",
+        "local_cache_dir": "./artifacts/cache/job_store",
+        "s3": {
+          "endpoint_url": "http://192.168.99.242:9000",
+          "access_key_id": "htminioadmin",
+          "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+          "region_name": "us-east-1",
+          "addressing_style": "path",
+          "presign_expiration_s": 604800,
+          "verify_ssl": false
+        },
+        "index": {
+          "root_dir": "tutorial/stable_v2_demo/job_store/index",
+          "shard_count": 256,
+          "authoritative": true
+        }
+      },
+      "artifact_storage": {
+        "enabled": true,
+        "backend": "minio",
+        "bucket": "ht-artifacts",
+        "root_dir": "tutorial/stable_v2_demo/artifacts",
+        "local_cache_dir": "./artifacts/cache/artifact_storage",
+        "s3": {
+          "endpoint_url": "http://192.168.99.242:9000",
+          "access_key_id": "htminioadmin",
+          "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+          "region_name": "us-east-1",
+          "addressing_style": "path",
+          "presign_expiration_s": 604800,
+          "verify_ssl": false
+        }
+      },
+      "evaluation": {
+        "num_episodes": 20,
+        "output_dir": "./outputs/evaluation_satellite_sensor_only_sparse_gaussian_mul_noise_smoke",
+        "step_trace": {
+          "enabled": true
+        }
+      },
+      "blue_policy_ref": "satellite_greedy_impulse_v1",
+      "blue_policy": {
+        "selector": {
+          "side": "blue",
+          "mode": "all"
+        },
+        "module": "demo_ext.blue_policies",
+        "class": "SatelliteGreedyImpulsePolicy",
+        "inference_only": true,
+        "params": {
+          "action_gain": 1.0
+        }
+      },
+      "parallelism": {
+        "evaluation_parallelism": {
+          "mode": "threads",
+          "num_workers": 4
+        }
+      },
+      "model_path": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train-cc6126fd4b49/train/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T124511Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=31c5c5f0c6bc7bd97229e262638278f3d636648e29a379a141a860030758596b",
+      "logging": {
+        "tensorboard_export": {
+          "enabled": true,
+          "include_training_history": true,
+          "include_evaluation_results": true,
+          "include_evaluation_metrics": true,
+          "include_episode_rewards": true,
+          "include_episode_lengths": true,
+          "include_episode_successes": true,
+          "include_text_logs": true,
+          "max_episode_points": 200
+        }
+      },
+      "service": {
+        "progress_watchdog": {
+          "enabled": true,
+          "timeout_seconds": 1800
+        }
+      },
+      "python": {
+        "executable": null,
+        "conda_env": "marl_ray_310"
+      },
+      "job_id": "aaec937fbfdf4d039e5629f349939bf5"
+    },
+    "effective": {
+      "task": "evaluate",
+      "ray": {
+        "mode": "remote",
+        "address": "auto",
+        "jobs_api_py_executable": "/opt/python31019/bin/python3.10",
+        "client_runtime_env": {
+          "enabled": true,
+          "storage": {
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "root_dir": "tutorial/rayexp_client_runtime_env",
+            "local_cache_dir": "./artifacts/cache/runtime_env_bundle",
+            "s3": {
+              "endpoint_url": "http://192.168.99.242:9000",
+              "access_key_id": "htminioadmin",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "region_name": "us-east-1",
+              "addressing_style": "path",
+              "presign_expiration_s": 604800,
+              "verify_ssl": false
+            }
+          }
+        },
+        "remote": {
+          "num_cpus_per_task": 1,
+          "num_gpus_per_task": 0
+        },
+        "jobs_api_original_address": "ray://192.168.99.242:10001",
+        "jobs_api_in_cluster": true
+      },
+      "training": {
+        "module": "src.impl.rllib_rl",
+        "name": "RLlibRL",
+        "algorithm": "PPO",
+        "framework": "torch",
+        "total_timesteps": 131072,
+        "learning_rate": 0.0003,
+        "gamma": 0.995,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.0005,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "n_envs": 4,
+        "n_steps": 32,
+        "batch_size": 512,
+        "n_epochs": 6,
+        "n_eval_episodes": 16,
+        "deterministic_eval": true,
+        "checkpoint_dir": "./outputs/checkpoints",
+        "tensorboard_log": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard",
+        "rllib": {
+          "disable_env_checking": true,
+          "num_env_runners": 2,
+          "num_envs_per_env_runner": 2,
+          "num_cpus_per_env_runner": 1,
+          "num_gpus_per_env_runner": 0,
+          "num_learners": 0,
+          "num_gpus_per_learner": 0,
+          "train_batch_size": 1024,
+          "minibatch_size": 256,
+          "rollout_fragment_length": 32,
+          "model": {
+            "fcnet_hiddens": [
+              128,
+              128
+            ],
+            "fcnet_activation": "tanh",
+            "use_lstm": true,
+            "lstm_cell_size": 128,
+            "max_seq_len": 24,
+            "lstm_use_prev_action": true,
+            "lstm_use_prev_reward": true
+          },
+          "explore": true,
+          "exploration_config": {},
+          "multi_agent": {
+            "enabled": true,
+            "shared_policy": true,
+            "count_steps_by": "env_steps",
+            "policies_to_train": [
+              "shared_policy"
+            ]
+          }
+        },
+        "policy": "MlpPolicy",
+        "save_freq": 10000,
+        "num_envs": 1,
+        "log_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator",
+        "use_critic": true,
+        "use_gae": true,
+        "use_kl_loss": true,
+        "kl_coeff": 0.2,
+        "kl_target": 0.01,
+        "entropy_coeff_schedule": null,
+        "vf_clip_param": 10.0
+      },
+      "storage": {
+        "enabled": true,
+        "backend": "minio",
+        "bucket": "ht-artifacts",
+        "root_dir": "demo/stable_v2_remote",
+        "local_cache_dir": "./artifacts/cache/minio_remote_242",
+        "s3": {
+          "endpoint_url": "http://192.168.99.242:9000",
+          "access_key_id": "htminioadmin",
+          "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+          "region_name": "us-east-1",
+          "addressing_style": "path",
+          "presign_expiration_s": 604800,
+          "verify_ssl": false
+        },
+        "resolved": {
+          "backend": "minio",
+          "bucket": "ht-artifacts",
+          "root_prefix": "demo/stable_v2_remote",
+          "root_dir": "s3://ht-artifacts/demo/stable_v2_remote",
+          "job_root": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb",
+          "task_root": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate",
+          "local_root_dir": "./artifacts/cache/minio_remote_242",
+          "local_job_root": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb",
+          "local_task_root": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate",
+          "service_log_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service",
+          "service_log_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service/evaluate.log",
+          "coordinator_log_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator",
+          "coordinator_log_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training.log",
+          "tensorboard_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard",
+          "training_history_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training_history.json",
+          "checkpoint_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/checkpoints",
+          "model_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/checkpoints/model.zip",
+          "evaluation_output_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation",
+          "evaluation_results_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_results.json",
+          "evaluation_step_trace_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_steps.jsonl",
+          "artifact_index_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/artifact_index.json",
+          "download_cache_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/.downloads",
+          "remote_service_log_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service/evaluate.log",
+          "remote_coordinator_log_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training.log",
+          "remote_tensorboard_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard.bundle.zip",
+          "remote_training_history_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training_history.json",
+          "remote_model_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/checkpoints/model.zip",
+          "remote_evaluation_results_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_results.json",
+          "remote_evaluation_step_trace_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_steps.jsonl",
+          "remote_artifact_index_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/artifact_index.json",
+          "service_log_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service/evaluate.log",
+          "coordinator_log_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training.log",
+          "tensorboard_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard.bundle.zip",
+          "training_history_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training_history.json",
+          "model_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/checkpoints/model.zip",
+          "evaluation_results_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_results.json",
+          "evaluation_step_trace_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_steps.jsonl",
+          "artifact_index_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/artifact_index.json",
+          "endpoint_url": "http://192.168.99.242:9000",
+          "presign_expiration_s": 604800,
+          "nfs": {}
+        }
+      },
+      "environment": {
+        "simulation_backend": {
+          "module": "src.envs.satellite_backends",
+          "class": "OrbitalMechanicsSimulationBackend"
+        },
+        "dt": 10.0,
+        "num_red": 1,
+        "num_blue": 1,
+        "red_names": [
+          "red_0"
+        ],
+        "blue_names": [
+          "blue_0"
+        ],
+        "reward_scale": 0.0,
+        "red_reward_threshold": 4000.0,
+        "red_reward_mode": "absolute",
+        "step_penalty": 0.0,
+        "red_team_weight": 1.0,
+        "red_personal_weight": 0.0,
+        "fuel_exhausted_penalty": 0.0,
+        "red_guidance_reward_weight": 0.0,
+        "red_satellite": {
+          "spacecraft": {
+            "name": "Red Chaser",
+            "dry_mass": 25.0,
+            "center_of_mass": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "body_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sensor_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fuel_budget_dv": 4.0,
+          "A_over_m": 0.008,
+          "C_R": 1.2,
+          "C_D": 2.2,
+          "frontal_area_m2": 0.12,
+          "sunlit_area_m2": 0.12,
+          "main_engines": [
+            {
+              "engine_type": "main",
+              "thruster_type": "CHEMICAL",
+              "name": "red main",
+              "fuel_type": "Hydrazine",
+              "current_fuel": 1.5,
+              "max_fuel": 1.5,
+              "max_thrust": 2.0,
+              "isp": 230.0,
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "attitude_engines": [
+            {
+              "engine_type": "attitude",
+              "thruster_type": "MONOPROPELLANT",
+              "name": "red attitude 0",
+              "fuel_type": "Hydrazine",
+              "current_fuel": 0.4,
+              "max_fuel": 0.4,
+              "rated_thrust": 0.2,
+              "ips": 200.0,
+              "min_impulse_bit": 0.001,
+              "max_impulse_duration": 0.5,
+              "min_impulse_duration": 0.01,
+              "position": [
+                0.0,
+                0.2,
+                0.0
+              ],
+              "direction": [
+                0.0,
+                -1.0,
+                0.0
+              ]
+            }
+          ],
+          "sensors": [
+            "gyro",
+            {
+              "id": "tracking_sensor",
+              "type": "tracking_sensor",
+              "fov_deg": 60.0,
+              "enable_sun": false,
+              "enable_noise": false,
+              "cam_axis_body": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "cam_position_body": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "blue_satellite": {
+          "spacecraft": {
+            "name": "Blue Evader",
+            "dry_mass": 30.0,
+            "center_of_mass": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "fuel_budget_dv": 2.0,
+          "A_over_m": 0.01,
+          "C_R": 1.2,
+          "C_D": 2.2,
+          "frontal_area_m2": 0.16,
+          "sunlit_area_m2": 0.16,
+          "main_engines": [
+            {
+              "engine_type": "main",
+              "thruster_type": "CHEMICAL",
+              "name": "blue main",
+              "fuel_type": "Hydrazine",
+              "current_fuel": 0.8,
+              "max_fuel": 0.8,
+              "max_thrust": 0.5,
+              "isp": 220.0,
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "direction": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "sensors": [
+            "gyro",
+            {
+              "id": "tracking_sensor",
+              "type": "tracking_sensor",
+              "fov_deg": 60.0,
+              "enable_sun": false,
+              "enable_noise": false,
+              "cam_axis_body": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "cam_position_body": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "orbital_config": {
+          "orbit_type": "six_elements",
+          "a": 6878.0,
+          "ecc": 0.001,
+          "inc": 28.5,
+          "raan": 15.0,
+          "argp": 5.0,
+          "nu": 40.0,
+          "time": "2026-01-01 12:00:00",
+          "time_unit": "s",
+          "J2": {
+            "enabled": true
+          },
+          "J3": {
+            "enabled": false
+          },
+          "drag": {
+            "enabled": false,
+            "C_D": 2.2,
+            "A_over_m": 0.01,
+            "rho0": 1e-10
+          },
+          "radiation": {
+            "enabled": false,
+            "C_R": 1.5,
+            "A_over_m": 0.01,
+            "Wdivc_s": 4.56e-06,
+            "star_position_function": "sun_position"
+          },
+          "third_body": []
+        },
+        "module": "src.envs.ob_gym_multi_satellite",
+        "class": "MultiAgentOrbitalSatelliteGraphEnv",
+        "task": {
+          "type": "multi_agent_satellite_capture",
+          "objective": "red_capture_blue",
+          "evaluation": {
+            "export_step_trace": true,
+            "derive_body_axes_from_quaternion": true
+          },
+          "notes": [
+            "使用真实卫星追击环境代码路径",
+            "通过 step trace hook 对四元数做体轴转换"
+          ]
+        },
+        "simulation_ref": "default_satellite_simulation",
+        "training_agent_key": "red_0",
+        "multi_agent_env": true,
+        "use_compute_graph_proxy": true,
+        "observation_mode": "sensor_only",
+        "action_mode": "thruster_control",
+        "initial_state_mode": "random",
+        "random_seed": 20260411,
+        "random_red_distance_range": [
+          0.0,
+          40.0
+        ],
+        "random_blue_distance_range": [
+          950.0,
+          1100.0
+        ],
+        "random_red_speed_range": [
+          0.0,
+          0.002
+        ],
+        "random_blue_speed_range": [
+          0.0,
+          0.005
+        ],
+        "random_pair_distance_range": [
+          950.0,
+          1100.0
+        ],
+        "max_episode_steps": 24,
+        "R_cap": 900.0,
+        "capture_bonus": 1.0,
+        "capture_requires_visibility": false,
+        "capture_relative_speed_threshold": 8.0,
+        "timeout_penalty": 0.0,
+        "n": 1.991e-07,
+        "have_sun": false,
+        "have_fuel_constraint": true,
+        "sun_visibility_angle": 0.1745329252,
+        "sun_phase": 1.57079632679,
+        "reference_orbit_radius": 6878.0,
+        "propagation_backend": "ray_actors",
+        "propagation_workers": 4,
+        "agents": {
+          "blue_0": {
+            "module": "src.impl.basic_policy",
+            "class": "BasicPolicy",
+            "policy_module": "demo_ext.blue_policies",
+            "inference_only": true,
+            "agent_name": "blue_0",
+            "policy_class": "SatelliteGreedyImpulsePolicy",
+            "parameters": {
+              "action_gain": 1.0
+            }
+          }
+        },
+        "simulation": {
+          "simulation_backend": {
+            "module": "src.envs.satellite_backends",
+            "class": "OrbitalMechanicsSimulationBackend"
+          },
+          "dt": 10.0,
+          "num_red": 1,
+          "num_blue": 1,
+          "red_names": [
+            "red_0"
+          ],
+          "blue_names": [
+            "blue_0"
+          ],
+          "reward_scale": 0.0,
+          "red_reward_threshold": 4000.0,
+          "red_reward_mode": "absolute",
+          "step_penalty": 0.0,
+          "red_team_weight": 1.0,
+          "red_personal_weight": 0.0,
+          "fuel_exhausted_penalty": 0.0,
+          "red_guidance_reward_weight": 0.0,
+          "red_satellite": {
+            "spacecraft": {
+              "name": "Red Chaser",
+              "dry_mass": 25.0,
+              "center_of_mass": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "body_quaternion": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sensor_quaternion": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "fuel_budget_dv": 4.0,
+            "A_over_m": 0.008,
+            "C_R": 1.2,
+            "C_D": 2.2,
+            "frontal_area_m2": 0.12,
+            "sunlit_area_m2": 0.12,
+            "main_engines": [
+              {
+                "engine_type": "main",
+                "thruster_type": "CHEMICAL",
+                "name": "red main",
+                "fuel_type": "Hydrazine",
+                "current_fuel": 1.5,
+                "max_fuel": 1.5,
+                "max_thrust": 2.0,
+                "isp": 230.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "attitude_engines": [
+              {
+                "engine_type": "attitude",
+                "thruster_type": "MONOPROPELLANT",
+                "name": "red attitude 0",
+                "fuel_type": "Hydrazine",
+                "current_fuel": 0.4,
+                "max_fuel": 0.4,
+                "rated_thrust": 0.2,
+                "ips": 200.0,
+                "min_impulse_bit": 0.001,
+                "max_impulse_duration": 0.5,
+                "min_impulse_duration": 0.01,
+                "position": [
+                  0.0,
+                  0.2,
+                  0.0
+                ],
+                "direction": [
+                  0.0,
+                  -1.0,
+                  0.0
+                ]
+              }
+            ],
+            "sensors": [
+              "gyro",
+              {
+                "id": "tracking_sensor",
+                "type": "tracking_sensor",
+                "fov_deg": 60.0,
+                "enable_sun": false,
+                "enable_noise": false,
+                "cam_axis_body": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "cam_position_body": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "blue_satellite": {
+            "spacecraft": {
+              "name": "Blue Evader",
+              "dry_mass": 30.0,
+              "center_of_mass": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "fuel_budget_dv": 2.0,
+            "A_over_m": 0.01,
+            "C_R": 1.2,
+            "C_D": 2.2,
+            "frontal_area_m2": 0.16,
+            "sunlit_area_m2": 0.16,
+            "main_engines": [
+              {
+                "engine_type": "main",
+                "thruster_type": "CHEMICAL",
+                "name": "blue main",
+                "fuel_type": "Hydrazine",
+                "current_fuel": 0.8,
+                "max_fuel": 0.8,
+                "max_thrust": 0.5,
+                "isp": 220.0,
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "direction": [
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "sensors": [
+              "gyro",
+              {
+                "id": "tracking_sensor",
+                "type": "tracking_sensor",
+                "fov_deg": 60.0,
+                "enable_sun": false,
+                "enable_noise": false,
+                "cam_axis_body": [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "cam_position_body": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "orbital_config": {
+            "orbit_type": "six_elements",
+            "a": 6878.0,
+            "ecc": 0.001,
+            "inc": 28.5,
+            "raan": 15.0,
+            "argp": 5.0,
+            "nu": 40.0,
+            "time": "2026-01-01 12:00:00",
+            "time_unit": "s",
+            "J2": {
+              "enabled": true
+            },
+            "J3": {
+              "enabled": false
+            },
+            "drag": {
+              "enabled": false,
+              "C_D": 2.2,
+              "A_over_m": 0.01,
+              "rho0": 1e-10
+            },
+            "radiation": {
+              "enabled": false,
+              "C_R": 1.5,
+              "A_over_m": 0.01,
+              "Wdivc_s": 4.56e-06,
+              "star_position_function": "sun_position"
+            },
+            "third_body": []
+          }
+        },
+        "environment": {
+          "module": "src.envs.ob_gym_multi_satellite",
+          "class": "MultiAgentOrbitalSatelliteGraphEnv",
+          "training_agent_key": "red_0",
+          "multi_agent_env": true,
+          "use_compute_graph_proxy": true,
+          "observation_mode": "sensor_only",
+          "action_mode": "thruster_control",
+          "initial_state_mode": "random",
+          "random_seed": 20260411,
+          "random_red_distance_range": [
+            0.0,
+            40.0
+          ],
+          "random_blue_distance_range": [
+            950.0,
+            1100.0
+          ],
+          "random_red_speed_range": [
+            0.0,
+            0.002
+          ],
+          "random_blue_speed_range": [
+            0.0,
+            0.005
+          ],
+          "random_pair_distance_range": [
+            950.0,
+            1100.0
+          ],
+          "max_episode_steps": 24,
+          "R_cap": 900.0,
+          "capture_bonus": 1.0,
+          "capture_requires_visibility": false,
+          "capture_relative_speed_threshold": 8.0,
+          "timeout_penalty": 0.0,
+          "n": 1.991e-07,
+          "have_sun": false,
+          "have_fuel_constraint": true,
+          "sun_visibility_angle": 0.1745329252,
+          "sun_phase": 1.57079632679,
+          "reference_orbit_radius": 6878.0,
+          "propagation_backend": "ray_actors",
+          "propagation_workers": 4
+        },
+        "adapter": {
+          "module": "src.engine.rllib_env",
+          "name": "SingleAgentRLlibAdapter"
+        },
+        "wrappers": []
+      },
+      "runtime_extensions": {
+        "workspaces": [
+          {
+            "name": "stable_v2_demo",
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+            "format": "auto",
+            "python_paths": [
+              "src"
+            ],
+            "add_to_pythonpath": true,
+            "exclude_patterns": [
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".pytest_cache",
+              "artifacts",
+              "outputs",
+              ".rayexp/runtime"
+            ],
+            "runtime_env": {
+              "working_dir": true,
+              "py_modules": false
+            },
+            "repo_relative_path": "examples/stable_v2_demo"
+          }
+        ],
+        "resolved_workspaces": [
+          {
+            "name": "stable_v2_demo",
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+            "format": "auto",
+            "python_paths": [
+              "/tmp/ray/session_2026-04-10_22-24-32_771514_1/runtime_resources/working_dir_files/_ray_pkg_7551858cc7ffe205/src"
+            ],
+            "add_to_pythonpath": true,
+            "exclude_patterns": [
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".pytest_cache",
+              "artifacts",
+              "outputs",
+              ".rayexp/runtime"
+            ],
+            "runtime_env": {
+              "working_dir": true,
+              "py_modules": false
+            },
+            "repo_relative_path": "examples/stable_v2_demo",
+            "cache_key": "37921202a15d8e9b",
+            "local_path": "/tmp/ray/session_2026-04-10_22-24-32_771514_1/runtime_resources/working_dir_files/_ray_pkg_7551858cc7ffe205",
+            "python_path_entries": [
+              "src"
+            ]
+          }
+        ]
+      },
+      "job_store": {
+        "enabled": true,
+        "backend": "minio",
+        "bucket": "ht-artifacts",
+        "root_dir": "tutorial/stable_v2_demo/job_store",
+        "local_cache_dir": "./artifacts/cache/job_store",
+        "s3": {
+          "endpoint_url": "http://192.168.99.242:9000",
+          "access_key_id": "htminioadmin",
+          "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+          "region_name": "us-east-1",
+          "addressing_style": "path",
+          "presign_expiration_s": 604800,
+          "verify_ssl": false
+        },
+        "index": {
+          "root_dir": "tutorial/stable_v2_demo/job_store/index",
+          "shard_count": 256,
+          "authoritative": true
+        }
+      },
+      "artifact_storage": {
+        "enabled": true,
+        "backend": "minio",
+        "bucket": "ht-artifacts",
+        "root_dir": "tutorial/stable_v2_demo/artifacts",
+        "local_cache_dir": "./artifacts/cache/artifact_storage",
+        "s3": {
+          "endpoint_url": "http://192.168.99.242:9000",
+          "access_key_id": "htminioadmin",
+          "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+          "region_name": "us-east-1",
+          "addressing_style": "path",
+          "presign_expiration_s": 604800,
+          "verify_ssl": false
+        }
+      },
+      "evaluation": {
+        "num_episodes": 20,
+        "output_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation",
+        "step_trace": {
+          "enabled": true
+        }
+      },
+      "blue_policy_ref": "satellite_greedy_impulse_v1",
+      "blue_policy": {
+        "selector": {
+          "side": "blue",
+          "mode": "all"
+        },
+        "module": "demo_ext.blue_policies",
+        "class": "SatelliteGreedyImpulsePolicy",
+        "inference_only": true,
+        "params": {
+          "action_gain": 1.0
+        }
+      },
+      "parallelism": {
+        "evaluation_parallelism": {
+          "mode": "threads",
+          "num_workers": 4
+        }
+      },
+      "model_path": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train-cc6126fd4b49/train/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T124511Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=31c5c5f0c6bc7bd97229e262638278f3d636648e29a379a141a860030758596b",
+      "logging": {
+        "tensorboard_export": {
+          "enabled": true,
+          "include_training_history": true,
+          "include_evaluation_results": true,
+          "include_evaluation_metrics": true,
+          "include_episode_rewards": true,
+          "include_episode_lengths": true,
+          "include_episode_successes": true,
+          "include_text_logs": true,
+          "max_episode_points": 200
+        },
+        "dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service",
+        "level": "INFO",
+        "file": "evaluate.log",
+        "name": "HydraRayRL.sync-evaluate-bd2f51fadadb.evaluate"
+      },
+      "service": {
+        "progress_watchdog": {
+          "enabled": true,
+          "timeout_seconds": 1800
+        },
+        "disable_train_runtime_env": true,
+        "log_stage": true,
+        "task_handlers": {
+          "train": {
+            "module": "src.service.task_handlers",
+            "name": "train_service_task_handler"
+          },
+          "train_and_evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "train_and_evaluate_service_task_handler"
+          },
+          "evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "evaluate_service_task_handler"
+          },
+          "run": {
+            "module": "src.service.task_handlers",
+            "name": "run_service_task_handler"
+          }
+        },
+        "managed_job_handlers": {
+          "train": {
+            "module": "src.service.task_handlers",
+            "name": "train_managed_job_handler"
+          },
+          "train_and_evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "train_and_evaluate_managed_job_handler"
+          },
+          "evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "evaluate_managed_job_handler"
+          },
+          "run": {
+            "module": "src.service.task_handlers",
+            "name": "run_managed_job_handler"
+          }
+        },
+        "task_options": {
+          "train": {
+            "supports_resume": true
+          },
+          "train_and_evaluate": {
+            "supports_resume": true
+          },
+          "evaluate": {
+            "supports_resume": false
+          },
+          "run": {
+            "supports_resume": false
+          }
+        }
+      },
+      "evaluate_after_training": false,
+      "run": {
+        "max_steps": 1000,
+        "frame_buffer_size": 200,
+        "deterministic": true
+      },
+      "redis": {
+        "enabled": false,
+        "url": "redis://127.0.0.1:6379/0",
+        "stream_key": "rayrl:evaluate:events",
+        "job_stream_key": "rayrl:job:events",
+        "maxlen": 100000
+      },
+      "config_processors": [],
+      "job_id": "aaec937fbfdf4d039e5629f349939bf5",
+      "__experiment_config_record__": {
+        "submitted_config": {
+          "task": "evaluate",
+          "ray": {
+            "mode": "remote",
+            "address": "ray://192.168.99.242:10001",
+            "jobs_api_py_executable": "/opt/python31019/bin/python3.10",
+            "client_runtime_env": {
+              "enabled": true,
+              "storage": {
+                "backend": "minio",
+                "bucket": "ht-artifacts",
+                "root_dir": "tutorial/rayexp_client_runtime_env",
+                "local_cache_dir": "./artifacts/cache/runtime_env_bundle",
+                "s3": {
+                  "endpoint_url": "http://192.168.99.242:9000",
+                  "access_key_id": "htminioadmin",
+                  "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+                  "region_name": "us-east-1",
+                  "addressing_style": "path",
+                  "presign_expiration_s": 604800,
+                  "verify_ssl": false
+                }
+              }
+            }
+          },
+          "training": {
+            "module": "src.impl.rllib_rl",
+            "name": "RLlibRL",
+            "algorithm": "PPO",
+            "framework": "torch",
+            "total_timesteps": 131072,
+            "learning_rate": 0.0003,
+            "gamma": 0.995,
+            "gae_lambda": 0.95,
+            "clip_range": 0.2,
+            "ent_coef": 0.0005,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "n_envs": 4,
+            "n_steps": 32,
+            "batch_size": 512,
+            "n_epochs": 6,
+            "n_eval_episodes": 16,
+            "deterministic_eval": true,
+            "checkpoint_dir": "./outputs/checkpoints",
+            "tensorboard_log": true,
+            "rllib": {
+              "disable_env_checking": true,
+              "num_env_runners": 2,
+              "num_envs_per_env_runner": 2,
+              "num_cpus_per_env_runner": 1,
+              "num_gpus_per_env_runner": 0,
+              "num_learners": 0,
+              "num_gpus_per_learner": 0,
+              "train_batch_size": 1024,
+              "minibatch_size": 256,
+              "rollout_fragment_length": 32,
+              "model": {
+                "fcnet_hiddens": [
+                  128,
+                  128
+                ],
+                "fcnet_activation": "tanh",
+                "use_lstm": true,
+                "lstm_cell_size": 128,
+                "max_seq_len": 24,
+                "lstm_use_prev_action": true,
+                "lstm_use_prev_reward": true
+              }
+            }
+          },
+          "storage": {
+            "enabled": true,
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "root_dir": "demo/stable_v2_remote",
+            "local_cache_dir": "./artifacts/cache/minio_remote_242",
+            "s3": {
+              "endpoint_url": "http://192.168.99.242:9000",
+              "access_key_id": "htminioadmin",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "region_name": "us-east-1",
+              "addressing_style": "path",
+              "presign_expiration_s": 604800,
+              "verify_ssl": false
+            }
+          },
+          "environment": {
+            "module": "src.envs.ob_gym_multi_satellite",
+            "class": "MultiAgentOrbitalSatelliteGraphEnv",
+            "environment": {
+              "module": "src.envs.ob_gym_multi_satellite",
+              "class": "MultiAgentOrbitalSatelliteGraphEnv",
+              "training_agent_key": "red_0",
+              "multi_agent_env": true,
+              "use_compute_graph_proxy": true,
+              "observation_mode": "sensor_only",
+              "action_mode": "thruster_control",
+              "initial_state_mode": "random",
+              "random_seed": 20260411,
+              "random_red_distance_range": [
+                0.0,
+                40.0
+              ],
+              "random_blue_distance_range": [
+                950.0,
+                1100.0
+              ],
+              "random_red_speed_range": [
+                0.0,
+                0.002
+              ],
+              "random_blue_speed_range": [
+                0.0,
+                0.005
+              ],
+              "random_pair_distance_range": [
+                950.0,
+                1100.0
+              ],
+              "max_episode_steps": 24,
+              "R_cap": 900.0,
+              "capture_bonus": 1.0,
+              "capture_requires_visibility": false,
+              "capture_relative_speed_threshold": 8.0,
+              "timeout_penalty": 0.0,
+              "n": 1.991e-07,
+              "have_sun": false,
+              "have_fuel_constraint": true,
+              "sun_visibility_angle": 0.1745329252,
+              "sun_phase": 1.57079632679,
+              "reference_orbit_radius": 6878.0,
+              "propagation_backend": "ray_actors",
+              "propagation_workers": 4
+            },
+            "simulation": {
+              "simulation_backend": {
+                "module": "src.envs.satellite_backends",
+                "class": "OrbitalMechanicsSimulationBackend"
+              },
+              "dt": 10.0,
+              "num_red": 1,
+              "num_blue": 1,
+              "red_names": [
+                "red_0"
+              ],
+              "blue_names": [
+                "blue_0"
+              ],
+              "reward_scale": 0.0,
+              "red_reward_threshold": 4000.0,
+              "red_reward_mode": "absolute",
+              "step_penalty": 0.0,
+              "red_team_weight": 1.0,
+              "red_personal_weight": 0.0,
+              "fuel_exhausted_penalty": 0.0,
+              "red_guidance_reward_weight": 0.0,
+              "red_satellite": {
+                "spacecraft": {
+                  "name": "Red Chaser",
+                  "dry_mass": 25.0,
+                  "center_of_mass": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "body_quaternion": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sensor_quaternion": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "fuel_budget_dv": 4.0,
+                "A_over_m": 0.008,
+                "C_R": 1.2,
+                "C_D": 2.2,
+                "frontal_area_m2": 0.12,
+                "sunlit_area_m2": 0.12,
+                "main_engines": [
+                  {
+                    "engine_type": "main",
+                    "thruster_type": "CHEMICAL",
+                    "name": "red main",
+                    "fuel_type": "Hydrazine",
+                    "current_fuel": 1.5,
+                    "max_fuel": 1.5,
+                    "max_thrust": 2.0,
+                    "isp": 230.0,
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "direction": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ],
+                "attitude_engines": [
+                  {
+                    "engine_type": "attitude",
+                    "thruster_type": "MONOPROPELLANT",
+                    "name": "red attitude 0",
+                    "fuel_type": "Hydrazine",
+                    "current_fuel": 0.4,
+                    "max_fuel": 0.4,
+                    "rated_thrust": 0.2,
+                    "ips": 200.0,
+                    "min_impulse_bit": 0.001,
+                    "max_impulse_duration": 0.5,
+                    "min_impulse_duration": 0.01,
+                    "position": [
+                      0.0,
+                      0.2,
+                      0.0
+                    ],
+                    "direction": [
+                      0.0,
+                      -1.0,
+                      0.0
+                    ]
+                  }
+                ],
+                "sensors": [
+                  "gyro",
+                  {
+                    "id": "tracking_sensor",
+                    "type": "tracking_sensor",
+                    "fov_deg": 60.0,
+                    "enable_sun": false,
+                    "enable_noise": false,
+                    "cam_axis_body": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "cam_position_body": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              },
+              "blue_satellite": {
+                "spacecraft": {
+                  "name": "Blue Evader",
+                  "dry_mass": 30.0,
+                  "center_of_mass": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "fuel_budget_dv": 2.0,
+                "A_over_m": 0.01,
+                "C_R": 1.2,
+                "C_D": 2.2,
+                "frontal_area_m2": 0.16,
+                "sunlit_area_m2": 0.16,
+                "main_engines": [
+                  {
+                    "engine_type": "main",
+                    "thruster_type": "CHEMICAL",
+                    "name": "blue main",
+                    "fuel_type": "Hydrazine",
+                    "current_fuel": 0.8,
+                    "max_fuel": 0.8,
+                    "max_thrust": 0.5,
+                    "isp": 220.0,
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "direction": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ],
+                "sensors": [
+                  "gyro",
+                  {
+                    "id": "tracking_sensor",
+                    "type": "tracking_sensor",
+                    "fov_deg": 60.0,
+                    "enable_sun": false,
+                    "enable_noise": false,
+                    "cam_axis_body": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "cam_position_body": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              },
+              "orbital_config": {
+                "orbit_type": "six_elements",
+                "a": 6878.0,
+                "ecc": 0.001,
+                "inc": 28.5,
+                "raan": 15.0,
+                "argp": 5.0,
+                "nu": 40.0,
+                "time": "2026-01-01 12:00:00",
+                "time_unit": "s",
+                "J2": {
+                  "enabled": true
+                },
+                "J3": {
+                  "enabled": false
+                },
+                "drag": {
+                  "enabled": false,
+                  "C_D": 2.2,
+                  "A_over_m": 0.01,
+                  "rho0": 1e-10
+                },
+                "radiation": {
+                  "enabled": false,
+                  "C_R": 1.5,
+                  "A_over_m": 0.01,
+                  "Wdivc_s": 4.56e-06,
+                  "star_position_function": "sun_position"
+                },
+                "third_body": []
+              }
+            },
+            "task": {
+              "type": "multi_agent_satellite_capture",
+              "objective": "red_capture_blue",
+              "evaluation": {
+                "export_step_trace": true,
+                "derive_body_axes_from_quaternion": true
+              },
+              "notes": [
+                "使用真实卫星追击环境代码路径",
+                "通过 step trace hook 对四元数做体轴转换"
+              ]
+            },
+            "simulation_ref": "default_satellite_simulation",
+            "simulation_backend": {
+              "module": "src.envs.satellite_backends",
+              "class": "OrbitalMechanicsSimulationBackend"
+            },
+            "dt": 10.0,
+            "num_red": 1,
+            "num_blue": 1,
+            "red_names": [
+              "red_0"
+            ],
+            "blue_names": [
+              "blue_0"
+            ],
+            "reward_scale": 0.0,
+            "red_reward_threshold": 4000.0,
+            "red_reward_mode": "absolute",
+            "step_penalty": 0.0,
+            "red_team_weight": 1.0,
+            "red_personal_weight": 0.0,
+            "fuel_exhausted_penalty": 0.0,
+            "red_guidance_reward_weight": 0.0,
+            "red_satellite": {
+              "spacecraft": {
+                "name": "Red Chaser",
+                "dry_mass": 25.0,
+                "center_of_mass": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "body_quaternion": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sensor_quaternion": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fuel_budget_dv": 4.0,
+              "A_over_m": 0.008,
+              "C_R": 1.2,
+              "C_D": 2.2,
+              "frontal_area_m2": 0.12,
+              "sunlit_area_m2": 0.12,
+              "main_engines": [
+                {
+                  "engine_type": "main",
+                  "thruster_type": "CHEMICAL",
+                  "name": "red main",
+                  "fuel_type": "Hydrazine",
+                  "current_fuel": 1.5,
+                  "max_fuel": 1.5,
+                  "max_thrust": 2.0,
+                  "isp": 230.0,
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "direction": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ],
+              "attitude_engines": [
+                {
+                  "engine_type": "attitude",
+                  "thruster_type": "MONOPROPELLANT",
+                  "name": "red attitude 0",
+                  "fuel_type": "Hydrazine",
+                  "current_fuel": 0.4,
+                  "max_fuel": 0.4,
+                  "rated_thrust": 0.2,
+                  "ips": 200.0,
+                  "min_impulse_bit": 0.001,
+                  "max_impulse_duration": 0.5,
+                  "min_impulse_duration": 0.01,
+                  "position": [
+                    0.0,
+                    0.2,
+                    0.0
+                  ],
+                  "direction": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "sensors": [
+                "gyro",
+                {
+                  "id": "tracking_sensor",
+                  "type": "tracking_sensor",
+                  "fov_deg": 60.0,
+                  "enable_sun": false,
+                  "enable_noise": false,
+                  "cam_axis_body": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "cam_position_body": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "blue_satellite": {
+              "spacecraft": {
+                "name": "Blue Evader",
+                "dry_mass": 30.0,
+                "center_of_mass": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "fuel_budget_dv": 2.0,
+              "A_over_m": 0.01,
+              "C_R": 1.2,
+              "C_D": 2.2,
+              "frontal_area_m2": 0.16,
+              "sunlit_area_m2": 0.16,
+              "main_engines": [
+                {
+                  "engine_type": "main",
+                  "thruster_type": "CHEMICAL",
+                  "name": "blue main",
+                  "fuel_type": "Hydrazine",
+                  "current_fuel": 0.8,
+                  "max_fuel": 0.8,
+                  "max_thrust": 0.5,
+                  "isp": 220.0,
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "direction": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ],
+              "sensors": [
+                "gyro",
+                {
+                  "id": "tracking_sensor",
+                  "type": "tracking_sensor",
+                  "fov_deg": 60.0,
+                  "enable_sun": false,
+                  "enable_noise": false,
+                  "cam_axis_body": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "cam_position_body": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "orbital_config": {
+              "orbit_type": "six_elements",
+              "a": 6878.0,
+              "ecc": 0.001,
+              "inc": 28.5,
+              "raan": 15.0,
+              "argp": 5.0,
+              "nu": 40.0,
+              "time": "2026-01-01 12:00:00",
+              "time_unit": "s",
+              "J2": {
+                "enabled": true
+              },
+              "J3": {
+                "enabled": false
+              },
+              "drag": {
+                "enabled": false,
+                "C_D": 2.2,
+                "A_over_m": 0.01,
+                "rho0": 1e-10
+              },
+              "radiation": {
+                "enabled": false,
+                "C_R": 1.5,
+                "A_over_m": 0.01,
+                "Wdivc_s": 4.56e-06,
+                "star_position_function": "sun_position"
+              },
+              "third_body": []
+            },
+            "training_agent_key": "red_0",
+            "multi_agent_env": true,
+            "use_compute_graph_proxy": true,
+            "observation_mode": "sensor_only",
+            "action_mode": "thruster_control",
+            "initial_state_mode": "random",
+            "random_seed": 20260411,
+            "random_red_distance_range": [
+              0.0,
+              40.0
+            ],
+            "random_blue_distance_range": [
+              950.0,
+              1100.0
+            ],
+            "random_red_speed_range": [
+              0.0,
+              0.002
+            ],
+            "random_blue_speed_range": [
+              0.0,
+              0.005
+            ],
+            "random_pair_distance_range": [
+              950.0,
+              1100.0
+            ],
+            "max_episode_steps": 24,
+            "R_cap": 900.0,
+            "capture_bonus": 1.0,
+            "capture_requires_visibility": false,
+            "capture_relative_speed_threshold": 8.0,
+            "timeout_penalty": 0.0,
+            "n": 1.991e-07,
+            "have_sun": false,
+            "have_fuel_constraint": true,
+            "sun_visibility_angle": 0.1745329252,
+            "sun_phase": 1.57079632679,
+            "reference_orbit_radius": 6878.0,
+            "propagation_backend": "ray_actors",
+            "propagation_workers": 4,
+            "agents": {
+              "blue_0": {
+                "module": "src.impl.basic_policy",
+                "class": "BasicPolicy",
+                "policy_module": "demo_ext.blue_policies",
+                "inference_only": true,
+                "agent_name": "blue_0",
+                "policy_class": "SatelliteGreedyImpulsePolicy",
+                "parameters": {
+                  "action_gain": 1.0
+                }
+              }
+            }
+          },
+          "runtime_extensions": {
+            "workspaces": [
+              {
+                "name": "stable_v2_demo",
+                "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+                "format": "auto",
+                "python_paths": [
+                  "src"
+                ],
+                "add_to_pythonpath": true,
+                "exclude_patterns": [
+                  ".git",
+                  ".venv",
+                  "__pycache__",
+                  ".pytest_cache",
+                  "artifacts",
+                  "outputs",
+                  ".rayexp/runtime"
+                ],
+                "runtime_env": {
+                  "working_dir": true,
+                  "py_modules": false
+                },
+                "repo_relative_path": "examples/stable_v2_demo"
+              }
+            ]
+          },
+          "job_store": {
+            "enabled": true,
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "root_dir": "tutorial/stable_v2_demo/job_store",
+            "local_cache_dir": "./artifacts/cache/job_store",
+            "s3": {
+              "endpoint_url": "http://192.168.99.242:9000",
+              "access_key_id": "htminioadmin",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "region_name": "us-east-1",
+              "addressing_style": "path",
+              "presign_expiration_s": 604800,
+              "verify_ssl": false
+            },
+            "index": {
+              "root_dir": "tutorial/stable_v2_demo/job_store/index",
+              "shard_count": 256,
+              "authoritative": true
+            }
+          },
+          "artifact_storage": {
+            "enabled": true,
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "root_dir": "tutorial/stable_v2_demo/artifacts",
+            "local_cache_dir": "./artifacts/cache/artifact_storage",
+            "s3": {
+              "endpoint_url": "http://192.168.99.242:9000",
+              "access_key_id": "htminioadmin",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "region_name": "us-east-1",
+              "addressing_style": "path",
+              "presign_expiration_s": 604800,
+              "verify_ssl": false
+            }
+          },
+          "evaluation": {
+            "num_episodes": 20,
+            "output_dir": "./outputs/evaluation_satellite_sensor_only_sparse_gaussian_mul_noise_smoke",
+            "step_trace": {
+              "enabled": true
+            }
+          },
+          "blue_policy_ref": "satellite_greedy_impulse_v1",
+          "blue_policy": {
+            "selector": {
+              "side": "blue",
+              "mode": "all"
+            },
+            "module": "demo_ext.blue_policies",
+            "class": "SatelliteGreedyImpulsePolicy",
+            "inference_only": true,
+            "params": {
+              "action_gain": 1.0
+            }
+          },
+          "parallelism": {
+            "evaluation_parallelism": {
+              "mode": "threads",
+              "num_workers": 4
+            }
+          },
+          "model_path": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train-cc6126fd4b49/train/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T124511Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=31c5c5f0c6bc7bd97229e262638278f3d636648e29a379a141a860030758596b",
+          "logging": {
+            "tensorboard_export": {
+              "enabled": true,
+              "include_training_history": true,
+              "include_evaluation_results": true,
+              "include_evaluation_metrics": true,
+              "include_episode_rewards": true,
+              "include_episode_lengths": true,
+              "include_episode_successes": true,
+              "include_text_logs": true,
+              "max_episode_points": 200
+            }
+          },
+          "service": {
+            "progress_watchdog": {
+              "enabled": true,
+              "timeout_seconds": 1800
+            }
+          },
+          "python": {
+            "executable": null,
+            "conda_env": "marl_ray_310"
+          }
+        },
+        "effective_config": {
+          "task": "evaluate",
+          "ray": {
+            "mode": "remote",
+            "address": "ray://192.168.99.242:10001",
+            "jobs_api_py_executable": "/opt/python31019/bin/python3.10",
+            "client_runtime_env": {
+              "enabled": true,
+              "storage": {
+                "backend": "minio",
+                "bucket": "ht-artifacts",
+                "root_dir": "tutorial/rayexp_client_runtime_env",
+                "local_cache_dir": "./artifacts/cache/runtime_env_bundle",
+                "s3": {
+                  "endpoint_url": "http://192.168.99.242:9000",
+                  "access_key_id": "htminioadmin",
+                  "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+                  "region_name": "us-east-1",
+                  "addressing_style": "path",
+                  "presign_expiration_s": 604800,
+                  "verify_ssl": false
+                }
+              }
+            },
+            "remote": {
+              "num_cpus_per_task": 1,
+              "num_gpus_per_task": 0
+            }
+          },
+          "training": {
+            "module": "src.impl.rllib_rl",
+            "name": "RLlibRL",
+            "algorithm": "PPO",
+            "framework": "torch",
+            "total_timesteps": 131072,
+            "learning_rate": 0.0003,
+            "gamma": 0.995,
+            "gae_lambda": 0.95,
+            "clip_range": 0.2,
+            "ent_coef": 0.0005,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "n_envs": 4,
+            "n_steps": 32,
+            "batch_size": 512,
+            "n_epochs": 6,
+            "n_eval_episodes": 16,
+            "deterministic_eval": true,
+            "checkpoint_dir": "./outputs/checkpoints",
+            "tensorboard_log": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard",
+            "rllib": {
+              "disable_env_checking": true,
+              "num_env_runners": 2,
+              "num_envs_per_env_runner": 2,
+              "num_cpus_per_env_runner": 1,
+              "num_gpus_per_env_runner": 0,
+              "num_learners": 0,
+              "num_gpus_per_learner": 0,
+              "train_batch_size": 1024,
+              "minibatch_size": 256,
+              "rollout_fragment_length": 32,
+              "model": {
+                "fcnet_hiddens": [
+                  128,
+                  128
+                ],
+                "fcnet_activation": "tanh",
+                "use_lstm": true,
+                "lstm_cell_size": 128,
+                "max_seq_len": 24,
+                "lstm_use_prev_action": true,
+                "lstm_use_prev_reward": true
+              },
+              "explore": true,
+              "exploration_config": {},
+              "multi_agent": {
+                "enabled": true,
+                "shared_policy": true,
+                "count_steps_by": "env_steps",
+                "policies_to_train": [
+                  "shared_policy"
+                ]
+              }
+            },
+            "policy": "MlpPolicy",
+            "save_freq": 10000,
+            "num_envs": 1,
+            "log_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator",
+            "use_critic": true,
+            "use_gae": true,
+            "use_kl_loss": true,
+            "kl_coeff": 0.2,
+            "kl_target": 0.01,
+            "entropy_coeff_schedule": null,
+            "vf_clip_param": 10.0
+          },
+          "storage": {
+            "enabled": true,
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "root_dir": "demo/stable_v2_remote",
+            "local_cache_dir": "./artifacts/cache/minio_remote_242",
+            "s3": {
+              "endpoint_url": "http://192.168.99.242:9000",
+              "access_key_id": "htminioadmin",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "region_name": "us-east-1",
+              "addressing_style": "path",
+              "presign_expiration_s": 604800,
+              "verify_ssl": false
+            },
+            "resolved": {
+              "backend": "minio",
+              "bucket": "ht-artifacts",
+              "root_prefix": "demo/stable_v2_remote",
+              "root_dir": "s3://ht-artifacts/demo/stable_v2_remote",
+              "job_root": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb",
+              "task_root": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate",
+              "local_root_dir": "./artifacts/cache/minio_remote_242",
+              "local_job_root": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb",
+              "local_task_root": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate",
+              "service_log_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service",
+              "service_log_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service/evaluate.log",
+              "coordinator_log_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator",
+              "coordinator_log_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training.log",
+              "tensorboard_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard",
+              "training_history_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training_history.json",
+              "checkpoint_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/checkpoints",
+              "model_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/checkpoints/model.zip",
+              "evaluation_output_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation",
+              "evaluation_results_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_results.json",
+              "evaluation_step_trace_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_steps.jsonl",
+              "artifact_index_path": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/artifact_index.json",
+              "download_cache_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/.downloads",
+              "remote_service_log_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service/evaluate.log",
+              "remote_coordinator_log_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training.log",
+              "remote_tensorboard_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard.bundle.zip",
+              "remote_training_history_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training_history.json",
+              "remote_model_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/checkpoints/model.zip",
+              "remote_evaluation_results_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_results.json",
+              "remote_evaluation_step_trace_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_steps.jsonl",
+              "remote_artifact_index_key": "demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/artifact_index.json",
+              "service_log_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service/evaluate.log",
+              "coordinator_log_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training.log",
+              "tensorboard_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/tensorboard.bundle.zip",
+              "training_history_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/coordinator/training_history.json",
+              "model_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/checkpoints/model.zip",
+              "evaluation_results_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_results.json",
+              "evaluation_step_trace_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation/evaluation_steps.jsonl",
+              "artifact_index_uri": "s3://ht-artifacts/demo/stable_v2_remote/jobs/sync-evaluate-bd2f51fadadb/evaluate/artifact_index.json",
+              "endpoint_url": "http://192.168.99.242:9000",
+              "presign_expiration_s": 604800,
+              "nfs": {}
+            }
+          },
+          "environment": {
+            "simulation_backend": {
+              "module": "src.envs.satellite_backends",
+              "class": "OrbitalMechanicsSimulationBackend"
+            },
+            "dt": 10.0,
+            "num_red": 1,
+            "num_blue": 1,
+            "red_names": [
+              "red_0"
+            ],
+            "blue_names": [
+              "blue_0"
+            ],
+            "reward_scale": 0.0,
+            "red_reward_threshold": 4000.0,
+            "red_reward_mode": "absolute",
+            "step_penalty": 0.0,
+            "red_team_weight": 1.0,
+            "red_personal_weight": 0.0,
+            "fuel_exhausted_penalty": 0.0,
+            "red_guidance_reward_weight": 0.0,
+            "red_satellite": {
+              "spacecraft": {
+                "name": "Red Chaser",
+                "dry_mass": 25.0,
+                "center_of_mass": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "body_quaternion": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sensor_quaternion": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fuel_budget_dv": 4.0,
+              "A_over_m": 0.008,
+              "C_R": 1.2,
+              "C_D": 2.2,
+              "frontal_area_m2": 0.12,
+              "sunlit_area_m2": 0.12,
+              "main_engines": [
+                {
+                  "engine_type": "main",
+                  "thruster_type": "CHEMICAL",
+                  "name": "red main",
+                  "fuel_type": "Hydrazine",
+                  "current_fuel": 1.5,
+                  "max_fuel": 1.5,
+                  "max_thrust": 2.0,
+                  "isp": 230.0,
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "direction": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ],
+              "attitude_engines": [
+                {
+                  "engine_type": "attitude",
+                  "thruster_type": "MONOPROPELLANT",
+                  "name": "red attitude 0",
+                  "fuel_type": "Hydrazine",
+                  "current_fuel": 0.4,
+                  "max_fuel": 0.4,
+                  "rated_thrust": 0.2,
+                  "ips": 200.0,
+                  "min_impulse_bit": 0.001,
+                  "max_impulse_duration": 0.5,
+                  "min_impulse_duration": 0.01,
+                  "position": [
+                    0.0,
+                    0.2,
+                    0.0
+                  ],
+                  "direction": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ]
+                }
+              ],
+              "sensors": [
+                "gyro",
+                {
+                  "id": "tracking_sensor",
+                  "type": "tracking_sensor",
+                  "fov_deg": 60.0,
+                  "enable_sun": false,
+                  "enable_noise": false,
+                  "cam_axis_body": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "cam_position_body": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "blue_satellite": {
+              "spacecraft": {
+                "name": "Blue Evader",
+                "dry_mass": 30.0,
+                "center_of_mass": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "fuel_budget_dv": 2.0,
+              "A_over_m": 0.01,
+              "C_R": 1.2,
+              "C_D": 2.2,
+              "frontal_area_m2": 0.16,
+              "sunlit_area_m2": 0.16,
+              "main_engines": [
+                {
+                  "engine_type": "main",
+                  "thruster_type": "CHEMICAL",
+                  "name": "blue main",
+                  "fuel_type": "Hydrazine",
+                  "current_fuel": 0.8,
+                  "max_fuel": 0.8,
+                  "max_thrust": 0.5,
+                  "isp": 220.0,
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "direction": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ],
+              "sensors": [
+                "gyro",
+                {
+                  "id": "tracking_sensor",
+                  "type": "tracking_sensor",
+                  "fov_deg": 60.0,
+                  "enable_sun": false,
+                  "enable_noise": false,
+                  "cam_axis_body": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "cam_position_body": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "orbital_config": {
+              "orbit_type": "six_elements",
+              "a": 6878.0,
+              "ecc": 0.001,
+              "inc": 28.5,
+              "raan": 15.0,
+              "argp": 5.0,
+              "nu": 40.0,
+              "time": "2026-01-01 12:00:00",
+              "time_unit": "s",
+              "J2": {
+                "enabled": true
+              },
+              "J3": {
+                "enabled": false
+              },
+              "drag": {
+                "enabled": false,
+                "C_D": 2.2,
+                "A_over_m": 0.01,
+                "rho0": 1e-10
+              },
+              "radiation": {
+                "enabled": false,
+                "C_R": 1.5,
+                "A_over_m": 0.01,
+                "Wdivc_s": 4.56e-06,
+                "star_position_function": "sun_position"
+              },
+              "third_body": []
+            },
+            "module": "src.envs.ob_gym_multi_satellite",
+            "class": "MultiAgentOrbitalSatelliteGraphEnv",
+            "task": {
+              "type": "multi_agent_satellite_capture",
+              "objective": "red_capture_blue",
+              "evaluation": {
+                "export_step_trace": true,
+                "derive_body_axes_from_quaternion": true
+              },
+              "notes": [
+                "使用真实卫星追击环境代码路径",
+                "通过 step trace hook 对四元数做体轴转换"
+              ]
+            },
+            "simulation_ref": "default_satellite_simulation",
+            "training_agent_key": "red_0",
+            "multi_agent_env": true,
+            "use_compute_graph_proxy": true,
+            "observation_mode": "sensor_only",
+            "action_mode": "thruster_control",
+            "initial_state_mode": "random",
+            "random_seed": 20260411,
+            "random_red_distance_range": [
+              0.0,
+              40.0
+            ],
+            "random_blue_distance_range": [
+              950.0,
+              1100.0
+            ],
+            "random_red_speed_range": [
+              0.0,
+              0.002
+            ],
+            "random_blue_speed_range": [
+              0.0,
+              0.005
+            ],
+            "random_pair_distance_range": [
+              950.0,
+              1100.0
+            ],
+            "max_episode_steps": 24,
+            "R_cap": 900.0,
+            "capture_bonus": 1.0,
+            "capture_requires_visibility": false,
+            "capture_relative_speed_threshold": 8.0,
+            "timeout_penalty": 0.0,
+            "n": 1.991e-07,
+            "have_sun": false,
+            "have_fuel_constraint": true,
+            "sun_visibility_angle": 0.1745329252,
+            "sun_phase": 1.57079632679,
+            "reference_orbit_radius": 6878.0,
+            "propagation_backend": "ray_actors",
+            "propagation_workers": 4,
+            "agents": {
+              "blue_0": {
+                "module": "src.impl.basic_policy",
+                "class": "BasicPolicy",
+                "policy_module": "demo_ext.blue_policies",
+                "inference_only": true,
+                "agent_name": "blue_0",
+                "policy_class": "SatelliteGreedyImpulsePolicy",
+                "parameters": {
+                  "action_gain": 1.0
+                }
+              }
+            },
+            "simulation": {
+              "simulation_backend": {
+                "module": "src.envs.satellite_backends",
+                "class": "OrbitalMechanicsSimulationBackend"
+              },
+              "dt": 10.0,
+              "num_red": 1,
+              "num_blue": 1,
+              "red_names": [
+                "red_0"
+              ],
+              "blue_names": [
+                "blue_0"
+              ],
+              "reward_scale": 0.0,
+              "red_reward_threshold": 4000.0,
+              "red_reward_mode": "absolute",
+              "step_penalty": 0.0,
+              "red_team_weight": 1.0,
+              "red_personal_weight": 0.0,
+              "fuel_exhausted_penalty": 0.0,
+              "red_guidance_reward_weight": 0.0,
+              "red_satellite": {
+                "spacecraft": {
+                  "name": "Red Chaser",
+                  "dry_mass": 25.0,
+                  "center_of_mass": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "body_quaternion": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sensor_quaternion": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "fuel_budget_dv": 4.0,
+                "A_over_m": 0.008,
+                "C_R": 1.2,
+                "C_D": 2.2,
+                "frontal_area_m2": 0.12,
+                "sunlit_area_m2": 0.12,
+                "main_engines": [
+                  {
+                    "engine_type": "main",
+                    "thruster_type": "CHEMICAL",
+                    "name": "red main",
+                    "fuel_type": "Hydrazine",
+                    "current_fuel": 1.5,
+                    "max_fuel": 1.5,
+                    "max_thrust": 2.0,
+                    "isp": 230.0,
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "direction": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ],
+                "attitude_engines": [
+                  {
+                    "engine_type": "attitude",
+                    "thruster_type": "MONOPROPELLANT",
+                    "name": "red attitude 0",
+                    "fuel_type": "Hydrazine",
+                    "current_fuel": 0.4,
+                    "max_fuel": 0.4,
+                    "rated_thrust": 0.2,
+                    "ips": 200.0,
+                    "min_impulse_bit": 0.001,
+                    "max_impulse_duration": 0.5,
+                    "min_impulse_duration": 0.01,
+                    "position": [
+                      0.0,
+                      0.2,
+                      0.0
+                    ],
+                    "direction": [
+                      0.0,
+                      -1.0,
+                      0.0
+                    ]
+                  }
+                ],
+                "sensors": [
+                  "gyro",
+                  {
+                    "id": "tracking_sensor",
+                    "type": "tracking_sensor",
+                    "fov_deg": 60.0,
+                    "enable_sun": false,
+                    "enable_noise": false,
+                    "cam_axis_body": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "cam_position_body": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              },
+              "blue_satellite": {
+                "spacecraft": {
+                  "name": "Blue Evader",
+                  "dry_mass": 30.0,
+                  "center_of_mass": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "fuel_budget_dv": 2.0,
+                "A_over_m": 0.01,
+                "C_R": 1.2,
+                "C_D": 2.2,
+                "frontal_area_m2": 0.16,
+                "sunlit_area_m2": 0.16,
+                "main_engines": [
+                  {
+                    "engine_type": "main",
+                    "thruster_type": "CHEMICAL",
+                    "name": "blue main",
+                    "fuel_type": "Hydrazine",
+                    "current_fuel": 0.8,
+                    "max_fuel": 0.8,
+                    "max_thrust": 0.5,
+                    "isp": 220.0,
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "direction": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ],
+                "sensors": [
+                  "gyro",
+                  {
+                    "id": "tracking_sensor",
+                    "type": "tracking_sensor",
+                    "fov_deg": 60.0,
+                    "enable_sun": false,
+                    "enable_noise": false,
+                    "cam_axis_body": [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    "cam_position_body": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              },
+              "orbital_config": {
+                "orbit_type": "six_elements",
+                "a": 6878.0,
+                "ecc": 0.001,
+                "inc": 28.5,
+                "raan": 15.0,
+                "argp": 5.0,
+                "nu": 40.0,
+                "time": "2026-01-01 12:00:00",
+                "time_unit": "s",
+                "J2": {
+                  "enabled": true
+                },
+                "J3": {
+                  "enabled": false
+                },
+                "drag": {
+                  "enabled": false,
+                  "C_D": 2.2,
+                  "A_over_m": 0.01,
+                  "rho0": 1e-10
+                },
+                "radiation": {
+                  "enabled": false,
+                  "C_R": 1.5,
+                  "A_over_m": 0.01,
+                  "Wdivc_s": 4.56e-06,
+                  "star_position_function": "sun_position"
+                },
+                "third_body": []
+              }
+            },
+            "environment": {
+              "module": "src.envs.ob_gym_multi_satellite",
+              "class": "MultiAgentOrbitalSatelliteGraphEnv",
+              "training_agent_key": "red_0",
+              "multi_agent_env": true,
+              "use_compute_graph_proxy": true,
+              "observation_mode": "sensor_only",
+              "action_mode": "thruster_control",
+              "initial_state_mode": "random",
+              "random_seed": 20260411,
+              "random_red_distance_range": [
+                0.0,
+                40.0
+              ],
+              "random_blue_distance_range": [
+                950.0,
+                1100.0
+              ],
+              "random_red_speed_range": [
+                0.0,
+                0.002
+              ],
+              "random_blue_speed_range": [
+                0.0,
+                0.005
+              ],
+              "random_pair_distance_range": [
+                950.0,
+                1100.0
+              ],
+              "max_episode_steps": 24,
+              "R_cap": 900.0,
+              "capture_bonus": 1.0,
+              "capture_requires_visibility": false,
+              "capture_relative_speed_threshold": 8.0,
+              "timeout_penalty": 0.0,
+              "n": 1.991e-07,
+              "have_sun": false,
+              "have_fuel_constraint": true,
+              "sun_visibility_angle": 0.1745329252,
+              "sun_phase": 1.57079632679,
+              "reference_orbit_radius": 6878.0,
+              "propagation_backend": "ray_actors",
+              "propagation_workers": 4
+            },
+            "adapter": {
+              "module": "src.engine.rllib_env",
+              "name": "SingleAgentRLlibAdapter"
+            },
+            "wrappers": []
+          },
+          "runtime_extensions": {
+            "workspaces": [
+              {
+                "name": "stable_v2_demo",
+                "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+                "format": "auto",
+                "python_paths": [
+                  "src"
+                ],
+                "add_to_pythonpath": true,
+                "exclude_patterns": [
+                  ".git",
+                  ".venv",
+                  "__pycache__",
+                  ".pytest_cache",
+                  "artifacts",
+                  "outputs",
+                  ".rayexp/runtime"
+                ],
+                "runtime_env": {
+                  "working_dir": true,
+                  "py_modules": false
+                },
+                "repo_relative_path": "examples/stable_v2_demo"
+              }
+            ],
+            "resolved_workspaces": [
+              {
+                "name": "stable_v2_demo",
+                "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+                "format": "auto",
+                "python_paths": [
+                  "/workspace/RayRL_2/HT-EXP/.cache/remote_workspaces/37921202a15d8e9b/workspace/src"
+                ],
+                "add_to_pythonpath": true,
+                "exclude_patterns": [
+                  ".git",
+                  ".venv",
+                  "__pycache__",
+                  ".pytest_cache",
+                  "artifacts",
+                  "outputs",
+                  ".rayexp/runtime"
+                ],
+                "runtime_env": {
+                  "working_dir": true,
+                  "py_modules": false
+                },
+                "repo_relative_path": "examples/stable_v2_demo",
+                "cache_key": "37921202a15d8e9b",
+                "local_path": "/workspace/RayRL_2/HT-EXP/.cache/remote_workspaces/37921202a15d8e9b/workspace",
+                "python_path_entries": [
+                  "src"
+                ]
+              }
+            ]
+          },
+          "job_store": {
+            "enabled": true,
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "root_dir": "tutorial/stable_v2_demo/job_store",
+            "local_cache_dir": "./artifacts/cache/job_store",
+            "s3": {
+              "endpoint_url": "http://192.168.99.242:9000",
+              "access_key_id": "htminioadmin",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "region_name": "us-east-1",
+              "addressing_style": "path",
+              "presign_expiration_s": 604800,
+              "verify_ssl": false
+            },
+            "index": {
+              "root_dir": "tutorial/stable_v2_demo/job_store/index",
+              "shard_count": 256,
+              "authoritative": true
+            }
+          },
+          "artifact_storage": {
+            "enabled": true,
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "root_dir": "tutorial/stable_v2_demo/artifacts",
+            "local_cache_dir": "./artifacts/cache/artifact_storage",
+            "s3": {
+              "endpoint_url": "http://192.168.99.242:9000",
+              "access_key_id": "htminioadmin",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "region_name": "us-east-1",
+              "addressing_style": "path",
+              "presign_expiration_s": 604800,
+              "verify_ssl": false
+            }
+          },
+          "evaluation": {
+            "num_episodes": 20,
+            "output_dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/evaluation",
+            "step_trace": {
+              "enabled": true
+            }
+          },
+          "blue_policy_ref": "satellite_greedy_impulse_v1",
+          "blue_policy": {
+            "selector": {
+              "side": "blue",
+              "mode": "all"
+            },
+            "module": "demo_ext.blue_policies",
+            "class": "SatelliteGreedyImpulsePolicy",
+            "inference_only": true,
+            "params": {
+              "action_gain": 1.0
+            }
+          },
+          "parallelism": {
+            "evaluation_parallelism": {
+              "mode": "threads",
+              "num_workers": 4
+            }
+          },
+          "model_path": "http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train-cc6126fd4b49/train/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260412%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260412T124511Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=31c5c5f0c6bc7bd97229e262638278f3d636648e29a379a141a860030758596b",
+          "logging": {
+            "tensorboard_export": {
+              "enabled": true,
+              "include_training_history": true,
+              "include_evaluation_results": true,
+              "include_evaluation_metrics": true,
+              "include_episode_rewards": true,
+              "include_episode_lengths": true,
+              "include_episode_successes": true,
+              "include_text_logs": true,
+              "max_episode_points": 200
+            },
+            "dir": "./artifacts/cache/minio_remote_242/jobs/sync-evaluate-bd2f51fadadb/evaluate/logs/service",
+            "level": "INFO",
+            "file": "evaluate.log",
+            "name": "HydraRayRL.sync-evaluate-bd2f51fadadb.evaluate"
+          },
+          "service": {
+            "progress_watchdog": {
+              "enabled": true,
+              "timeout_seconds": 1800
+            },
+            "disable_train_runtime_env": true,
+            "log_stage": true,
+            "task_handlers": {
+              "train": {
+                "module": "src.service.task_handlers",
+                "name": "train_service_task_handler"
+              },
+              "train_and_evaluate": {
+                "module": "src.service.task_handlers",
+                "name": "train_and_evaluate_service_task_handler"
+              },
+              "evaluate": {
+                "module": "src.service.task_handlers",
+                "name": "evaluate_service_task_handler"
+              },
+              "run": {
+                "module": "src.service.task_handlers",
+                "name": "run_service_task_handler"
+              }
+            },
+            "managed_job_handlers": {
+              "train": {
+                "module": "src.service.task_handlers",
+                "name": "train_managed_job_handler"
+              },
+              "train_and_evaluate": {
+                "module": "src.service.task_handlers",
+                "name": "train_and_evaluate_managed_job_handler"
+              },
+              "evaluate": {
+                "module": "src.service.task_handlers",
+                "name": "evaluate_managed_job_handler"
+              },
+              "run": {
+                "module": "src.service.task_handlers",
+                "name": "run_managed_job_handler"
+              }
+            },
+            "task_options": {
+              "train": {
+                "supports_resume": true
+              },
+              "train_and_evaluate": {
+                "supports_resume": true
+              },
+              "evaluate": {
+                "supports_resume": false
+              },
+              "run": {
+                "supports_resume": false
+              }
+            }
+          },
+          "evaluate_after_training": false,
+          "run": {
+            "max_steps": 1000,
+            "frame_buffer_size": 200,
+            "deterministic": true
+          },
+          "redis": {
+            "enabled": false,
+            "url": "redis://127.0.0.1:6379/0",
+            "stream_key": "rayrl:evaluate:events",
+            "job_stream_key": "rayrl:job:events",
+            "maxlen": 100000
+          },
+          "config_processors": [],
+          "job_id": "aaec937fbfdf4d039e5629f349939bf5",
+          "resolved_runtime": {
+            "training": {
+              "algorithm": "PPO",
+              "framework": "torch",
+              "seed": null,
+              "evaluation_seed": null,
+              "num_env_runners": 2,
+              "num_envs_per_env_runner": 2,
+              "rollout_fragment_length": 32,
+              "train_batch_size": 1024,
+              "minibatch_size": 256,
+              "num_epochs": 6,
+              "num_learners": 0,
+              "num_gpus_per_learner": 0.0,
+              "disable_env_checking": true,
+              "explore": true,
+              "exploration_config": {},
+              "multi_agent": {
+                "enabled": true,
+                "shared_policy": true,
+                "policies_to_train": [
+                  "shared_policy"
+                ],
+                "count_steps_by": "env_steps"
+              },
+              "training_kwargs": {
+                "gamma": 0.995,
+                "train_batch_size": 1024,
+                "grad_clip": 0.5,
+                "lr": 0.0003,
+                "num_epochs": 6,
+                "minibatch_size": 256,
+                "use_critic": true,
+                "use_gae": true,
+                "lambda_": 0.95,
+                "use_kl_loss": true,
+                "kl_coeff": 0.2,
+                "kl_target": 0.01,
+                "entropy_coeff": 0.0005,
+                "vf_loss_coeff": 0.5,
+                "clip_param": 0.2,
+                "vf_clip_param": 10.0
+              }
+            },
+            "ray": {
+              "requested_num_cpus": 1.0,
+              "requested_num_gpus": 0.0,
+              "effective_num_cpus": 1.0,
+              "effective_num_gpus": 0.0,
+              "actor_gpu_policy": "auto",
+              "duplicate_gpu_avoided": false,
+              "policy_reason": "requested",
+              "inner_uses_gpu": false,
+              "inner_uses_local_algorithm_gpu": false,
+              "inner_uses_distributed_gpu": false,
+              "pinned_to_gpu_node": false,
+              "placement_resources": {},
+              "inner_gpu_requests": {
+                "num_gpus": 0.0,
+                "num_env_runners": 2,
+                "num_gpus_per_env_runner": 0.0,
+                "env_runner_gpu_total": 0.0,
+                "num_learners": 0,
+                "num_gpus_per_learner": 0.0,
+                "learner_gpu_total": 0.0,
+                "total_gpu_request": 0.0
+              }
+            }
+          }
+        },
+        "resolved_runtime": {
+          "training": {
+            "algorithm": "PPO",
+            "framework": "torch",
+            "seed": null,
+            "evaluation_seed": null,
+            "num_env_runners": 2,
+            "num_envs_per_env_runner": 2,
+            "rollout_fragment_length": 32,
+            "train_batch_size": 1024,
+            "minibatch_size": 256,
+            "num_epochs": 6,
+            "num_learners": 0,
+            "num_gpus_per_learner": 0.0,
+            "disable_env_checking": true,
+            "explore": true,
+            "exploration_config": {},
+            "multi_agent": {
+              "enabled": true,
+              "shared_policy": true,
+              "policies_to_train": [
+                "shared_policy"
+              ],
+              "count_steps_by": "env_steps"
+            },
+            "training_kwargs": {
+              "gamma": 0.995,
+              "train_batch_size": 1024,
+              "grad_clip": 0.5,
+              "lr": 0.0003,
+              "num_epochs": 6,
+              "minibatch_size": 256,
+              "use_critic": true,
+              "use_gae": true,
+              "lambda_": 0.95,
+              "use_kl_loss": true,
+              "kl_coeff": 0.2,
+              "kl_target": 0.01,
+              "entropy_coeff": 0.0005,
+              "vf_loss_coeff": 0.5,
+              "clip_param": 0.2,
+              "vf_clip_param": 10.0
+            }
+          },
+          "ray": {
+            "requested_num_cpus": 1.0,
+            "requested_num_gpus": 0.0,
+            "effective_num_cpus": 1.0,
+            "effective_num_gpus": 0.0,
+            "actor_gpu_policy": "auto",
+            "duplicate_gpu_avoided": false,
+            "policy_reason": "requested",
+            "inner_uses_gpu": false,
+            "inner_uses_local_algorithm_gpu": false,
+            "inner_uses_distributed_gpu": false,
+            "pinned_to_gpu_node": false,
+            "placement_resources": {},
+            "inner_gpu_requests": {
+              "num_gpus": 0.0,
+              "num_env_runners": 2,
+              "num_gpus_per_env_runner": 0.0,
+              "env_runner_gpu_total": 0.0,
+              "num_learners": 0,
+              "num_gpus_per_learner": 0.0,
+              "learner_gpu_total": 0.0,
+              "total_gpu_request": 0.0
+            }
+          }
+        }
+      },
+      "resolved_runtime": {
+        "training": {
+          "algorithm": "PPO",
+          "framework": "torch",
+          "seed": null,
+          "evaluation_seed": null,
+          "num_env_runners": 2,
+          "num_envs_per_env_runner": 2,
+          "rollout_fragment_length": 32,
+          "train_batch_size": 1024,
+          "minibatch_size": 256,
+          "num_epochs": 6,
+          "num_learners": 0,
+          "num_gpus_per_learner": 0.0,
+          "disable_env_checking": true,
+          "explore": true,
+          "exploration_config": {},
+          "multi_agent": {
+            "enabled": true,
+            "shared_policy": true,
+            "policies_to_train": [
+              "shared_policy"
+            ],
+            "count_steps_by": "env_steps"
+          },
+          "training_kwargs": {
+            "gamma": 0.995,
+            "train_batch_size": 1024,
+            "grad_clip": 0.5,
+            "lr": 0.0003,
+            "num_epochs": 6,
+            "minibatch_size": 256,
+            "use_critic": true,
+            "use_gae": true,
+            "lambda_": 0.95,
+            "use_kl_loss": true,
+            "kl_coeff": 0.2,
+            "kl_target": 0.01,
+            "entropy_coeff": 0.0005,
+            "vf_loss_coeff": 0.5,
+            "clip_param": 0.2,
+            "vf_clip_param": 10.0
+          }
+        },
+        "ray": {
+          "requested_num_cpus": 1.0,
+          "requested_num_gpus": 0.0,
+          "effective_num_cpus": 1.0,
+          "effective_num_gpus": 0.0,
+          "actor_gpu_policy": "auto",
+          "duplicate_gpu_avoided": false,
+          "policy_reason": "requested",
+          "inner_uses_gpu": false,
+          "inner_uses_local_algorithm_gpu": false,
+          "inner_uses_distributed_gpu": false,
+          "pinned_to_gpu_node": false,
+          "placement_resources": {},
+          "inner_gpu_requests": {
+            "num_gpus": 0.0,
+            "num_env_runners": 2,
+            "num_gpus_per_env_runner": 0.0,
+            "env_runner_gpu_total": 0.0,
+            "num_learners": 0,
+            "num_gpus_per_learner": 0.0,
+            "learner_gpu_total": 0.0,
+            "total_gpu_request": 0.0
+          }
+        }
+      }
+    },
+    "resolvedRuntime": {
+      "training": {
+        "algorithm": "PPO",
+        "framework": "torch",
+        "seed": null,
+        "evaluation_seed": null,
+        "num_env_runners": 2,
+        "num_envs_per_env_runner": 2,
+        "rollout_fragment_length": 32,
+        "train_batch_size": 1024,
+        "minibatch_size": 256,
+        "num_epochs": 6,
+        "num_learners": 0,
+        "num_gpus_per_learner": 0.0,
+        "disable_env_checking": true,
+        "explore": true,
+        "exploration_config": {},
+        "multi_agent": {
+          "enabled": true,
+          "shared_policy": true,
+          "policies_to_train": [
+            "shared_policy"
+          ],
+          "count_steps_by": "env_steps"
+        },
+        "training_kwargs": {
+          "gamma": 0.995,
+          "train_batch_size": 1024,
+          "grad_clip": 0.5,
+          "lr": 0.0003,
+          "num_epochs": 6,
+          "minibatch_size": 256,
+          "use_critic": true,
+          "use_gae": true,
+          "lambda_": 0.95,
+          "use_kl_loss": true,
+          "kl_coeff": 0.2,
+          "kl_target": 0.01,
+          "entropy_coeff": 0.0005,
+          "vf_loss_coeff": 0.5,
+          "clip_param": 0.2,
+          "vf_clip_param": 10.0
+        }
+      },
+      "ray": {
+        "requested_num_cpus": 1.0,
+        "requested_num_gpus": 0.0,
+        "effective_num_cpus": 1.0,
+        "effective_num_gpus": 0.0,
+        "actor_gpu_policy": "auto",
+        "duplicate_gpu_avoided": false,
+        "policy_reason": "requested",
+        "inner_uses_gpu": false,
+        "inner_uses_local_algorithm_gpu": false,
+        "inner_uses_distributed_gpu": false,
+        "pinned_to_gpu_node": false,
+        "placement_resources": {},
+        "inner_gpu_requests": {
+          "num_gpus": 0.0,
+          "num_env_runners": 2,
+          "num_gpus_per_env_runner": 0.0,
+          "env_runner_gpu_total": 0.0,
+          "num_learners": 0,
+          "num_gpus_per_learner": 0.0,
+          "learner_gpu_total": 0.0,
+          "total_gpu_request": 0.0
+        }
+      }
+    }
+  }
+}

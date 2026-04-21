@@ -1,0 +1,44 @@
+config_processors: []
+
+environment:
+  adapter:
+    module: "src.engine.rllib_env"
+    name: "SingleAgentRLlibAdapter"
+  wrappers: []
+
+service:
+  task_handlers:
+    train:
+      module: "src.service.task_handlers"
+      name: "train_service_task_handler"
+    train_and_evaluate:
+      module: "src.service.task_handlers"
+      name: "train_and_evaluate_service_task_handler"
+    evaluate:
+      module: "src.service.task_handlers"
+      name: "evaluate_service_task_handler"
+    run:
+      module: "src.service.task_handlers"
+      name: "run_service_task_handler"
+  managed_job_handlers:
+    train:
+      module: "src.service.task_handlers"
+      name: "train_managed_job_handler"
+    train_and_evaluate:
+      module: "src.service.task_handlers"
+      name: "train_and_evaluate_managed_job_handler"
+    evaluate:
+      module: "src.service.task_handlers"
+      name: "evaluate_managed_job_handler"
+    run:
+      module: "src.service.task_handlers"
+      name: "run_managed_job_handler"
+  task_options:
+    train:
+      supports_resume: true
+    train_and_evaluate:
+      supports_resume: true
+    evaluate:
+      supports_resume: false
+    run:
+      supports_resume: false

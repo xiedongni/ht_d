@@ -1,0 +1,79 @@
+{
+  "name": "remote_workspace_http_storage_train",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/jobs/submit",
+        "json": {
+          "template": "../templates/payloads/remote_workspace_http_storage_train.json"
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.task": "train"
+        }
+      },
+      "capture": {
+        "job_id": "data.job_id"
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "equals": "succeeded"
+      },
+      "timeout": 180.0,
+      "interval": 0.5,
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.status": "succeeded",
+          "data.result.train_success": true
+        },
+        "exists": [
+          "data.result.checkpoint_path",
+          "data.result.artifact_index_path"
+        ],
+        "text_contains": [
+          "{{ file_server_base_url }}/files/download?"
+        ]
+      },
+      "capture": {
+        "model_url": "data.result.checkpoint_path",
+        "artifact_index_url": "data.result.artifact_index_path"
+      }
+    },
+    {
+      "action": "assert_path_exists",
+      "path": "{{ file_server_root }}/{{ remote_workspace_storage_root }}/jobs/{{ job_id }}/train/checkpoints/model.zip"
+    },
+    {
+      "action": "assert_path_exists",
+      "path": "{{ file_server_root }}/{{ remote_workspace_storage_root }}/jobs/{{ job_id }}/train/artifact_index.json"
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "url": "{{ artifact_index_url }}"
+      },
+      "expect": {
+        "status_code": 200,
+        "text_contains": [
+          "\"backend\": \"http_file_server\"",
+          "{{ remote_workspace_storage_root }}",
+          "{{ file_server_base_url }}/files/download?"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+dimension,raw_0_1,score_0_100,weight,weighted_contribution
+A_behavior_separation,0.636659,63.67,0.3,19.1
+B_coverage_balance,0.889503,88.95,0.25,22.24
+C_efficiency_discriminability,0.437261,43.73,0.25,10.93
+D_action_distribution_diversity,0.063851,6.39,0.2,1.28
+TOTAL,0.535,53.5,1.0,53.5

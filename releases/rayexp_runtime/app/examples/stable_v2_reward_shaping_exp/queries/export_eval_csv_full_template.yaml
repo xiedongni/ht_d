@@ -1,0 +1,191 @@
+# Full CSV export template for `rayexp data export-csv`.
+#
+# Usage notes:
+# 1. This file is written for running inside the example project directory:
+#      cd /workspace/RayRL_2/HT-EXP/examples/stable_v2_demo
+# 2. `roots` can point to:
+#      - a local directory / file
+#      - an `s3://bucket/prefix`
+#      - a direct HTTP/HTTPS `artifact_index.json` or `evaluation_results.json`
+# 3. `query.from` supports:
+#      - `evaluation_records`: one row per evaluation result
+#      - `evaluation_steps`: one row per step-trace row
+# 4. `output.path` can be local or `s3://bucket/key`.
+
+roots:
+  # - ./artifacts/exported/jobs
+  # - /absolute/path/to/exported/jobs
+  - s3://ht-artifacts/demo/stable_v2_remote/jobs
+  # - https://host/path/to/artifact_index.json
+  # - https://host/path/to/evaluation_results.json
+
+storage:
+  # Local filesystem case:
+  # backend: filesystem
+
+  # Object storage case:
+  backend: minio
+  s3:
+    endpoint_url: http://192.168.99.242:9000
+    access_key_id: htminioadmin
+    secret_access_key: 0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3
+    region_name: us-east-1
+    addressing_style: path
+    verify_ssl: false
+
+recursive: true
+
+filters:
+  # Discovery-stage filters. Empty / null means disabled.
+  job_ids: []
+  tasks: []
+  storage_backends: []
+  has_step_trace:
+  has_service_log:
+  has_coordinator_log:
+  has_evaluation_dir:
+  text:
+  min_win_rate:
+  max_win_rate:
+  min_success_rate:
+  max_success_rate:
+  min_mean_reward:
+  max_mean_reward:
+  min_mean_episode_length:
+  max_mean_episode_length:
+  min_num_episodes:
+  max_num_episodes:
+  created_after:
+  created_before:
+
+query:
+  # `evaluation_records`:
+  #   one row per evaluation artifact
+  #
+  # `evaluation_steps`:
+  #   requires step trace; each row is a single step
+  #   commonly used fields:
+  #     episode, step, simTime, reward, done,
+  #     observation, action, info,
+  #     info.phase, info.agent_observations.red_0, ...
+  from: evaluation_records
+
+  # Each item can be:
+  #   - string: "job_id"
+  #   - object: {expr: "metrics.win_rate", alias: "win_rate"}
+  #   - aggregate: {agg: "count", alias: "row_count"}
+  # Supported agg: count, sum, avg, min, max
+  select:
+    - id
+    - job_id
+    - task
+    - created_at
+    - source_type
+    - source_path
+    - {expr: "metrics.success", alias: "success"}
+    - {expr: "metrics.num_episodes", alias: "num_episodes"}
+    - {expr: "metrics.mean_reward", alias: "mean_reward"}
+    - {expr: "metrics.mean_episode_length", alias: "mean_episode_length"}
+    - {expr: "metrics.success_rate", alias: "success_rate"}
+    - {expr: "metrics.win_rate", alias: "win_rate"}
+    - {expr: "step_trace.enabled", alias: "step_trace_enabled"}
+    - {expr: "step_trace.records", alias: "step_trace_records"}
+    - {expr: "step_trace.path", alias: "step_trace_path"}
+    - {expr: "paths.task_root_path", alias: "task_root_path"}
+    - {expr: "paths.evaluation_dir_path", alias: "evaluation_dir_path"}
+    - {expr: "paths.artifact_index_path", alias: "artifact_index_path"}
+    - {expr: "paths.evaluation_results_path", alias: "evaluation_results_path"}
+    - {expr: "paths.step_trace_path", alias: "resolved_step_trace_path"}
+    - {expr: "paths.tensorboard_path", alias: "tensorboard_path"}
+    - {expr: "paths.service_log_path", alias: "service_log_path"}
+    - {expr: "paths.coordinator_log_path", alias: "coordinator_log_path"}
+    - {expr: "storage.backend", alias: "storage_backend"}
+    - {expr: "storage.bucket", alias: "storage_bucket"}
+    - {expr: "storage.rootDir", alias: "storage_root_dir"}
+    - {expr: "storage.jobRoot", alias: "storage_job_root"}
+    - {expr: "storage.taskRoot", alias: "storage_task_root"}
+
+  # Row-level filters after discovery.
+  # Supported operators:
+  #   =, ==, !=, >, >=, <, <=,
+  #   in, not_in, contains, startswith, endswith,
+  #   is_null, is_not_null
+  # where: []
+  where:
+    - {expr: "task", op: "in", value: ["evaluate", "train_and_evaluate"]}
+    - {expr: "metrics.win_rate", op: ">=", value: 0.1}
+    - {expr: "paths.step_trace_path", op: "is_not_null"}
+    - {expr: "storage.backend", op: "=", value: "minio"}
+
+  # Only needed for aggregate queries.
+  group_by: []
+  # group_by:
+  #   - task
+  #   - storage.backend
+
+  # Only valid when group_by is non-empty or select contains aggregate items.
+  having: []
+  # having:
+  #   - {expr: "avg_win_rate", op: ">=", value: 0.5}
+
+  # Sort by selected alias or any resolvable field expression.
+  order_by:
+    - {expr: "created_at", direction: "desc"}
+    - {expr: "job_id", direction: "asc"}
+
+  offset: 0
+  limit: 1000
+
+output:
+  # Local output example:
+  # path: ./exports/evaluation_records_full.csv
+
+  # Object storage output example:
+  path: s3://ht-artifacts/demo/stable_v2_remote/exports/evaluation_records_full.csv
+
+  # Empty / null or `gzip`
+  compression:
+
+# Aggregate example:
+# query:
+#   from: evaluation_records
+#   select:
+#     - task
+#     - {expr: "metrics.win_rate", agg: "avg", alias: "avg_win_rate"}
+#     - {expr: "metrics.mean_reward", agg: "avg", alias: "avg_mean_reward"}
+#     - {agg: "count", alias: "row_count"}
+#   where:
+#     - {expr: "task", op: "contains", value: "eval"}
+#   group_by:
+#     - task
+#   having:
+#     - {expr: "row_count", op: ">=", value: 1}
+#   order_by:
+#     - {expr: "avg_win_rate", direction: "desc"}
+#   offset: 0
+#   limit: 100
+
+# Step-level export example:
+# query:
+#   from: evaluation_steps
+#   select:
+#     - job_id
+#     - task
+#     - episode
+#     - step
+#     - simTime
+#     - reward
+#     - done
+#     - {expr: "info.phase", alias: "phase"}
+#     - {expr: "info.agent_observations.red_0", alias: "red_0_obs"}
+#     - {expr: "action", alias: "action"}
+#   where:
+#     - {expr: "episode", op: "=", value: 1}
+#     - {expr: "step", op: "<=", value: 50}
+#   group_by: []
+#   having: []
+#   order_by:
+#     - {expr: "episode", direction: "asc"}
+#     - {expr: "step", direction: "asc"}
+#   offset: 0
+#   limit: 5000

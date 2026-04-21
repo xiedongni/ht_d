@@ -1,0 +1,9 @@
+{"message": "job accepted", "stage": "submit", "time": "2026-04-10T13:39:15.092068+00:00"}
+{"message": "job startup queued", "stage": "queue", "time": "2026-04-10T13:39:15.095450+00:00"}
+{"message": "creating managed job actor", "stage": "queue", "time": "2026-04-10T13:39:15.100456+00:00"}
+{"message": "managed job actor submitted to Ray scheduler", "stage": "queue", "time": "2026-04-10T13:39:15.142826+00:00"}
+{"message": "job execution started", "stage": "running", "time": "2026-04-10T13:39:16.925616+00:00"}
+{"extra": {"task": "train"}, "message": "managed job actor started", "stage": "running", "time": "2026-04-10T13:39:16.935872+00:00"}
+{"extra": {"current_iteration": 0, "total_iterations": 1}, "message": "training loop started", "stage": "train", "time": "2026-04-10T13:39:16.937793+00:00"}
+{"extra": {"iteration": 1, "total_iterations": 1}, "message": "training iteration completed", "stage": "train_iteration", "time": "2026-04-10T13:39:21.215355+00:00"}
+{"extra": {"path": "/workspace/RayRL_2/HT-EXP/examples/http_project_demo/artifacts/exported/jobs/sync-train-40bf566ae8d0/train/checkpoints/model.zip"}, "message": "checkpoint saved (final)", "stage": "checkpoint", "time": "2026-04-10T13:39:21.226068+00:00"}

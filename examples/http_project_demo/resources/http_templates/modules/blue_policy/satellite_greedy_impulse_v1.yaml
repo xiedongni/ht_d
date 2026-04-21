@@ -1,0 +1,33 @@
+name: blue_policy_satellite_greedy_impulse_v1
+slot: blue_policy
+replaceable: true
+title: 卫星贪心蓝方策略模板
+description: 基于项目内 `demo_ext.blue_policies.SatelliteGreedyImpulsePolicy` 的默认蓝方策略。
+tags: [project, blue_policy, satellite]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteGreedyImpulsePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+schema:
+  type: object
+  fields:
+    selector:
+      type: object
+      additional_properties: true
+    module:
+      type: string
+      enum: [demo_ext.blue_policies]
+    class:
+      type: string
+      enum: [SatelliteGreedyImpulsePolicy]
+    inference_only:
+      type: boolean
+    params:
+      type: object
+      additional_properties: true

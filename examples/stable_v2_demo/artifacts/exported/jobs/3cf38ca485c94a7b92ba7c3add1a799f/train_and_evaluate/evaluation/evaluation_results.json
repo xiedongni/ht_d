@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "num_episodes": 1,
+  "mean_reward": 6.0,
+  "episode_rewards": [
+    6.0
+  ],
+  "mean_episode_length": 4.0,
+  "episode_lengths": [
+    4.0
+  ],
+  "success_rate": 0.0,
+  "win_rate": 0.0,
+  "metrics": {
+    "std_reward": 0.0,
+    "std_episode_length": 0.0
+  },
+  "raw": {
+    "mean_reward": 6.0,
+    "std_reward": 0.0,
+    "mean_length": 4.0,
+    "std_length": 0.0,
+    "episode_rewards": [
+      6.0
+    ],
+    "episode_lengths": [
+      4
+    ],
+    "success_rate": 0.0,
+    "win_rate": 0.0,
+    "episode_successes": [
+      false
+    ]
+  },
+  "model_path": "/workspace/RayRL_2/HT-EXP/examples/stable_v2_demo/artifacts/exported/jobs/3cf38ca485c94a7b92ba7c3add1a799f/train_and_evaluate/checkpoints/model.zip",
+  "step_trace_path": "/workspace/RayRL_2/HT-EXP/examples/stable_v2_demo/artifacts/exported/jobs/3cf38ca485c94a7b92ba7c3add1a799f/train_and_evaluate/evaluation/evaluation_steps.jsonl",
+  "step_trace": {
+    "enabled": true,
+    "path": "/workspace/RayRL_2/HT-EXP/examples/stable_v2_demo/artifacts/exported/jobs/3cf38ca485c94a7b92ba7c3add1a799f/train_and_evaluate/evaluation/evaluation_steps.jsonl",
+    "records": 4,
+    "include_observation": false,
+    "include_action": true,
+    "include_info": true,
+    "include_frame": false,
+    "hook_count": 0
+  }
+}

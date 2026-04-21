@@ -1,0 +1,19 @@
+name: satellite_1v1_sensor_only_sparse_collect_dataset_env
+export_name: satellite_1v1_sensor_only_sparse_collect_dataset_env
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  adapter:
+    module: demo_ext.reward_shaping.adapter
+    name: ProjectSingleAgentAdapter
+  trajectory_collection:
+    enabled: true
+    kind: directory_npz
+    output_dir: ./outputs/reward_shaping/datasets/satellite_sensor_only_sparse/default
+    overwrite: true
+
+simulation_ref: satellite_1v1_sensor_only_sparse_simulation

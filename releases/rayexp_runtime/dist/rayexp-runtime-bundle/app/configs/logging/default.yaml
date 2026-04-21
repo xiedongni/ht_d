@@ -1,0 +1,84 @@
+# 日志配置
+
+# 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+level: "INFO"
+
+# 日志文件配置
+file: "framework.log"
+dir: "./logs"
+max_size: 10485760  # 10MB
+backup_count: 5
+encoding: "utf-8"
+
+# 控制台输出
+console:
+  enabled: true
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 文件输出
+file_output:
+  enabled: true
+  level: "DEBUG"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s - [%(filename)s:%(lineno)d]"
+
+# 组件特定日志级别
+loggers:
+  HydraRayRL: "INFO"
+  TrainingCoordinator: "INFO"
+  ComputeGraph: "INFO"
+  RayVecEnv: "WARNING"
+  SimOrchestrator: "WARNING"
+
+# 结构化日志
+structured:
+  enabled: false
+  format: "json"
+  fields:
+    - timestamp
+    - level
+    - logger
+    - message
+    - module
+    - function
+    - line
+
+# 性能监控日志
+performance:
+  enabled: true
+  interval: 60  # 秒
+  metrics:
+    - cpu_usage
+    - memory_usage
+    - ray_resources
+    - training_progress
+
+# 审计日志
+audit:
+  enabled: true
+  events:
+    - training_start
+    - training_end
+    - checkpoint_save
+    - evaluation
+    - error
+
+# 日志轮转
+rotation:
+  enabled: true
+  when: "midnight"
+  interval: 1
+  utc: false
+
+# 日志压缩
+compression:
+  enabled: true
+  method: "gz"  # gz, bz2, zip
+
+# 远程日志（可选）
+remote:
+  enabled: false
+  type: "http"  # http, tcp, udp
+  endpoint: "http://localhost:8080/logs"
+  batch_size: 100
+  timeout: 5

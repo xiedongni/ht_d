@@ -1,0 +1,75 @@
+name: train_eval_satellite_remote_minio
+
+experiment:
+  task: train_and_evaluate
+  environment: satellite_1v1_remote_capture_easy_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_sensor_only_sparse_lstm
+  storage: minio_remote_242
+  blue_policy: satellite_greedy_impulse_v1
+  ray:
+    address: ray://192.168.99.242:10001
+    include_default_service_pip: false
+    auto_required_pip: true
+    runtime_env:
+      pip:
+        packages:
+          - ray[rllib]==2.54.1
+          - numpy==1.26.4
+          - gymnasium==1.1.1
+          - omegaconf==2.3.0
+          - torch==2.7.1
+          - astropy==5.3.4
+          - redis==5.2.1
+          - boto3==1.40.18
+  training:
+    module: src.impl.rllib_rl
+    name: RLlibRL
+    algorithm: PPO
+    framework: torch
+    total_timesteps: 32768
+    learning_rate: 1.0e-04
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.1
+    ent_coef: 0.001
+    vf_coef: 0.8
+    max_grad_norm: 0.3
+    n_envs: 1
+    n_steps: 64
+    batch_size: 512
+    n_epochs: 4
+    n_eval_episodes: 16
+    deterministic_eval: true
+    checkpoint_dir: ./outputs/checkpoints
+    tensorboard_log: true
+    best_checkpoint_metric: win_rate
+    best_checkpoint_eval_interval: 4
+    best_checkpoint_num_episodes: 16
+    restore_best_checkpoint_after_training: true
+    rllib:
+      disable_env_checking: true
+      num_env_runners: 2
+      num_envs_per_env_runner: 1
+      num_cpus_per_env_runner: 1
+      num_gpus_per_env_runner: 0
+      num_learners: 0
+      num_gpus_per_learner: 0
+      train_batch_size: 512
+      minibatch_size: 256
+      rollout_fragment_length: 64
+      model:
+        fcnet_hiddens: [128, 128]
+        fcnet_activation: tanh
+  evaluation:
+    num_episodes: 32
+    step_trace:
+      enabled: true
+      include_action: true
+      include_info: true
+  logging:
+    tensorboard_export:
+      enabled: true
+      include_training_history: true
+      include_evaluation_results: true
+      include_text_logs: true

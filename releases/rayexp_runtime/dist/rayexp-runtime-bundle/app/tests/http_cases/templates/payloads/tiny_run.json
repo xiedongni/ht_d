@@ -1,0 +1,10 @@
+{
+  "template": "tiny_train_base.json",
+  "task": "run",
+  "model_path": "{{ model_path }}",
+  "run": {
+    "max_steps": 3,
+    "frame_buffer_size": 32,
+    "deterministic": true
+  }
+}

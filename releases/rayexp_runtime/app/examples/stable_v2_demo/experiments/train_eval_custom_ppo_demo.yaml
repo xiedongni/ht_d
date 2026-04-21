@@ -1,0 +1,14 @@
+name: train_eval_custom_ppo_demo
+
+experiment:
+  task: train_and_evaluate
+  environment: demo_counter_env
+  task_definition: demo_reward_task
+  algorithm: custom_ppo_tiny
+  storage: local_default
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process

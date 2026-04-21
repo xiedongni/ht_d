@@ -1,0 +1,99 @@
+# 训练配置
+
+# 算法选择: PPO, DQN, SAC
+module: src.impl.rllib_rl
+name: RLlibRL
+algorithm: "PPO"
+policy: "MlpPolicy"
+framework: "torch"
+
+# 训练参数
+total_timesteps: 30_000
+n_envs: 4
+
+# 学习率配置
+learning_rate: 3e-4
+lr_schedule: "constant"
+
+# 折扣因子
+gamma: 0.99
+gae_lambda: 0.95
+
+# 熵系数
+ent_coef: 0.01
+ent_coef_schedule: "constant"
+
+# 价值函数系数
+vf_coef: 0.5
+
+# 梯度裁剪
+max_grad_norm: 0.5
+
+# PPO特定参数
+n_steps: 2048
+batch_size: 64
+n_epochs: 10
+clip_range: 0.2
+clip_range_schedule: "constant"
+
+# RLlib 配置
+rllib:
+  disable_env_checking: true
+  num_env_runners: 4
+  num_envs_per_env_runner: 1
+  num_cpus_per_env_runner: 1
+  num_gpus_per_env_runner: 0
+  num_learners: 0
+  num_gpus_per_learner: 0
+  train_batch_size: 8192
+  minibatch_size: 64
+  rollout_fragment_length: 2048
+  multi_agent:
+    enabled: false
+    shared_policy: true
+    count_steps_by: env_steps
+
+# 优化器配置
+optimizer: "adam"
+adam_epsilon: 1e-5
+
+# 训练日志
+verbose: 1
+tensorboard_log: "./tensorboard"
+log_interval: 10
+
+# 检查点配置
+save_freq: 10000
+checkpoint_dir: "./checkpoints"
+save_replay_buffer: false
+save_vecnormalize: false
+
+# 评估配置
+eval_freq: 5000
+n_eval_episodes: 10
+eval_log_path: "./evaluation"
+deterministic_eval: true
+
+# 训练后是否评估
+evaluate_after_training: true
+
+# 早停配置
+early_stopping:
+  enabled: false
+  patience: 10
+  min_delta: 0.01
+  metric: "mean_reward"
+
+# 课程学习配置
+curriculum:
+  enabled: false
+  difficulty_schedule: "linear"
+  start_difficulty: 0.1
+  end_difficulty: 1.0
+  update_freq: 10000
+
+# 资源限制
+resource_limits:
+  max_training_hours: 24
+  max_memory_gb: 16
+  checkpoint_on_limit: true

@@ -1,0 +1,17 @@
+name: train_eval_satellite_step_trace_demo
+
+experiment:
+  task: train_and_evaluate
+  environment: satellite_1v1_step_trace_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_satellite_step_trace_demo
+  storage: local_default
+  blue_policy: satellite_greedy_impulse_v1
+  hooks:
+    - quaternion_body_axes_step_trace
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process

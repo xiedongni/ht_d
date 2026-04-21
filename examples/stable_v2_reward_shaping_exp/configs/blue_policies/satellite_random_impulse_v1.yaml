@@ -1,0 +1,12 @@
+name: satellite_random_impulse_v1
+export_name: satellite_random_impulse_v1
+
+blue_policy:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  name: satellite_random_impulse_policy
+  inference_only: true
+  params:
+    action_gain: 1.0

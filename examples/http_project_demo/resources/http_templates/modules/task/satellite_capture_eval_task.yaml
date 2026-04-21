@@ -1,0 +1,19 @@
+name: task_http_project_demo_satellite_capture_eval
+slot: task
+replaceable: true
+title: 卫星捕获评估任务模板
+description: 卫星捕获任务的默认 task 定义模板。
+tags: [project, task, satellite]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  type: multi_agent_satellite_capture
+  objective: red_capture_blue
+  evaluation:
+    export_step_trace: true
+    derive_body_axes_from_quaternion: true
+  notes:
+    - 使用真实卫星追击环境代码路径
+    - 通过 step trace hook 对四元数做体轴转换
+schema:
+  type: object
+  additional_properties: true

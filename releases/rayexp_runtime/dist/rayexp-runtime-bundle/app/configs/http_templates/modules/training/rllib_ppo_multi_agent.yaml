@@ -1,0 +1,285 @@
+name: training_rllib_ppo_multi_agent
+slot: training
+replaceable: true
+title: 多智能体 PPO 训练模板
+description: 基于当前项目多智能体 PPO 训练参数的训练模块模板。
+tags: [module, training, ppo, satellite]
+tasks: [train, train_and_evaluate, evaluate, run]
+config_fragment:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: PPO
+  framework: torch
+  total_timesteps: 3000
+  n_envs: 4
+  learning_rate: 3.0e-4
+  lr_schedule: null
+  gamma: 0.99
+  use_critic: true
+  use_gae: true
+  gae_lambda: 0.95
+  use_kl_loss: true
+  kl_coeff: 0.2
+  kl_target: 0.01
+  ent_coef: 0.01
+  entropy_coeff_schedule: null
+  vf_coef: 0.5
+  vf_clip_param: 10.0
+  max_grad_norm: 0.5
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  clip_range: 0.2
+  rllib:
+    disable_env_checking: true
+    num_env_runners: 4
+    num_envs_per_env_runner: 1
+    num_cpus_per_env_runner: 1
+    num_gpus_per_env_runner: 0
+    num_learners: 0
+    num_gpus_per_learner: 0
+    train_batch_size: 8192
+    minibatch_size: 64
+    rollout_fragment_length: 2048
+    model: {}
+    multi_agent:
+      enabled: true
+      shared_policy: true
+      policies_to_train: []
+      count_steps_by: env_steps
+  optimizer: adam
+  adam_epsilon: 1.0e-5
+  verbose: 1
+  tensorboard_log: ./tensorboard
+  log_interval: 10
+  save_freq: 10000
+  checkpoint_dir: ./checkpoints
+  save_replay_buffer: false
+  save_vecnormalize: false
+  eval_freq: 5000
+  n_eval_episodes: 10
+  eval_log_path: ./evaluation
+  deterministic_eval: true
+  evaluate_after_training: true
+  early_stopping:
+    enabled: false
+    patience: 10
+    min_delta: 0.01
+    metric: mean_reward
+  curriculum:
+    enabled: false
+    difficulty_schedule: linear
+    start_difficulty: 0.1
+    end_difficulty: 1.0
+    update_freq: 10000
+  resource_limits:
+    max_training_hours: 24
+    max_memory_gb: 16
+    checkpoint_on_limit: true
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.impl.rllib_rl]
+    name:
+      type: string
+      enum: [RLlibRL]
+    algorithm:
+      type: string
+      enum: [PPO]
+    framework:
+      type: string
+      enum: [torch]
+    total_timesteps:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    n_envs:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    learning_rate:
+      type: number
+      range:
+        kind: interval
+        minimum: 0
+        maximum: null
+        minimum_inclusive: false
+        maximum_inclusive: false
+    lr_schedule:
+      type: array
+      nullable: true
+      items:
+        type: array
+        items:
+          type: number
+    gamma:
+      type: number
+    use_critic:
+      type: boolean
+    use_gae:
+      type: boolean
+    gae_lambda:
+      type: number
+    use_kl_loss:
+      type: boolean
+    kl_coeff:
+      type: number
+    kl_target:
+      type: number
+    ent_coef:
+      type: number
+    entropy_coeff_schedule:
+      type: array
+      nullable: true
+      items:
+        type: array
+        items:
+          type: number
+    vf_coef:
+      type: number
+    vf_clip_param:
+      type: number
+    max_grad_norm:
+      type: number
+    n_steps:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    batch_size:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    n_epochs:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    clip_range:
+      type: number
+    rllib:
+      type: object
+      fields:
+        disable_env_checking:
+          type: boolean
+        num_env_runners:
+          type: integer
+        num_envs_per_env_runner:
+          type: integer
+        num_cpus_per_env_runner:
+          type: number
+        num_gpus_per_env_runner:
+          type: number
+        num_learners:
+          type: integer
+        num_gpus_per_learner:
+          type: number
+        train_batch_size:
+          type: integer
+        minibatch_size:
+          type: integer
+        rollout_fragment_length:
+          type: [integer, string]
+        model:
+          type: object
+          additional_properties: true
+        multi_agent:
+          type: object
+          fields:
+            enabled:
+              type: boolean
+            shared_policy:
+              type: boolean
+            policies_to_train:
+              type: array
+              items:
+                type: string
+            count_steps_by:
+              type: string
+    optimizer:
+      type: string
+    adam_epsilon:
+      type: number
+    verbose:
+      type: integer
+    tensorboard_log:
+      type: string
+    log_interval:
+      type: integer
+    save_freq:
+      type: integer
+    checkpoint_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    save_replay_buffer:
+      type: boolean
+    save_vecnormalize:
+      type: boolean
+    eval_freq:
+      type: integer
+    n_eval_episodes:
+      type: integer
+    eval_log_path:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    deterministic_eval:
+      type: boolean
+    evaluate_after_training:
+      type: boolean
+    early_stopping:
+      type: object
+      fields:
+        enabled:
+          type: boolean
+        patience:
+          type: integer
+        min_delta:
+          type: number
+        metric:
+          type: string
+    curriculum:
+      type: object
+      fields:
+        enabled:
+          type: boolean
+        difficulty_schedule:
+          type: string
+        start_difficulty:
+          type: number
+        end_difficulty:
+          type: number
+        update_freq:
+          type: integer
+    resource_limits:
+      type: object
+      fields:
+        max_training_hours:
+          type: number
+        max_memory_gb:
+          type: number
+        checkpoint_on_limit:
+          type: boolean

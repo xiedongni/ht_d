@@ -1,0 +1,56 @@
+name: top_reward_shaping_pipeline
+
+plan:
+  execution:
+    mode: sequential
+    fail_fast: true
+    poll_interval_s: 10
+
+  steps:
+    - id: baseline_train
+      name: Baseline Train And Evaluate
+      experiment_ref: experiments/train_eval_sensor_only_sparse_lstm_plan.yaml
+      outputs:
+        checkpoint_path: ${result.checkpoint_path}
+        win_rate: ${result.evaluation_results.win_rate}
+        success_rate: ${result.evaluation_results.success_rate}
+
+    - id: collect_dataset
+      name: Collect Offline Dataset
+      experiment_ref: experiments/collect_sensor_only_sparse_top_dataset_plan.yaml
+      depends_on: [baseline_train]
+      bindings:
+        training.model_path: ${steps.baseline_train.outputs.checkpoint_path}
+        training.dataset_dir: ./outputs/reward_shaping/plan_runs/top_pipeline/dataset
+      outputs:
+        dataset_bundle_path: ${result.checkpoint_path}
+
+    - id: train_artifact
+      name: Train TOP Artifact
+      experiment_ref: experiments/train_reward_shaping_artifact_top_plan.yaml
+      depends_on: [collect_dataset]
+      bindings:
+        training.dataset_path: ${steps.collect_dataset.outputs.dataset_bundle_path}
+        training.artifact_output_dir: ./outputs/reward_shaping/plan_runs/top_pipeline/artifact
+      outputs:
+        artifact_bundle_path: ${result.checkpoint_path}
+        artifact_manifest_path: ${result.artifact_manifest.artifact_manifest_path}
+
+    - id: shaped_train
+      name: Train And Evaluate With TOP Shaping
+      experiment_ref: experiments/train_eval_sensor_only_sparse_lstm_top_shaping_plan.yaml
+      depends_on: [train_artifact]
+      bindings:
+        environment.reward_shaping.artifact_path: ${steps.train_artifact.outputs.artifact_bundle_path}
+      outputs:
+        checkpoint_path: ${result.checkpoint_path}
+        win_rate: ${result.evaluation_results.win_rate}
+        success_rate: ${result.evaluation_results.success_rate}
+
+  outputs:
+    baseline_checkpoint_path: ${steps.baseline_train.outputs.checkpoint_path}
+    baseline_win_rate: ${steps.baseline_train.outputs.win_rate}
+    dataset_bundle_path: ${steps.collect_dataset.outputs.dataset_bundle_path}
+    artifact_bundle_path: ${steps.train_artifact.outputs.artifact_bundle_path}
+    shaped_checkpoint_path: ${steps.shaped_train.outputs.checkpoint_path}
+    shaped_win_rate: ${steps.shaped_train.outputs.win_rate}

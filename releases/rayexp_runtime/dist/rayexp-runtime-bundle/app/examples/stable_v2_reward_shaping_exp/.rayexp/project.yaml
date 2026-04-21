@@ -1,0 +1,49 @@
+project:
+  name: stable_v2_demo
+system:
+  execution:
+    mode: direct
+    service:
+      base_url: http://127.0.0.1:18083
+    direct:
+      persistent_client: false
+    daemon:
+      enabled: false
+      auto_start: false
+      host: 127.0.0.1
+      port: 18084
+  python:
+    executable: null
+    conda_env: null
+  ray:
+    mode: local
+    address: ''
+  job_store:
+    enabled: true
+    backend: filesystem
+    root_dir: ./artifacts/job_store
+    index:
+      root_dir: ./artifacts/job_store/index
+      shard_count: 256
+      authoritative: true
+  artifact_storage:
+    enabled: true
+    backend: filesystem
+    root_dir: ./artifacts/persisted
+  artifact_policy:
+    mode: local_only
+  runtime_guards:
+    parallelism:
+      enabled: true
+      mode: warn
+      max_estimated_inner_workers: 64
+      max_estimated_total_workers: 96
+    active_jobs:
+      enabled: false
+      mode: 'off'
+      max_active_jobs: 64
+      max_running_jobs: 32
+      stale_after_seconds: 1800
+    progress_watchdog:
+      enabled: true
+      timeout_seconds: 1800

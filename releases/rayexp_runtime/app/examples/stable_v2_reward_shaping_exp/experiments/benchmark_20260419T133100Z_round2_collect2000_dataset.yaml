@@ -1,0 +1,26 @@
+name: benchmark_20260419T133100Z_round2_collect2000_dataset
+
+experiment:
+  task: train
+  environment: benchmark_20260419T133100Z_round2_collect2000_env
+  task_definition: satellite_capture_eval_task
+  algorithm: benchmark_20260419T133100Z_round2_collect2000_alg
+  storage: minio_remote_242
+  blue_policy: satellite_greedy_impulse_v1
+  ray:
+    address: ray://192.168.99.242:10001
+    dependency_strategy: cluster_preinstalled
+    include_default_service_pip: false
+    auto_required_pip: false
+  logging:
+    tensorboard_export:
+      enabled: true
+      include_training_history: true
+      include_evaluation_results: true
+      include_text_logs: true
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process

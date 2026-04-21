@@ -1,0 +1,28 @@
+name: blue_policy_satellite_hold_v1
+slot: blue_policy
+replaceable: true
+title: 卫星保持蓝方策略模板
+description: 始终输出零动作的蓝方基线策略。
+tags: [project, blue_policy, satellite]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteHoldImpulsePolicy
+  inference_only: true
+schema:
+  type: object
+  fields:
+    selector:
+      type: object
+      additional_properties: true
+    module:
+      type: string
+      enum: [demo_ext.blue_policies]
+    class:
+      type: string
+      enum: [SatelliteHoldImpulsePolicy]
+    inference_only:
+      type: boolean

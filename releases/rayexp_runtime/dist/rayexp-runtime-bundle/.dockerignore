@@ -1,0 +1,12 @@
+app/artifacts
+app/outputs
+app/logs
+app/tensorboard
+app/test_logs
+app/.cache
+app/.pytest_cache
+app/.tmp_reward
+dist
+image
+*.tar
+*.tar.gz

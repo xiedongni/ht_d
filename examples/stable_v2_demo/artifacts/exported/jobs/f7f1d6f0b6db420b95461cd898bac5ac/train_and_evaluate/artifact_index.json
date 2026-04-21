@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "jobId": "f7f1d6f0b6db420b95461cd898bac5ac",
+  "task": "train_and_evaluate",
+  "createdAt": "2026-04-06T09:26:40.889763+00:00",
+  "storage": {
+    "enabled": true,
+    "backend": "filesystem",
+    "rootDir": "./artifacts/exported",
+    "jobRoot": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac",
+    "taskRoot": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate",
+    "nfs": {}
+  },
+  "artifacts": {
+    "serviceLogDir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/service",
+    "serviceLogPath": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/service/train_and_evaluate.log",
+    "coordinatorLogDir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/coordinator",
+    "coordinatorLogPath": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/coordinator/training.log",
+    "checkpointDir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/checkpoints",
+    "checkpointPath": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/checkpoints/model.zip",
+    "modelPath": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/checkpoints/model.zip",
+    "evaluationOutputDir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/evaluation",
+    "evaluationResultsPath": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/evaluation/evaluation_results.json",
+    "tensorboardPath": null,
+    "trainingHistoryPath": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/coordinator/training_history.json",
+    "stepTracePath": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/evaluation/evaluation_steps.jsonl"
+  },
+  "source": {
+    "modelPath": null
+  },
+  "config": {
+    "submitted": {
+      "task": "train_and_evaluate",
+      "ray": {
+        "mode": "local",
+        "address": "ray://172.17.0.2:10001"
+      },
+      "training": {
+        "module": "src.impl.rllib_rl",
+        "name": "RLlibRL",
+        "algorithm": "PPO",
+        "framework": "torch",
+        "total_timesteps": 32,
+        "n_envs": 1,
+        "n_steps": 8,
+        "batch_size": 16,
+        "n_epochs": 1,
+        "n_eval_episodes": 1,
+        "checkpoint_dir": "./outputs/checkpoints",
+        "tensorboard_log": null,
+        "rllib": {
+          "disable_env_checking": true,
+          "num_env_runners": 1,
+          "num_envs_per_env_runner": 1,
+          "num_cpus_per_env_runner": 1,
+          "num_gpus_per_env_runner": 0,
+          "num_learners": 0,
+          "num_gpus_per_learner": 0,
+          "train_batch_size": 16,
+          "minibatch_size": 16,
+          "rollout_fragment_length": 8
+        }
+      },
+      "storage": {
+        "enabled": true,
+        "backend": "filesystem",
+        "root_dir": "./artifacts/exported"
+      },
+      "environment": {
+        "module": "demo_ext.demo_env",
+        "class": "DemoCounterEnv",
+        "simulation": {
+          "module": "demo_ext.demo_env",
+          "class": "DemoCounterEnv",
+          "backend": "demo_counter",
+          "multi_agent_env": false,
+          "training_agent_key": "red_0",
+          "max_episode_steps": 4,
+          "reward_bonus": 0.25,
+          "red_satellite": {
+            "body_quaternion": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "satellite_configs": {}
+        },
+        "task": {
+          "type": "single_agent_counter",
+          "objective": "maximize_reward",
+          "observation": {
+            "mode": "biased_counter"
+          },
+          "reward": {
+            "dense_scale": 1.0
+          },
+          "success": {
+            "min_reward": 0.25
+          }
+        },
+        "backend": "demo_counter",
+        "multi_agent_env": false,
+        "training_agent_key": "red_0",
+        "max_episode_steps": 4,
+        "reward_bonus": 0.25,
+        "red_satellite": {
+          "body_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "satellite_configs": {}
+      },
+      "runtime_extensions": {
+        "workspaces": [
+          {
+            "name": "stable_v2_demo",
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+            "format": "auto",
+            "python_paths": [
+              "src"
+            ],
+            "add_to_pythonpath": true,
+            "runtime_env": {
+              "working_dir": true,
+              "py_modules": true
+            }
+          }
+        ]
+      },
+      "parallelism": {
+        "experiment_parallelism": 1,
+        "training_parallelism": {
+          "num_env_runners": 1
+        },
+        "simulation_parallelism": {
+          "mode": "local_process"
+        }
+      },
+      "evaluation": {
+        "step_trace": {
+          "enabled": true,
+          "include_info": true,
+          "include_action": true,
+          "include_observation": false,
+          "include_frame": false
+        }
+      },
+      "logging": {
+        "tensorboard_export": {
+          "enabled": false,
+          "include_training_history": true,
+          "include_evaluation_results": true,
+          "include_text_logs": false
+        }
+      }
+    },
+    "effective": {
+      "task": "train_and_evaluate",
+      "ray": {
+        "mode": "local",
+        "address": "ray://172.17.0.2:10001",
+        "remote": {
+          "num_cpus_per_task": 1,
+          "num_gpus_per_task": 0
+        }
+      },
+      "training": {
+        "module": "src.impl.rllib_rl",
+        "name": "RLlibRL",
+        "algorithm": "PPO",
+        "framework": "torch",
+        "total_timesteps": 32,
+        "n_envs": 1,
+        "n_steps": 8,
+        "batch_size": 16,
+        "n_epochs": 1,
+        "n_eval_episodes": 1,
+        "checkpoint_dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/checkpoints",
+        "tensorboard_log": null,
+        "rllib": {
+          "disable_env_checking": true,
+          "num_env_runners": 1,
+          "num_envs_per_env_runner": 1,
+          "num_cpus_per_env_runner": 1,
+          "num_gpus_per_env_runner": 0,
+          "num_learners": 0,
+          "num_gpus_per_learner": 0,
+          "train_batch_size": 16,
+          "minibatch_size": 16,
+          "rollout_fragment_length": 8,
+          "model": {},
+          "multi_agent": {
+            "enabled": false,
+            "shared_policy": true,
+            "count_steps_by": "env_steps",
+            "policies_to_train": []
+          }
+        },
+        "policy": "MlpPolicy",
+        "save_freq": 10000,
+        "num_envs": 1,
+        "log_dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/coordinator",
+        "learning_rate": 5e-05,
+        "gamma": 0.99,
+        "max_grad_norm": null,
+        "use_critic": true,
+        "use_gae": true,
+        "gae_lambda": 1.0,
+        "use_kl_loss": true,
+        "kl_coeff": 0.2,
+        "kl_target": 0.01,
+        "ent_coef": 0.0,
+        "entropy_coeff_schedule": null,
+        "vf_coef": 1.0,
+        "vf_clip_param": 10.0,
+        "clip_range": 0.3
+      },
+      "storage": {
+        "enabled": true,
+        "backend": "filesystem",
+        "root_dir": "./artifacts/exported",
+        "resolved": {
+          "root_dir": "./artifacts/exported",
+          "job_root": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac",
+          "task_root": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate",
+          "service_log_dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/service",
+          "service_log_path": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/service/train_and_evaluate.log",
+          "coordinator_log_dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/coordinator",
+          "coordinator_log_path": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/coordinator/training.log",
+          "tensorboard_dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/tensorboard",
+          "training_history_path": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/coordinator/training_history.json",
+          "checkpoint_dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/checkpoints",
+          "model_path": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/checkpoints/model.zip",
+          "evaluation_output_dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/evaluation",
+          "evaluation_results_path": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/evaluation/evaluation_results.json",
+          "evaluation_step_trace_path": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/evaluation/evaluation_steps.jsonl",
+          "artifact_index_path": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/artifact_index.json",
+          "backend": "filesystem",
+          "nfs": {}
+        }
+      },
+      "environment": {
+        "module": "demo_ext.demo_env",
+        "class": "DemoCounterEnv",
+        "simulation": {
+          "module": "demo_ext.demo_env",
+          "class": "DemoCounterEnv",
+          "backend": "demo_counter",
+          "multi_agent_env": false,
+          "training_agent_key": "red_0",
+          "max_episode_steps": 4,
+          "reward_bonus": 0.25,
+          "red_satellite": {
+            "body_quaternion": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "satellite_configs": {}
+        },
+        "task": {
+          "type": "single_agent_counter",
+          "objective": "maximize_reward",
+          "observation": {
+            "mode": "biased_counter"
+          },
+          "reward": {
+            "dense_scale": 1.0
+          },
+          "success": {
+            "min_reward": 0.25
+          }
+        },
+        "backend": "demo_counter",
+        "multi_agent_env": false,
+        "training_agent_key": "red_0",
+        "max_episode_steps": 4,
+        "reward_bonus": 0.25,
+        "red_satellite": {
+          "body_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "satellite_configs": {},
+        "adapter": {
+          "module": "src.engine.rllib_env",
+          "name": "SingleAgentRLlibAdapter"
+        },
+        "wrappers": []
+      },
+      "runtime_extensions": {
+        "workspaces": [
+          {
+            "name": "stable_v2_demo",
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+            "format": "auto",
+            "python_paths": [
+              "src"
+            ],
+            "add_to_pythonpath": true,
+            "runtime_env": {
+              "working_dir": true,
+              "py_modules": true
+            }
+          }
+        ],
+        "resolved_workspaces": [
+          {
+            "name": "stable_v2_demo",
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/stable_v2_demo",
+            "format": "auto",
+            "python_paths": [
+              "/tmp/ray/session_2026-04-05_16-46-43_566854_1249434/runtime_resources/working_dir_files/_ray_pkg_e76bfcb238bfb753/.cache/remote_workspaces/0c305f2213260495/workspace/src"
+            ],
+            "add_to_pythonpath": true,
+            "runtime_env": {
+              "working_dir": true,
+              "py_modules": true
+            },
+            "cache_key": "0c305f2213260495",
+            "local_path": "/tmp/ray/session_2026-04-05_16-46-43_566854_1249434/runtime_resources/working_dir_files/_ray_pkg_e76bfcb238bfb753/.cache/remote_workspaces/0c305f2213260495/workspace",
+            "python_path_entries": [
+              "src"
+            ]
+          }
+        ]
+      },
+      "parallelism": {
+        "experiment_parallelism": 1,
+        "training_parallelism": {
+          "num_env_runners": 1
+        },
+        "simulation_parallelism": {
+          "mode": "local_process"
+        }
+      },
+      "evaluation": {
+        "step_trace": {
+          "enabled": true,
+          "include_info": true,
+          "include_action": true,
+          "include_observation": false,
+          "include_frame": false
+        },
+        "output_dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/evaluation"
+      },
+      "logging": {
+        "tensorboard_export": {
+          "enabled": false,
+          "include_training_history": true,
+          "include_evaluation_results": true,
+          "include_text_logs": false
+        },
+        "dir": "./artifacts/exported/jobs/f7f1d6f0b6db420b95461cd898bac5ac/train_and_evaluate/logs/service",
+        "level": "INFO",
+        "file": "train_and_evaluate.log",
+        "name": "HydraRayRL.f7f1d6f0b6db420b95461cd898bac5ac.train_and_evaluate"
+      },
+      "job_id": "f7f1d6f0b6db420b95461cd898bac5ac",
+      "evaluate_after_training": false,
+      "service": {
+        "disable_train_runtime_env": true,
+        "log_stage": true,
+        "task_handlers": {
+          "train": {
+            "module": "src.service.task_handlers",
+            "name": "train_service_task_handler"
+          },
+          "train_and_evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "train_and_evaluate_service_task_handler"
+          },
+          "evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "evaluate_service_task_handler"
+          },
+          "run": {
+            "module": "src.service.task_handlers",
+            "name": "run_service_task_handler"
+          }
+        },
+        "managed_job_handlers": {
+          "train": {
+            "module": "src.service.task_handlers",
+            "name": "train_managed_job_handler"
+          },
+          "train_and_evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "train_and_evaluate_managed_job_handler"
+          },
+          "evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "evaluate_managed_job_handler"
+          },
+          "run": {
+            "module": "src.service.task_handlers",
+            "name": "run_managed_job_handler"
+          }
+        },
+        "task_options": {
+          "train": {
+            "supports_resume": true
+          },
+          "train_and_evaluate": {
+            "supports_resume": true
+          },
+          "evaluate": {
+            "supports_resume": false
+          },
+          "run": {
+            "supports_resume": false
+          }
+        }
+      },
+      "run": {
+        "max_steps": 1000,
+        "frame_buffer_size": 200,
+        "deterministic": true
+      },
+      "redis": {
+        "enabled": false,
+        "url": "redis://127.0.0.1:6379/0",
+        "stream_key": "rayrl:evaluate:events",
+        "job_stream_key": "rayrl:job:events",
+        "maxlen": 100000
+      },
+      "config_processors": [],
+      "resolved_runtime": {
+        "training": {
+          "algorithm": "PPO",
+          "framework": "torch",
+          "seed": null,
+          "evaluation_seed": null,
+          "num_env_runners": 1,
+          "num_envs_per_env_runner": 1,
+          "rollout_fragment_length": 8,
+          "train_batch_size": 16,
+          "minibatch_size": 16,
+          "num_epochs": 1,
+          "num_learners": 0,
+          "num_gpus_per_learner": 0.0,
+          "disable_env_checking": true,
+          "multi_agent": {
+            "enabled": false,
+            "shared_policy": true,
+            "policies_to_train": [],
+            "count_steps_by": "env_steps"
+          },
+          "training_kwargs": {
+            "gamma": 0.99,
+            "train_batch_size": 16,
+            "lr": 5e-05,
+            "num_epochs": 1,
+            "minibatch_size": 16,
+            "use_critic": true,
+            "use_gae": true,
+            "lambda_": 1.0,
+            "use_kl_loss": true,
+            "kl_coeff": 0.2,
+            "kl_target": 0.01,
+            "entropy_coeff": 0.0,
+            "vf_loss_coeff": 1.0,
+            "clip_param": 0.3,
+            "vf_clip_param": 10.0
+          }
+        },
+        "ray": {
+          "requested_num_cpus": 1.0,
+          "requested_num_gpus": 0.0,
+          "effective_num_cpus": 1.0,
+          "effective_num_gpus": 0.0,
+          "actor_gpu_policy": "auto",
+          "duplicate_gpu_avoided": false,
+          "policy_reason": "requested",
+          "inner_uses_gpu": false,
+          "inner_uses_local_algorithm_gpu": false,
+          "inner_uses_distributed_gpu": false,
+          "pinned_to_gpu_node": false,
+          "placement_resources": {},
+          "inner_gpu_requests": {
+            "num_gpus": 0.0,
+            "num_env_runners": 1,
+            "num_gpus_per_env_runner": 0.0,
+            "env_runner_gpu_total": 0.0,
+            "num_learners": 0,
+            "num_gpus_per_learner": 0.0,
+            "learner_gpu_total": 0.0,
+            "total_gpu_request": 0.0
+          }
+        }
+      }
+    },
+    "resolvedRuntime": {
+      "training": {
+        "algorithm": "PPO",
+        "framework": "torch",
+        "seed": null,
+        "evaluation_seed": null,
+        "num_env_runners": 1,
+        "num_envs_per_env_runner": 1,
+        "rollout_fragment_length": 8,
+        "train_batch_size": 16,
+        "minibatch_size": 16,
+        "num_epochs": 1,
+        "num_learners": 0,
+        "num_gpus_per_learner": 0.0,
+        "disable_env_checking": true,
+        "multi_agent": {
+          "enabled": false,
+          "shared_policy": true,
+          "policies_to_train": [],
+          "count_steps_by": "env_steps"
+        },
+        "training_kwargs": {
+          "gamma": 0.99,
+          "train_batch_size": 16,
+          "lr": 5e-05,
+          "num_epochs": 1,
+          "minibatch_size": 16,
+          "use_critic": true,
+          "use_gae": true,
+          "lambda_": 1.0,
+          "use_kl_loss": true,
+          "kl_coeff": 0.2,
+          "kl_target": 0.01,
+          "entropy_coeff": 0.0,
+          "vf_loss_coeff": 1.0,
+          "clip_param": 0.3,
+          "vf_clip_param": 10.0
+        }
+      },
+      "ray": {
+        "requested_num_cpus": 1.0,
+        "requested_num_gpus": 0.0,
+        "effective_num_cpus": 1.0,
+        "effective_num_gpus": 0.0,
+        "actor_gpu_policy": "auto",
+        "duplicate_gpu_avoided": false,
+        "policy_reason": "requested",
+        "inner_uses_gpu": false,
+        "inner_uses_local_algorithm_gpu": false,
+        "inner_uses_distributed_gpu": false,
+        "pinned_to_gpu_node": false,
+        "placement_resources": {},
+        "inner_gpu_requests": {
+          "num_gpus": 0.0,
+          "num_env_runners": 1,
+          "num_gpus_per_env_runner": 0.0,
+          "env_runner_gpu_total": 0.0,
+          "num_learners": 0,
+          "num_gpus_per_learner": 0.0,
+          "learner_gpu_total": 0.0,
+          "total_gpu_request": 0.0
+        }
+      }
+    }
+  }
+}

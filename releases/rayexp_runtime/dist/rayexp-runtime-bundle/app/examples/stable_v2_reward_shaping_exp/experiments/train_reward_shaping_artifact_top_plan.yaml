@@ -1,0 +1,20 @@
+name: train_reward_shaping_artifact_top_plan
+
+experiment:
+  task: train
+  environment: satellite_1v1_sensor_only_sparse_env
+  task_definition: satellite_capture_eval_task
+  algorithm: reward_shaping_artifact_top
+  storage: minio_remote_242
+  blue_policy: satellite_greedy_impulse_v1
+  ray:
+    address: ray://192.168.99.242:10001
+    dependency_strategy: cluster_preinstalled
+    include_default_service_pip: false
+    auto_required_pip: false
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process

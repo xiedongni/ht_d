@@ -1,0 +1,51 @@
+project:
+  name: http_project_demo
+  profile: http
+system:
+  execution:
+    mode: service
+    direct:
+      persistent_client: false
+    daemon:
+      enabled: false
+      auto_start: true
+      host: 0.0.0.0
+      port: 18084
+    service:
+      base_url: http://127.0.0.1:18083
+  python:
+    executable: null
+    conda_env: marl_ray_310
+  ray:
+    mode: remote
+    address: ray://192.168.99.242:10001
+    jobs_api_py_executable: /opt/python31019/bin/python3.10
+    client_runtime_env:
+      enabled: true
+      storage:
+        backend: minio
+        bucket: ht-artifacts
+        root_dir: tutorial/rayexp_client_runtime_env
+        local_cache_dir: ./artifacts/cache/runtime_env_bundle
+        s3:
+          endpoint_url: http://192.168.99.242:9000
+          access_key_id: htminioadmin
+          secret_access_key: 0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3
+          region_name: us-east-1
+          addressing_style: path
+          presign_expiration_s: 604800
+          verify_ssl: false
+  job_store:
+    enabled: true
+    backend: filesystem
+    root_dir: ./artifacts/job_store
+    index:
+      root_dir: ./artifacts/job_store/index
+      shard_count: 256
+      authoritative: true
+  artifact_storage:
+    enabled: true
+    backend: filesystem
+    root_dir: ./artifacts/persisted
+  artifact_policy:
+    mode: local_cache_and_remote_persist

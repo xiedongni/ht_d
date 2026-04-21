@@ -1,0 +1,53 @@
+name: train_eval_sensor_only_sparse_lstm_curriculum_stage2_mid
+
+experiment:
+  task: train_and_evaluate
+  environment: satellite_1v1_sensor_only_sparse_curriculum_stage2_mid_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_sensor_only_sparse_lstm
+  storage: local_default
+  blue_policy: satellite_greedy_impulse_v1
+  model_path: /workspace/RayRL_2/HT-EXP/examples/stable_v2_demo/artifacts/exported/jobs/25364012d02445d49daeaac275df03e2/train_and_evaluate/checkpoints/_best_eval/model.zip
+  training:
+    total_timesteps: 262_144
+    learning_rate: 1.5e-04
+    n_steps: 32
+    batch_size: 512
+    n_epochs: 6
+    n_eval_episodes: 24
+    seed: 20260410
+    evaluation_seed: 20261410
+    best_checkpoint_metric: win_rate
+    best_checkpoint_eval_interval: 4
+    best_checkpoint_num_episodes: 24
+    restore_best_checkpoint_after_training: true
+    tensorboard_log: true
+    rllib:
+      num_env_runners: 2
+      num_envs_per_env_runner: 2
+      num_cpus_per_env_runner: 1
+      train_batch_size: 1024
+      minibatch_size: 256
+      rollout_fragment_length: 32
+      model:
+        fcnet_hiddens: [128, 128]
+        fcnet_activation: tanh
+        use_lstm: true
+        lstm_cell_size: 128
+        max_seq_len: 32
+        lstm_use_prev_action: true
+        lstm_use_prev_reward: true
+  evaluation:
+    num_episodes: 64
+  logging:
+    tensorboard_export:
+      enabled: true
+      include_training_history: true
+      include_evaluation_results: true
+      include_text_logs: true
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 2
+    simulation_parallelism:
+      mode: local_process

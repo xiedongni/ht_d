@@ -1,0 +1,9 @@
+name: mul_env_satellite_graph
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+simulation_ref: mul_env_satellite_graph

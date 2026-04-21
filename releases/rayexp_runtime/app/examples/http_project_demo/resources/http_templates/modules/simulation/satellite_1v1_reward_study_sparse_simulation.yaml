@@ -1,0 +1,24 @@
+name: simulation_http_project_demo_satellite_reward_study_sparse
+slot: simulation
+replaceable: true
+title: 卫星 Sparse Reward Study 仿真模板
+description: 以稀疏终局奖励为主的卫星 reward study 仿真模板。
+tags: [project, simulation, satellite, reward_study]
+tasks: [evaluate, train_and_evaluate, run]
+config_fragment:
+  simulation_backend:
+    module: src.envs.satellite_backends
+    class: OrbitalMechanicsSimulationBackend
+  action_mode: thruster_control
+  observation_mode: hybrid
+  initial_state_mode: random
+  random_seed: 20260407
+  max_episode_steps: 24
+  capture_bonus: 30.0
+  timeout_penalty: 6.0
+  reward_scale: 0.0
+  red_reward_mode: capture_aligned
+  step_penalty: 0.0
+schema:
+  type: object
+  additional_properties: true

@@ -1,0 +1,95 @@
+name: training_http_project_demo_satellite_ppo_step_trace_demo
+slot: training
+replaceable: true
+title: 卫星 Step Trace PPO 训练模板
+description: 配合 step trace 导出验证训练与评估链路的 PPO 模板。
+tags: [project, training, satellite, ppo, step_trace]
+tasks: [train, train_and_evaluate, evaluate, run]
+config_fragment:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: PPO
+  framework: torch
+  total_timesteps: 64
+  learning_rate: 1.0e-04
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.1
+  ent_coef: 1.0e-03
+  vf_coef: 0.8
+  max_grad_norm: 0.3
+  n_envs: 1
+  n_steps: 8
+  batch_size: 16
+  n_epochs: 2
+  n_eval_episodes: 2
+  deterministic_eval: true
+  checkpoint_dir: ./outputs/checkpoints/satellite_step_trace_demo
+  tensorboard_log: true
+  rllib:
+    disable_env_checking: true
+    num_env_runners: 1
+    num_envs_per_env_runner: 1
+    num_cpus_per_env_runner: 1
+    num_gpus_per_env_runner: 0
+    num_learners: 0
+    num_gpus_per_learner: 0
+    train_batch_size: 16
+    minibatch_size: 16
+    rollout_fragment_length: 8
+    model:
+      fcnet_hiddens: [64, 64]
+      fcnet_activation: tanh
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.impl.rllib_rl]
+    name:
+      type: string
+      enum: [RLlibRL]
+    algorithm:
+      type: string
+      enum: [PPO]
+    framework:
+      type: string
+      enum: [torch]
+    total_timesteps:
+      type: integer
+    learning_rate:
+      type: number
+    gamma:
+      type: number
+    gae_lambda:
+      type: number
+    clip_range:
+      type: number
+    ent_coef:
+      type: number
+    vf_coef:
+      type: number
+    max_grad_norm:
+      type: number
+    n_envs:
+      type: integer
+    n_steps:
+      type: integer
+    batch_size:
+      type: integer
+    n_epochs:
+      type: integer
+    n_eval_episodes:
+      type: integer
+    deterministic_eval:
+      type: boolean
+    checkpoint_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    tensorboard_log:
+      type: boolean
+    rllib:
+      type: object
+      additional_properties: true

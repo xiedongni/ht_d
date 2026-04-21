@@ -1,0 +1,36 @@
+name: blue_policy_satellite_tangential_escape_v1
+slot: blue_policy
+replaceable: true
+title: 卫星切向逃逸蓝方策略模板
+description: 在反距离逃逸基础上引入切向机动的蓝方策略。
+tags: [project, blue_policy, satellite]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteTangentialEscapePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    reference_axis: z
+    radial_mix: 0.15
+    direction: positive
+schema:
+  type: object
+  fields:
+    selector:
+      type: object
+      additional_properties: true
+    module:
+      type: string
+      enum: [demo_ext.blue_policies]
+    class:
+      type: string
+      enum: [SatelliteTangentialEscapePolicy]
+    inference_only:
+      type: boolean
+    params:
+      type: object
+      additional_properties: true

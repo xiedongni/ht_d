@@ -1,0 +1,176 @@
+name: training_rllib_sac
+slot: training
+replaceable: true
+title: RLlib SAC 训练模板
+description: 基于 RLlib SACConfig 的完整 SAC 训练模板，包含 actor/critic/alpha 学习率、replay buffer 和可选 multi_agent 配置块。
+tags: [module, training, sac]
+tasks: [train, train_and_evaluate, evaluate, run]
+config_fragment:
+  module: src.impl.rllib_rl
+  name: RLlibRL
+  algorithm: SAC
+  framework: torch
+  total_timesteps: 50000
+  gamma: 0.99
+  twin_q: true
+  tau: 0.005
+  initial_alpha: 1.0
+  target_entropy: auto
+  n_step: 1
+  store_buffer_in_checkpoints: false
+  training_intensity: null
+  clip_actions: false
+  max_grad_norm: null
+  actor_lr: 3.0e-4
+  critic_lr: 3.0e-4
+  alpha_lr: 3.0e-4
+  target_network_update_freq: 0
+  num_steps_sampled_before_learning_starts: 1500
+  replay_buffer_config:
+    type: PrioritizedEpisodeReplayBuffer
+    capacity: 1000000
+    alpha: 0.6
+    beta: 0.4
+  q_model_config:
+    fcnet_hiddens: [256, 256]
+    fcnet_activation: relu
+    post_fcnet_hiddens: []
+    post_fcnet_activation: null
+    custom_model: null
+    custom_model_config: {}
+  policy_model_config:
+    fcnet_hiddens: [256, 256]
+    fcnet_activation: relu
+    post_fcnet_hiddens: []
+    post_fcnet_activation: null
+    custom_model: null
+    custom_model_config: {}
+  checkpoint_dir: ./checkpoints/sac
+  save_freq: 10000
+  n_eval_episodes: 10
+  deterministic_eval: true
+  evaluate_after_training: false
+  rllib:
+    disable_env_checking: true
+    num_env_runners: 0
+    num_envs_per_env_runner: 1
+    num_cpus_per_env_runner: 1
+    num_gpus_per_env_runner: 0
+    num_learners: 0
+    num_gpus_per_learner: 0
+    train_batch_size: 256
+    rollout_fragment_length: auto
+    model: {}
+    multi_agent:
+      enabled: false
+      shared_policy: true
+      policies_to_train: []
+      count_steps_by: env_steps
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.impl.rllib_rl]
+    name:
+      type: string
+      enum: [RLlibRL]
+    algorithm:
+      type: string
+      enum: [SAC]
+    framework:
+      type: string
+      enum: [torch]
+    total_timesteps:
+      type: integer
+    gamma:
+      type: number
+    twin_q:
+      type: boolean
+    tau:
+      type: number
+    initial_alpha:
+      type: number
+    target_entropy:
+      type: [string, number]
+    n_step:
+      type: integer
+    store_buffer_in_checkpoints:
+      type: boolean
+    training_intensity:
+      type: number
+      nullable: true
+    clip_actions:
+      type: boolean
+    max_grad_norm:
+      type: number
+      nullable: true
+    actor_lr:
+      type: number
+    critic_lr:
+      type: number
+    alpha_lr:
+      type: number
+    target_network_update_freq:
+      type: integer
+    num_steps_sampled_before_learning_starts:
+      type: integer
+    replay_buffer_config:
+      type: object
+      additional_properties: true
+    q_model_config:
+      type: object
+      additional_properties: true
+    policy_model_config:
+      type: object
+      additional_properties: true
+    checkpoint_dir:
+      type: string
+      path_spec:
+        path_kind: directory
+        cardinality: one
+    save_freq:
+      type: integer
+    n_eval_episodes:
+      type: integer
+    deterministic_eval:
+      type: boolean
+    evaluate_after_training:
+      type: boolean
+    rllib:
+      type: object
+      fields:
+        disable_env_checking:
+          type: boolean
+        num_env_runners:
+          type: integer
+        num_envs_per_env_runner:
+          type: integer
+        num_cpus_per_env_runner:
+          type: number
+        num_gpus_per_env_runner:
+          type: number
+        num_learners:
+          type: integer
+        num_gpus_per_learner:
+          type: number
+        train_batch_size:
+          type: integer
+        rollout_fragment_length:
+          type: [integer, string]
+        model:
+          type: object
+          additional_properties: true
+        multi_agent:
+          type: object
+          fields:
+            enabled:
+              type: boolean
+            shared_policy:
+              type: boolean
+            policies_to_train:
+              type: array
+              items:
+                type: string
+            count_steps_by:
+              type: string

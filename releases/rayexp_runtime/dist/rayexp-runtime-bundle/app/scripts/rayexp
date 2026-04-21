@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+export PYTHONPATH="${REPO_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
+export RAYEXP_REPO_ROOT="${REPO_ROOT}"
+
+HAS_PROJECT_DIR=0
+for ARG in "$@"; do
+  if [[ "${ARG}" == "--project-dir" || "${ARG}" == --project-dir=* ]]; then
+    HAS_PROJECT_DIR=1
+    break
+  fi
+done
+
+EXTRA_ARGS=()
+if [[ ${HAS_PROJECT_DIR} -eq 0 && -n "${RAYEXP_PROJECT_DIR:-}" ]]; then
+  EXTRA_ARGS+=(--project-dir "${RAYEXP_PROJECT_DIR}")
+fi
+
+exec python -m src.cli.app "${EXTRA_ARGS[@]}" "$@"

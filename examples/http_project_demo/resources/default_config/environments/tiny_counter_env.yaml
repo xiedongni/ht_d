@@ -1,0 +1,8 @@
+name: tiny_counter_env
+
+environment:
+  module: src.testing.dummy_env
+  class: TinyCounterEnv
+  multi_agent_env: false
+  max_episode_steps: 4
+  reward_scale: 1.0

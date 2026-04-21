@@ -1,0 +1,22 @@
+{
+  "jobs": {
+    "cfc2b02170204d7cace0739b0f1621fe": {
+      "completed_iterations": null,
+      "createdAt": "2026-04-14T05:46:30.470871+00:00",
+      "created_at": "2026-04-14T05:46:30.470871+00:00",
+      "finished_at": null,
+      "jobId": "cfc2b02170204d7cace0739b0f1621fe",
+      "job_id": "cfc2b02170204d7cace0739b0f1621fe",
+      "logs_path": "/workspace/RayRL_2/HT-EXP/examples/http_project_demo/artifacts/job_store/jobs/cfc2b02170204d7cace0739b0f1621fe/logs.jsonl",
+      "message": "job accepted and queued; waiting for the Ray Jobs API driver to start",
+      "progress_percent": 0.0,
+      "snapshot_path": "/workspace/RayRL_2/HT-EXP/examples/http_project_demo/artifacts/job_store/jobs/cfc2b02170204d7cace0739b0f1621fe/snapshot.json",
+      "started_at": null,
+      "status": "submitted",
+      "task": "train",
+      "total_iterations": null,
+      "updatedAt": "2026-04-14T05:46:30.470905+00:00",
+      "updated_at": "2026-04-14T05:46:30.470905+00:00"
+    }
+  }
+}

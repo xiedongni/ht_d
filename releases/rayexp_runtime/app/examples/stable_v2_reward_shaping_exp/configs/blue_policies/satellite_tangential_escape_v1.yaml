@@ -1,0 +1,15 @@
+name: satellite_tangential_escape_v1
+export_name: satellite_tangential_escape_v1
+
+blue_policy:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteTangentialEscapePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    reference_axis: z
+    radial_mix: 0.15
+    direction: positive

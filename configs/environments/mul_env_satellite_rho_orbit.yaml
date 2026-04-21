@@ -1,0 +1,21 @@
+name: mul_env_satellite_rho_orbit
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  agents:
+    red_1:
+      module: src.impl.basic_policy
+      name: BasicPolicy
+      policy_module: src.envs.ob_gym_multi_satellite
+      policy: random_B_impulse
+    blue_0:
+      config_path: configs/agents/blue_agent.yaml
+    blue_1:
+      module: src.impl.basic_policy
+      name: BasicPolicy
+      policy_module: src.envs.ob_gym_multi_satellite
+      policy: greedy_B_impulse
+simulation_ref: mul_env_satellite_rho_orbit

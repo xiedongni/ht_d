@@ -1,0 +1,577 @@
+{
+  "cancelRequested": false,
+  "cancel_requested": false,
+  "checkpointPath": null,
+  "checkpoint_path": null,
+  "completedIterations": null,
+  "completed_iterations": null,
+  "createdAt": "2026-04-14T05:49:35.392635+00:00",
+  "created_at": "2026-04-14T05:49:35.392635+00:00",
+  "error": null,
+  "finishedAt": null,
+  "finished_at": null,
+  "jobId": "855f03e00c794ffb9ae0d8a5c5310c33",
+  "job_id": "855f03e00c794ffb9ae0d8a5c5310c33",
+  "latestMetrics": null,
+  "latest_metrics": null,
+  "message": "job accepted and queued; waiting for the Ray Jobs API driver to start",
+  "metadata": {
+    "actor_start_timeout_seconds": 0.0,
+    "backend": "ray_jobs_api",
+    "dashboard_url": "http://192.168.99.242:8265",
+    "effective_config": {
+      "artifact_storage": {
+        "backend": "filesystem",
+        "enabled": true,
+        "root_dir": "./artifacts/persisted"
+      },
+      "config_processors": [],
+      "environment": {
+        "adapter": {
+          "module": "src.engine.rllib_env",
+          "name": "SingleAgentRLlibAdapter"
+        },
+        "class": "TinyCounterEnv",
+        "environment": {
+          "class": "TinyCounterEnv",
+          "max_episode_steps": 4,
+          "module": "src.testing.dummy_env",
+          "multi_agent_env": false,
+          "reward_scale": 1.0
+        },
+        "max_episode_steps": 4,
+        "module": "src.testing.dummy_env",
+        "multi_agent_env": false,
+        "reward_scale": 1.0,
+        "task": {},
+        "training_agent_key": "red_0",
+        "wrappers": []
+      },
+      "evaluate_after_training": false,
+      "job_id": "855f03e00c794ffb9ae0d8a5c5310c33",
+      "job_store": {
+        "backend": "filesystem",
+        "enabled": true,
+        "index": {
+          "authoritative": true,
+          "root_dir": "./artifacts/job_store/index",
+          "shard_count": 256
+        },
+        "root_dir": "./artifacts/job_store"
+      },
+      "logging": {
+        "dir": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/logs/service",
+        "file": "train.log",
+        "level": "INFO",
+        "name": "HydraRayRL.sync-train-d1b506032b45.train"
+      },
+      "ray": {
+        "address": "ray://192.168.99.242:10001",
+        "client_runtime_env": {
+          "enabled": true,
+          "storage": {
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "local_cache_dir": "./artifacts/cache/runtime_env_bundle",
+            "root_dir": "tutorial/rayexp_client_runtime_env",
+            "s3": {
+              "access_key_id": "htminioadmin",
+              "addressing_style": "path",
+              "endpoint_url": "http://192.168.99.242:9000",
+              "presign_expiration_s": 604800,
+              "region_name": "us-east-1",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "verify_ssl": false
+            }
+          }
+        },
+        "jobs_api_py_executable": "/opt/python31019/bin/python3.10",
+        "mode": "remote",
+        "remote": {
+          "num_cpus_per_task": 1,
+          "num_gpus_per_task": 0
+        }
+      },
+      "redis": {
+        "enabled": false,
+        "job_stream_key": "rayrl:job:events",
+        "maxlen": 100000,
+        "stream_key": "rayrl:evaluate:events",
+        "url": "redis://127.0.0.1:6379/0"
+      },
+      "resolved_runtime": {
+        "ray": {
+          "actor_gpu_policy": "auto",
+          "duplicate_gpu_avoided": false,
+          "effective_num_cpus": 1.0,
+          "effective_num_gpus": 0.0,
+          "inner_gpu_requests": {
+            "env_runner_gpu_total": 0.0,
+            "learner_gpu_total": 0.0,
+            "num_env_runners": 1,
+            "num_gpus": 0.0,
+            "num_gpus_per_env_runner": 0.0,
+            "num_gpus_per_learner": 0.0,
+            "num_learners": 0,
+            "total_gpu_request": 0.0
+          },
+          "inner_uses_distributed_gpu": false,
+          "inner_uses_gpu": false,
+          "inner_uses_local_algorithm_gpu": false,
+          "pinned_to_gpu_node": false,
+          "placement_resources": {},
+          "policy_reason": "requested",
+          "requested_num_cpus": 1.0,
+          "requested_num_gpus": 0.0
+        },
+        "training": {
+          "algorithm": "PPO",
+          "disable_env_checking": true,
+          "evaluation_seed": null,
+          "exploration_config": {},
+          "explore": true,
+          "framework": "torch",
+          "minibatch_size": 128,
+          "multi_agent": {
+            "count_steps_by": "env_steps",
+            "enabled": false,
+            "policies_to_train": [],
+            "shared_policy": true
+          },
+          "num_env_runners": 1,
+          "num_envs_per_env_runner": 1,
+          "num_epochs": 30,
+          "num_gpus_per_learner": 0.0,
+          "num_learners": 0,
+          "rollout_fragment_length": "auto",
+          "seed": null,
+          "train_batch_size": 200,
+          "training_kwargs": {
+            "clip_param": 0.3,
+            "entropy_coeff": 0.0,
+            "gamma": 0.99,
+            "kl_coeff": 0.2,
+            "kl_target": 0.01,
+            "lambda_": 1.0,
+            "lr": 5e-05,
+            "minibatch_size": 128,
+            "num_epochs": 30,
+            "train_batch_size": 200,
+            "use_critic": true,
+            "use_gae": true,
+            "use_kl_loss": true,
+            "vf_clip_param": 10.0,
+            "vf_loss_coeff": 1.0
+          }
+        }
+      },
+      "run": {
+        "deterministic": true,
+        "frame_buffer_size": 200,
+        "max_steps": 1
+      },
+      "runtime_extensions": {
+        "resolved_workspaces": [
+          {
+            "add_to_pythonpath": true,
+            "cache_key": "cda6289b0be43364",
+            "exclude_patterns": [
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".pytest_cache",
+              "artifacts",
+              "outputs",
+              ".rayexp/runtime"
+            ],
+            "format": "auto",
+            "local_path": "/workspace/RayRL_2/HT-EXP/.cache/remote_workspaces/cda6289b0be43364/workspace",
+            "name": "http_project_demo",
+            "python_path_entries": [
+              "src"
+            ],
+            "python_paths": [
+              "/workspace/RayRL_2/HT-EXP/.cache/remote_workspaces/cda6289b0be43364/workspace/src"
+            ],
+            "repo_relative_path": "examples/http_project_demo",
+            "runtime_env": {
+              "py_modules": false,
+              "working_dir": true
+            },
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/http_project_demo"
+          }
+        ],
+        "workspaces": [
+          {
+            "add_to_pythonpath": true,
+            "exclude_patterns": [
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".pytest_cache",
+              "artifacts",
+              "outputs",
+              ".rayexp/runtime"
+            ],
+            "format": "auto",
+            "name": "http_project_demo",
+            "python_paths": [
+              "src"
+            ],
+            "repo_relative_path": "examples/http_project_demo",
+            "runtime_env": {
+              "py_modules": false,
+              "working_dir": true
+            },
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/http_project_demo"
+          }
+        ]
+      },
+      "service": {
+        "disable_train_runtime_env": true,
+        "log_stage": true,
+        "managed_job_handlers": {
+          "evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "evaluate_managed_job_handler"
+          },
+          "run": {
+            "module": "src.service.task_handlers",
+            "name": "run_managed_job_handler"
+          },
+          "train": {
+            "module": "src.service.task_handlers",
+            "name": "train_managed_job_handler"
+          },
+          "train_and_evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "train_and_evaluate_managed_job_handler"
+          }
+        },
+        "task_handlers": {
+          "evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "evaluate_service_task_handler"
+          },
+          "run": {
+            "module": "src.service.task_handlers",
+            "name": "run_service_task_handler"
+          },
+          "train": {
+            "module": "src.service.task_handlers",
+            "name": "train_service_task_handler"
+          },
+          "train_and_evaluate": {
+            "module": "src.service.task_handlers",
+            "name": "train_and_evaluate_service_task_handler"
+          }
+        },
+        "task_options": {
+          "evaluate": {
+            "supports_resume": false
+          },
+          "run": {
+            "supports_resume": false
+          },
+          "train": {
+            "supports_resume": true
+          },
+          "train_and_evaluate": {
+            "supports_resume": true
+          }
+        }
+      },
+      "storage": {
+        "backend": "filesystem",
+        "enabled": true,
+        "resolved": {
+          "artifact_index_path": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/artifact_index.json",
+          "backend": "filesystem",
+          "checkpoint_dir": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/checkpoints",
+          "coordinator_log_dir": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/logs/coordinator",
+          "coordinator_log_path": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/logs/coordinator/training.log",
+          "evaluation_output_dir": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/evaluation",
+          "evaluation_results_path": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/evaluation/evaluation_results.json",
+          "evaluation_step_trace_path": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/evaluation/evaluation_steps.jsonl",
+          "job_root": "./artifacts/exported/jobs/sync-train-d1b506032b45",
+          "model_path": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/checkpoints/model.zip",
+          "nfs": {},
+          "root_dir": "./artifacts/exported",
+          "service_log_dir": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/logs/service",
+          "service_log_path": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/logs/service/train.log",
+          "task_root": "./artifacts/exported/jobs/sync-train-d1b506032b45/train",
+          "tensorboard_dir": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/logs/tensorboard",
+          "training_history_path": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/logs/coordinator/training_history.json"
+        },
+        "root_dir": "./artifacts/exported"
+      },
+      "task": "train",
+      "training": {
+        "algorithm": "PPO",
+        "batch_size": 128,
+        "checkpoint_dir": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/checkpoints",
+        "clip_range": 0.3,
+        "ent_coef": 0.0,
+        "entropy_coeff_schedule": null,
+        "framework": "torch",
+        "gae_lambda": 1.0,
+        "gamma": 0.99,
+        "kl_coeff": 0.2,
+        "kl_target": 0.01,
+        "learning_rate": 5e-05,
+        "log_dir": "./artifacts/exported/jobs/sync-train-d1b506032b45/train/logs/coordinator",
+        "max_grad_norm": null,
+        "module": "src.impl.rllib_rl",
+        "n_envs": 1,
+        "n_epochs": 30,
+        "name": "RLlibRL",
+        "num_envs": 1,
+        "policy": "MlpPolicy",
+        "rllib": {
+          "disable_env_checking": true,
+          "exploration_config": {},
+          "explore": true,
+          "minibatch_size": 128,
+          "model": {},
+          "multi_agent": {
+            "count_steps_by": "env_steps",
+            "enabled": false,
+            "policies_to_train": [],
+            "shared_policy": true
+          },
+          "num_cpus_per_env_runner": 1,
+          "num_env_runners": 1,
+          "num_envs_per_env_runner": 1,
+          "num_gpus_per_env_runner": 0,
+          "num_gpus_per_learner": 0,
+          "num_learners": 0,
+          "rollout_fragment_length": "auto",
+          "train_batch_size": 200
+        },
+        "save_freq": 10000,
+        "total_timesteps": 16,
+        "use_critic": true,
+        "use_gae": true,
+        "use_kl_loss": true,
+        "vf_clip_param": 10.0,
+        "vf_coef": 1.0
+      }
+    },
+    "pending_reason": "waiting_for_jobs_api_driver_start",
+    "ray_address": "ray://192.168.99.242:10001",
+    "requested_actor_resources": {
+      "num_cpus": 1.0,
+      "num_gpus": 0.0,
+      "placement_resources": {}
+    },
+    "resolved_runtime": {
+      "ray": {
+        "actor_gpu_policy": "auto",
+        "duplicate_gpu_avoided": false,
+        "effective_num_cpus": 1.0,
+        "effective_num_gpus": 0.0,
+        "inner_gpu_requests": {
+          "env_runner_gpu_total": 0.0,
+          "learner_gpu_total": 0.0,
+          "num_env_runners": 1,
+          "num_gpus": 0.0,
+          "num_gpus_per_env_runner": 0.0,
+          "num_gpus_per_learner": 0.0,
+          "num_learners": 0,
+          "total_gpu_request": 0.0
+        },
+        "inner_uses_distributed_gpu": false,
+        "inner_uses_gpu": false,
+        "inner_uses_local_algorithm_gpu": false,
+        "pinned_to_gpu_node": false,
+        "placement_resources": {},
+        "policy_reason": "requested",
+        "requested_num_cpus": 1.0,
+        "requested_num_gpus": 0.0
+      },
+      "training": {
+        "algorithm": "PPO",
+        "disable_env_checking": true,
+        "evaluation_seed": null,
+        "exploration_config": {},
+        "explore": true,
+        "framework": "torch",
+        "minibatch_size": 128,
+        "multi_agent": {
+          "count_steps_by": "env_steps",
+          "enabled": false,
+          "policies_to_train": [],
+          "shared_policy": true
+        },
+        "num_env_runners": 1,
+        "num_envs_per_env_runner": 1,
+        "num_epochs": 30,
+        "num_gpus_per_learner": 0.0,
+        "num_learners": 0,
+        "rollout_fragment_length": "auto",
+        "seed": null,
+        "train_batch_size": 200,
+        "training_kwargs": {
+          "clip_param": 0.3,
+          "entropy_coeff": 0.0,
+          "gamma": 0.99,
+          "kl_coeff": 0.2,
+          "kl_target": 0.01,
+          "lambda_": 1.0,
+          "lr": 5e-05,
+          "minibatch_size": 128,
+          "num_epochs": 30,
+          "train_batch_size": 200,
+          "use_critic": true,
+          "use_gae": true,
+          "use_kl_loss": true,
+          "vf_clip_param": 10.0,
+          "vf_loss_coeff": 1.0
+        }
+      }
+    },
+    "resource_policy": {
+      "actor_gpu_policy": "auto",
+      "duplicate_gpu_avoided": false,
+      "effective_num_cpus": 1.0,
+      "effective_num_gpus": 0.0,
+      "inner_gpu_requests": {
+        "env_runner_gpu_total": 0.0,
+        "learner_gpu_total": 0.0,
+        "num_env_runners": 1,
+        "num_gpus": 0.0,
+        "num_gpus_per_env_runner": 0.0,
+        "num_gpus_per_learner": 0.0,
+        "num_learners": 0,
+        "total_gpu_request": 0.0
+      },
+      "inner_uses_distributed_gpu": false,
+      "inner_uses_gpu": false,
+      "inner_uses_local_algorithm_gpu": false,
+      "pinned_to_gpu_node": false,
+      "placement_resources": {},
+      "policy_reason": "requested",
+      "requested_num_cpus": 1.0,
+      "requested_num_gpus": 0.0
+    },
+    "resources": {
+      "num_cpus_per_task": 1,
+      "num_gpus_per_task": 0
+    },
+    "status_hint": "job submitted; waiting for the Ray Jobs API driver to start",
+    "submitted_config": {
+      "artifact_storage": {
+        "backend": "filesystem",
+        "enabled": true,
+        "root_dir": "./artifacts/persisted"
+      },
+      "environment": {
+        "class": "TinyCounterEnv",
+        "environment": {
+          "class": "TinyCounterEnv",
+          "max_episode_steps": 4,
+          "module": "src.testing.dummy_env",
+          "multi_agent_env": false,
+          "reward_scale": 1.0
+        },
+        "max_episode_steps": 4,
+        "module": "src.testing.dummy_env",
+        "multi_agent_env": false,
+        "reward_scale": 1.0,
+        "simulation": {},
+        "task": {}
+      },
+      "job_store": {
+        "backend": "filesystem",
+        "enabled": true,
+        "index": {
+          "authoritative": true,
+          "root_dir": "./artifacts/job_store/index",
+          "shard_count": 256
+        },
+        "root_dir": "./artifacts/job_store"
+      },
+      "ray": {
+        "address": "ray://192.168.99.242:10001",
+        "client_runtime_env": {
+          "enabled": true,
+          "storage": {
+            "backend": "minio",
+            "bucket": "ht-artifacts",
+            "local_cache_dir": "./artifacts/cache/runtime_env_bundle",
+            "root_dir": "tutorial/rayexp_client_runtime_env",
+            "s3": {
+              "access_key_id": "htminioadmin",
+              "addressing_style": "path",
+              "endpoint_url": "http://192.168.99.242:9000",
+              "presign_expiration_s": 604800,
+              "region_name": "us-east-1",
+              "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+              "verify_ssl": false
+            }
+          }
+        },
+        "jobs_api_py_executable": "/opt/python31019/bin/python3.10",
+        "mode": "remote"
+      },
+      "run": {
+        "max_steps": 1
+      },
+      "runtime_extensions": {
+        "workspaces": [
+          {
+            "add_to_pythonpath": true,
+            "exclude_patterns": [
+              ".git",
+              ".venv",
+              "__pycache__",
+              ".pytest_cache",
+              "artifacts",
+              "outputs",
+              ".rayexp/runtime"
+            ],
+            "format": "auto",
+            "name": "http_project_demo",
+            "python_paths": [
+              "src"
+            ],
+            "repo_relative_path": "examples/http_project_demo",
+            "runtime_env": {
+              "py_modules": false,
+              "working_dir": true
+            },
+            "uri": "file:///workspace/RayRL_2/HT-EXP/examples/http_project_demo"
+          }
+        ]
+      },
+      "storage": {
+        "backend": "filesystem",
+        "enabled": true,
+        "root_dir": "./artifacts/exported"
+      },
+      "task": "train",
+      "training": {
+        "algorithm": "PPO",
+        "checkpoint_dir": "./outputs/checkpoints",
+        "module": "src.impl.rllib_rl",
+        "name": "RLlibRL",
+        "total_timesteps": 16
+      }
+    }
+  },
+  "pauseRequested": false,
+  "pause_requested": false,
+  "progressPercent": 0.0,
+  "progress_percent": 0.0,
+  "result": null,
+  "startedAt": null,
+  "started_at": null,
+  "status": "submitted",
+  "supportsResume": true,
+  "supports_resume": true,
+  "task": "train",
+  "totalIterations": null,
+  "total_iterations": null,
+  "updatedAt": "2026-04-14T05:49:35.392657+00:00",
+  "updated_at": "2026-04-14T05:49:35.392657+00:00"
+}

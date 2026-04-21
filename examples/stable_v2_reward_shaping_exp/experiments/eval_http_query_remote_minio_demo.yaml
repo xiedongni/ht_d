@@ -1,0 +1,29 @@
+name: eval_http_query_remote_minio_demo
+
+experiment:
+  task: evaluate
+  environment: satellite_1v1_http_quick_hybrid_smoke_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_http_quick_smoke
+  storage: minio_remote_242
+  blue_policy: satellite_greedy_impulse_v1
+  runtime_extensions:
+    workspaces: []
+  model_path: s3://ht-artifacts/tutorial/http_quick_minio_train_eval/jobs/9b0d70e6732746f280966af4431ee062/train/checkpoints/model.zip
+  ray:
+    address: ray://192.168.99.242:10001
+    include_default_service_pip: false
+    auto_required_pip: false
+  evaluation:
+    num_episodes: 8
+    output_dir: ./outputs/evaluation_http_query_remote_minio_demo
+    step_trace:
+      enabled: true
+      include_action: true
+      include_info: true
+  logging:
+    tensorboard_export:
+      enabled: false
+      include_training_history: false
+      include_evaluation_results: true
+      include_text_logs: true

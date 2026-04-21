@@ -1,0 +1,9 @@
+{
+  "template": "tiny_train_base.json",
+  "training": {
+    "total_timesteps": 256
+  },
+  "service": {
+    "iteration_sleep_seconds": 0.2
+  }
+}

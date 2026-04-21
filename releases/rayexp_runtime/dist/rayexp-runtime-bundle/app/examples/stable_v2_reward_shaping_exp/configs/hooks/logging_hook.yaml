@@ -1,0 +1,7 @@
+name: logging_hook
+export_name: logging_hook
+
+hook:
+  event: job_submitted
+  executor: python_callable
+

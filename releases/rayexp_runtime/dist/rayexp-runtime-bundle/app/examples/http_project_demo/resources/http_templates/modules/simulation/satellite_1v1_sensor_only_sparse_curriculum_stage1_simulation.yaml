@@ -1,0 +1,31 @@
+name: simulation_http_project_demo_satellite_sensor_only_sparse_curriculum_stage1
+slot: simulation
+replaceable: true
+title: 卫星 Sensor-Only Curriculum Stage1 仿真模板
+description: 课程学习第一阶段的仿真模板。
+tags: [project, simulation, satellite, sensor_only, curriculum]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  simulation_backend:
+    module: src.envs.satellite_backends
+    class: OrbitalMechanicsSimulationBackend
+  action_mode: thruster_control
+  observation_mode: sensor_only
+  initial_state_mode: random
+  random_seed: 20260408
+  random_red_distance_range: [0.0, 30.0]
+  random_blue_distance_range: [920.0, 1000.0]
+  random_red_speed_range: [0.0, 0.0015]
+  random_blue_speed_range: [0.0, 0.003]
+  random_pair_distance_range: [920.0, 1000.0]
+  max_episode_steps: 32
+  dt: 10.0
+  R_cap: 900.0
+  capture_bonus: 1.0
+  capture_requires_visibility: false
+  capture_relative_speed_threshold: 8.0
+  propagation_backend: sequential
+  propagation_workers: 1
+schema:
+  type: object
+  additional_properties: true

@@ -1,0 +1,60 @@
+{
+  "name": "train_and_evaluate",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/train-and-evaluate",
+        "json": {
+          "template": "../templates/payloads/tiny_train_and_evaluate.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/train_and_evaluate/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/train_and_evaluate/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.task": "train_and_evaluate"
+        }
+      },
+      "capture": {
+        "job_id": "data.job_id"
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "equals": "succeeded"
+      },
+      "timeout": 120.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.status": "succeeded"
+        },
+        "exists": [
+          "data.result.evaluation_results"
+        ]
+      },
+      "capture": {
+        "model_path": "data.result.checkpoint_path"
+      }
+    },
+    {
+      "action": "assert_path_exists",
+      "path": "{{ model_path }}"
+    }
+  ]
+}

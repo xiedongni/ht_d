@@ -1,0 +1,5 @@
+method,weight,A_behavior_separation,B_coverage_balance,C_efficiency_discriminability,D_action_distribution_diversity
+kmeans,0.3,91.89,87.85,44.59,6.39
+gmm,0.3,44.97,94.75,38.81,6.39
+agglomerative,0.2,83.04,87.95,44.5,6.39
+spectral,0.2,30.0,82.89,49.03,6.39

@@ -1,0 +1,26 @@
+{
+  "training": {
+    "total_timesteps": 32768,
+    "learning_rate": 0.0001,
+    "ent_coef": 0.002,
+    "entropy_coeff_schedule": [
+      [0, 0.002],
+      [8192, 0.0005],
+      [32768, 0.0]
+    ],
+    "n_eval_episodes": 24,
+    "best_checkpoint_eval_interval": 1,
+    "best_checkpoint_num_episodes": 24
+  },
+  "evaluation": {
+    "num_episodes": 24
+  },
+  "environment": {
+    "capture_bonus": 80.0,
+    "timeout_penalty": 30.0,
+    "step_penalty": 0.03,
+    "red_guidance_reward_weight": 0.5,
+    "capture_requires_visibility": false,
+    "capture_relative_speed_threshold": 12.0
+  }
+}

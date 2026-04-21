@@ -1,0 +1,8 @@
+name: local_default
+export_name: local_default
+
+storage:
+  enabled: true
+  backend: filesystem
+  root_dir: ./artifacts/exported
+

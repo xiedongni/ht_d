@@ -1,0 +1,278 @@
+{
+  "ok": true,
+  "train_ok": true,
+  "elapsed_s": 72.708,
+  "result": {
+    "mean_reward": 42.11945616687325,
+    "std_reward": 0.0,
+    "mean_length": 90.0,
+    "std_length": 0.0,
+    "episode_rewards": [
+      42.11945616687325,
+      42.11945616687325,
+      42.11945616687325,
+      42.11945616687325,
+      42.11945616687325,
+      42.11945616687325,
+      42.11945616687325,
+      42.11945616687325
+    ],
+    "episode_lengths": [
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90
+    ],
+    "success_rate": 0.0,
+    "win_rate": 0.0,
+    "episode_successes": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "config": {
+    "task": "train",
+    "ray": {
+      "address": null,
+      "local": {
+        "num_cpus": 4,
+        "num_gpus": 0,
+        "dashboard_host": "127.0.0.1",
+        "dashboard_port": 8265
+      },
+      "remote": {
+        "num_cpus_per_task": 1,
+        "num_gpus_per_task": 0
+      }
+    },
+    "training": {
+      "module": "src.impl.rllib_rl",
+      "name": "RLlibRL",
+      "algorithm": "PPO",
+      "framework": "torch",
+      "total_timesteps": 4096,
+      "learning_rate": 0.0003,
+      "gamma": 0.995,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 0.8,
+      "max_grad_norm": 0.5,
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "n_eval_episodes": 8,
+      "deterministic_eval": true,
+      "checkpoint_dir": "./checkpoints/tune_c3_ckpt",
+      "log_dir": "./logs/tune_c3_logs",
+      "tensorboard_log": "./tensorboard/tune_c3_tb",
+      "rllib": {
+        "disable_env_checking": true,
+        "num_env_runners": 1,
+        "num_envs_per_env_runner": 1,
+        "num_cpus_per_env_runner": 1,
+        "num_gpus": 0,
+        "num_gpus_per_env_runner": 0,
+        "num_learners": 0,
+        "num_gpus_per_learner": 0,
+        "train_batch_size": 512,
+        "minibatch_size": 256,
+        "rollout_fragment_length": 128,
+        "model": {
+          "fcnet_hiddens": [
+            128,
+            128
+          ],
+          "fcnet_activation": "tanh"
+        },
+        "multi_agent": {
+          "enabled": false,
+          "shared_policy": true,
+          "count_steps_by": "env_steps"
+        }
+      }
+    },
+    "evaluation": {
+      "num_episodes": 10,
+      "output_dir": "./outputs/tune_c3_eval"
+    },
+    "environment": {
+      "module": "src.envs.ob_gym_multi_satellite",
+      "class": "MultiAgentOrbitalSatelliteGraphEnv",
+      "training_agent_key": "red_0",
+      "multi_agent_env": true,
+      "use_compute_graph_proxy": true,
+      "simulation_backend": {
+        "module": "src.envs.satellite_backends",
+        "class": "OrbitalMechanicsSimulationBackend"
+      },
+      "initial_state_mode": "fixed",
+      "fixed_initial_states": {
+        "red_0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "blue_0": [
+          1900.0,
+          90.0,
+          -45.0,
+          -0.02,
+          0.01,
+          0.0
+        ]
+      },
+      "max_episode_steps": 90,
+      "dt": 15.0,
+      "R_cap": 1700.0,
+      "capture_requires_visibility": true,
+      "capture_relative_speed_threshold": 6.0,
+      "n": 7.27e-05,
+      "have_sun": true,
+      "have_fuel_constraint": true,
+      "sun_visibility_angle": 0.2617993878,
+      "sun_phase": 1.57079632679,
+      "reference_orbit_radius": 6878.0,
+      "propagation_backend": "sequential",
+      "propagation_workers": 1,
+      "num_red": 1,
+      "num_blue": 1,
+      "red_names": [
+        "red_0"
+      ],
+      "blue_names": [
+        "blue_0"
+      ],
+      "reward_scale": 0.0002,
+      "red_reward_threshold": 8000.0,
+      "red_team_weight": 0.7,
+      "red_personal_weight": 0.3,
+      "fuel_exhausted_penalty": 0.5,
+      "agents": {
+        "blue_0": {
+          "module": "src.impl.basic_policy",
+          "name": "BasicPolicy",
+          "policy": "greedy_B_impulse",
+          "inference_only": true,
+          "policy_module": "src.envs.ob_gym_multi_satellite"
+        }
+      },
+      "red_satellite": {
+        "spacecraft": {
+          "name": "Red Chaser",
+          "dry_mass": 65.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "fuel_budget_dv": 12.0,
+        "A_over_m": 0.008,
+        "C_R": 1.2,
+        "C_D": 2.2,
+        "frontal_area_m2": 0.25,
+        "sunlit_area_m2": 0.28,
+        "main_engines": [
+          {
+            "engine_type": "main",
+            "thruster_type": "CHEMICAL",
+            "name": "red main",
+            "fuel_type": "Hydrazine",
+            "current_fuel": 6.0,
+            "max_fuel": 6.0,
+            "max_thrust": 1.1,
+            "isp": 230.0
+          }
+        ],
+        "sensors": [
+          "gyro",
+          "sun_sensor"
+        ]
+      },
+      "blue_satellite": {
+        "spacecraft": {
+          "name": "Blue Evader",
+          "dry_mass": 80.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "fuel_budget_dv": 3.5,
+        "A_over_m": 0.01,
+        "C_R": 1.2,
+        "C_D": 2.2,
+        "frontal_area_m2": 0.35,
+        "sunlit_area_m2": 0.36,
+        "main_engines": [
+          {
+            "engine_type": "main",
+            "thruster_type": "CHEMICAL",
+            "name": "blue main",
+            "fuel_type": "Hydrazine",
+            "current_fuel": 2.5,
+            "max_fuel": 2.5,
+            "max_thrust": 0.15,
+            "isp": 220.0
+          }
+        ],
+        "sensors": [
+          "gyro",
+          "sun_sensor"
+        ]
+      },
+      "orbital_config": {
+        "orbit_type": "six_elements",
+        "a": 6878.0,
+        "ecc": 0.001,
+        "inc": 28.5,
+        "raan": 15.0,
+        "argp": 5.0,
+        "nu": 40.0,
+        "time": "2026-01-01 12:00:00",
+        "time_unit": "s",
+        "J2": {
+          "enabled": true
+        },
+        "J3": {
+          "enabled": false
+        },
+        "drag": {
+          "enabled": false,
+          "C_D": 2.2,
+          "A_over_m": 0.01,
+          "rho0": 1e-10
+        },
+        "radiation": {
+          "enabled": false,
+          "C_R": 1.5,
+          "A_over_m": 0.01,
+          "Wdivc_s": 4.56e-06,
+          "star_position_function": "sun_position"
+        },
+        "third_body": []
+      },
+      "adapter": {
+        "module": "src.engine.rllib_env",
+        "name": "SingleAgentRLlibAdapter"
+      },
+      "wrappers": []
+    },
+    "evaluate_after_training": false
+  }
+}

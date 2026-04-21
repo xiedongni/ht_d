@@ -1,0 +1,156 @@
+{
+  "name": "train_async_interrupt_resume",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/train/async",
+        "json": {
+          "template": "../templates/payloads/tiny_train_async_long.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/train_async_interrupt/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/train_async_interrupt/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.task": "train"
+        },
+        "json_in": {
+          "data.status": [
+            "submitted",
+            "running"
+          ]
+        }
+      },
+      "capture": {
+        "job_id": "data.job_id"
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "in": [
+          "running",
+          "succeeded"
+        ]
+      },
+      "timeout": 60.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_in": {
+          "data.status": [
+            "running",
+            "succeeded"
+          ]
+        }
+      },
+      "capture": {
+        "running_status": "data.status"
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/jobs/{{ job_id }}/interrupt"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_in": {
+          "data.status": [
+            "pausing",
+            "paused",
+            "succeeded"
+          ]
+        }
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "in": [
+          "paused",
+          "succeeded"
+        ]
+      },
+      "timeout": 60.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_in": {
+          "data.status": [
+            "paused",
+            "succeeded"
+          ]
+        }
+      },
+      "capture": {
+        "paused_status": "data.status"
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/jobs/{{ job_id }}/resume"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_in": {
+          "data.status": [
+            "running",
+            "succeeded"
+          ]
+        }
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "equals": "succeeded"
+      },
+      "timeout": 120.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.status": "succeeded",
+          "data.job_id": "{{ job_id }}"
+        },
+        "exists": [
+          "data.result.checkpoint_path"
+        ]
+      },
+      "capture": {
+        "model_path": "data.result.checkpoint_path"
+      }
+    },
+    {
+      "action": "assert_path_exists",
+      "path": "{{ model_path }}"
+    }
+  ]
+}

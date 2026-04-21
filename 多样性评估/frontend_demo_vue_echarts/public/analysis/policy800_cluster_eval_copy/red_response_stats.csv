@@ -1,0 +1,5 @@
+metric,kruskal_h,p_value,significant_p<0.05
+red_fuel_used,2749.3469102029494,0.0,True
+rel_speed_mean,2310.209953542677,0.0,True
+rel_speed_max,424.49635134695126,1.4147308874378484e-90,True
+visibility_ratio,0.0,1.0,False

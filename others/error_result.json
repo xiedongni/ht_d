@@ -1,0 +1,82 @@
+{
+    "success": true,
+    "message": "ok",
+    "data": {
+        "job_id": "43e075729e414750a9920a5e0ecf4b54",
+        "task": "evaluate",
+        "status": "failed",
+        "message": "Job entrypoint command failed with exit code 1, last available logs (truncated to 20,000 chars):\n  File \"/tmp/ray/session_2026-04-14_05-31-29_253441_1/runtime_resources/working_dir_files/_ray_pkg_6496769e425ca4bb/src/service/ray_jobs_entrypoint.py\", line 83, in main\n    actor = ManagedJobActor(args.job_id, _load_config(args.config))\n  File \"/tmp/ray/session_2026-04-14_05-31-29_253441_1/runtime_resources/working_dir_files/_ray_pkg_6496769e425ca4bb/src/service/ray_jobs_entrypoint.py\", line 62, in _load_config\n    payload = json.loads(Path(path).read_text(encoding=\"utf-8\"))\n  File \"/opt/python31019/lib/python3.10/pathlib.py\", line 1134, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n  File \"/opt/python31019/lib/python3.10/pathlib.py\", line 1119, in open\n    return self._accessor.open(self, mode, buffering, encoding, errors,\nFileNotFoundError: [Errno 2] No such file or directory: '.cache/ray_jobs_api_submit/43e075729e414750a9920a5e0ecf4b54.json'\nRAYRL_FINAL_SNAPSHOT:{\"cancelRequested\": false, \"cancel_requested\": false, \"checkpointPath\": null, \"checkpoint_path\": null, \"completedIterations\": null, \"completed_iterations\": null, \"createdAt\": \"2026-04-15T08:23:07.577303+00:00\", \"created_at\": \"2026-04-15T08:23:07.577303+00:00\", \"error\": {\"message\": \"[Errno 2] No such file or directory: '.cache/ray_jobs_api_submit/43e075729e414750a9920a5e0ecf4b54.json'\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/ray/session_2026-04-14_05-31-29_253441_1/runtime_resources/working_dir_files/_ray_pkg_6496769e425ca4bb/src/service/ray_jobs_entrypoint.py\\\", line 83, in main\\n    actor = ManagedJobActor(args.job_id, _load_config(args.config))\\n  File \\\"/tmp/ray/session_2026-04-14_05-31-29_253441_1/runtime_resources/working_dir_files/_ray_pkg_6496769e425ca4bb/src/service/ray_jobs_entrypoint.py\\\", line 62, in _load_config\\n    payload = json.loads(Path(path).read_text(encoding=\\\"utf-8\\\"))\\n  File \\\"/opt/python31019/lib/python3.10/pathlib.py\\\", line 1134, in read_text\\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\\n  File \\\"/opt/python31019/lib/python3.10/pathlib.py\\\", line 1119, in open\\n    return self._accessor.open(self, mode, buffering, encoding, errors,\\nFileNotFoundError: [Errno 2] No such file or directory: '.cache/ray_jobs_api_submit/43e075729e414750a9920a5e0ecf4b54.json'\\n\", \"type\": \"FileNotFoundError\"}, \"finishedAt\": null, \"finished_at\": \"2026-04-15T08:23:07.577437+00:00\", \"jobId\": \"43e075729e414750a9920a5e0ecf4b54\", \"job_id\": \"43e075729e414750a9920a5e0ecf4b54\", \"latestMetrics\": null, \"latest_metrics\": null, \"message\": \"job failed before managed actor startup\", \"metadata\": {}, \"pauseRequested\": false, \"pause_requested\": false, \"progressPercent\": 0.0, \"progress_percent\": 0.0, \"result\": null, \"startedAt\": null, \"started_at\": null, \"status\": \"failed\", \"supportsResume\": false, \"supports_resume\": false, \"task\": \"unknown\", \"totalIterations\": null, \"total_iterations\": null, \"updatedAt\": \"2026-04-15T08:23:07.577303+00:00\", \"updated_at\": \"2026-04-15T08:23:07.577437+00:00\"}\n",
+        "created_at": "2026-04-15T08:23:04.941358+00:00",
+        "updated_at": "2026-04-15T08:23:11.966973+00:00",
+        "started_at": null,
+        "finished_at": "2026-04-15T08:23:11.966973+00:00",
+        "result": null,
+        "error": {
+            "type": "JOB_ENTRYPOINT_COMMAND_ERROR",
+            "message": "Job entrypoint command failed with exit code 1, last available logs (truncated to 20,000 chars):\n  File \"/tmp/ray/session_2026-04-14_05-31-29_253441_1/runtime_resources/working_dir_files/_ray_pkg_6496769e425ca4bb/src/service/ray_jobs_entrypoint.py\", line 83, in main\n    actor = ManagedJobActor(args.job_id, _load_config(args.config))\n  File \"/tmp/ray/session_2026-04-14_05-31-29_253441_1/runtime_resources/working_dir_files/_ray_pkg_6496769e425ca4bb/src/service/ray_jobs_entrypoint.py\", line 62, in _load_config\n    payload = json.loads(Path(path).read_text(encoding=\"utf-8\"))\n  File \"/opt/python31019/lib/python3.10/pathlib.py\", line 1134, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n  File \"/opt/python31019/lib/python3.10/pathlib.py\", line 1119, in open\n    return self._accessor.open(self, mode, buffering, encoding, errors,\nFileNotFoundError: [Errno 2] No such file or directory: '.cache/ray_jobs_api_submit/43e075729e414750a9920a5e0ecf4b54.json'\nRAYRL_FINAL_SNAPSHOT:{\"cancelRequested\": false, \"cancel_requested\": false, \"checkpointPath\": null, \"checkpoint_path\": null, \"completedIterations\": null, \"completed_iterations\": null, \"createdAt\": \"2026-04-15T08:23:07.577303+00:00\", \"created_at\": \"2026-04-15T08:23:07.577303+00:00\", \"error\": {\"message\": \"[Errno 2] No such file or directory: '.cache/ray_jobs_api_submit/43e075729e414750a9920a5e0ecf4b54.json'\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/ray/session_2026-04-14_05-31-29_253441_1/runtime_resources/working_dir_files/_ray_pkg_6496769e425ca4bb/src/service/ray_jobs_entrypoint.py\\\", line 83, in main\\n    actor = ManagedJobActor(args.job_id, _load_config(args.config))\\n  File \\\"/tmp/ray/session_2026-04-14_05-31-29_253441_1/runtime_resources/working_dir_files/_ray_pkg_6496769e425ca4bb/src/service/ray_jobs_entrypoint.py\\\", line 62, in _load_config\\n    payload = json.loads(Path(path).read_text(encoding=\\\"utf-8\\\"))\\n  File \\\"/opt/python31019/lib/python3.10/pathlib.py\\\", line 1134, in read_text\\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\\n  File \\\"/opt/python31019/lib/python3.10/pathlib.py\\\", line 1119, in open\\n    return self._accessor.open(self, mode, buffering, encoding, errors,\\nFileNotFoundError: [Errno 2] No such file or directory: '.cache/ray_jobs_api_submit/43e075729e414750a9920a5e0ecf4b54.json'\\n\", \"type\": \"FileNotFoundError\"}, \"finishedAt\": null, \"finished_at\": \"2026-04-15T08:23:07.577437+00:00\", \"jobId\": \"43e075729e414750a9920a5e0ecf4b54\", \"job_id\": \"43e075729e414750a9920a5e0ecf4b54\", \"latestMetrics\": null, \"latest_metrics\": null, \"message\": \"job failed before managed actor startup\", \"metadata\": {}, \"pauseRequested\": false, \"pause_requested\": false, \"progressPercent\": 0.0, \"progress_percent\": 0.0, \"result\": null, \"startedAt\": null, \"started_at\": null, \"status\": \"failed\", \"supportsResume\": false, \"supports_resume\": false, \"task\": \"unknown\", \"totalIterations\": null, \"total_iterations\": null, \"updatedAt\": \"2026-04-15T08:23:07.577303+00:00\", \"updated_at\": \"2026-04-15T08:23:07.577437+00:00\"}\n"
+        },
+        "checkpoint_path": null,
+        "latest_metrics": null,
+        "completed_iterations": null,
+        "total_iterations": null,
+        "progress_percent": 0.0,
+        "cancel_requested": false,
+        "pause_requested": false,
+        "supports_resume": false,
+        "metadata": {
+            "actor_start_timeout_seconds": 300.0,
+            "backend": "ray_jobs_api",
+            "dashboard_url": "http://127.0.0.1:8265",
+            "pending_reason": "waiting_for_jobs_api_driver_start",
+            "ray_address": null,
+            "requested_actor_resources": {
+                "num_cpus": 1.0,
+                "num_gpus": 0.0,
+                "placement_resources": {}
+            },
+            "resource_policy": {
+                "actor_gpu_policy": "auto",
+                "duplicate_gpu_avoided": false,
+                "effective_num_cpus": 1.0,
+                "effective_num_gpus": 0.0,
+                "inner_gpu_requests": {
+                    "env_runner_gpu_total": 0.0,
+                    "learner_gpu_total": 0.0,
+                    "num_env_runners": 0,
+                    "num_gpus": 0.0,
+                    "num_gpus_per_env_runner": 0.0,
+                    "num_gpus_per_learner": 0.0,
+                    "num_learners": 0,
+                    "total_gpu_request": 0.0
+                },
+                "inner_uses_distributed_gpu": false,
+                "inner_uses_gpu": false,
+                "inner_uses_local_algorithm_gpu": false,
+                "pinned_to_gpu_node": false,
+                "placement_resources": {},
+                "policy_reason": "requested",
+                "requested_num_cpus": 1.0,
+                "requested_num_gpus": 0.0
+            },
+            "resources": {
+                "num_cpus_per_task": 1,
+                "num_gpus_per_task": 0
+            },
+            "status_hint": "job submitted; waiting for the Ray Jobs API driver to start"
+        },
+        "jobId": "43e075729e414750a9920a5e0ecf4b54",
+        "createdAt": "2026-04-15T08:23:04.941358+00:00",
+        "updatedAt": "2026-04-15T08:23:11.966973+00:00",
+        "startedAt": null,
+        "finishedAt": "2026-04-15T08:23:11.966973+00:00",
+        "checkpointPath": null,
+        "latestMetrics": null,
+        "completedIterations": null,
+        "totalIterations": null,
+        "progressPercent": 0.0,
+        "cancelRequested": false,
+        "pauseRequested": false,
+        "supportsResume": false
+    },
+    "error": null
+}

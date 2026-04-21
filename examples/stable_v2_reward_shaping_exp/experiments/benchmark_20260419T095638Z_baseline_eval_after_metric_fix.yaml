@@ -1,0 +1,24 @@
+name: benchmark_20260419T095638Z_baseline_eval_after_metric_fix
+
+experiment:
+  task: evaluate
+  environment: satellite_1v1_sensor_only_sparse_env
+  task_definition: satellite_capture_eval_task
+  algorithm: rllib_ppo_sensor_only_sparse_lstm
+  storage: minio_remote_242
+  blue_policy: satellite_greedy_impulse_v1
+  model_path: http://192.168.99.242:9000/ht-artifacts/demo/stable_v2_remote/jobs/sync-train_and_evaluate-a950554b4f38/train_and_evaluate/checkpoints/model.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=htminioadmin%2F20260419%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260419T103117Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=4f0433eeb53ff8cd4abd2c52ca21655581d1b63f3e44a10d21d0989113402385
+  ray:
+    address: ray://192.168.99.242:10001
+    dependency_strategy: cluster_preinstalled
+    include_default_service_pip: false
+    auto_required_pip: false
+  evaluation:
+    num_episodes: 64
+    output_dir: ./outputs/benchmark_20260419T095638Z_baseline_eval_after_metric_fix
+  logging:
+    tensorboard_export:
+      enabled: false
+      include_training_history: false
+      include_evaluation_results: true
+      include_text_logs: true

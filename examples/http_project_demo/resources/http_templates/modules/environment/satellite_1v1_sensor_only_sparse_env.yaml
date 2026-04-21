@@ -1,0 +1,31 @@
+name: env_http_project_demo_satellite_sensor_only_sparse
+slot: environment
+replaceable: true
+title: 卫星 Sensor-Only 稀疏观测环境模板
+description: 适合 LSTM 和稀疏奖励实验的 sensor-only 卫星环境模板。
+tags: [project, environment, satellite, sensor_only]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  simulation_ref: satellite_1v1_sensor_only_sparse_simulation
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.envs.ob_gym_multi_satellite]
+    class:
+      type: string
+      enum: [MultiAgentOrbitalSatelliteGraphEnv]
+    training_agent_key:
+      type: string
+    multi_agent_env:
+      type: boolean
+    use_compute_graph_proxy:
+      type: boolean
+    simulation_ref:
+      type: string

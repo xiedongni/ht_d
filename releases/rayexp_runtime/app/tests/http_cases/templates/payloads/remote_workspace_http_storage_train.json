@@ -1,0 +1,35 @@
+{
+  "template": "tiny_train_base.json",
+  "task": "train",
+  "environment": {
+    "module": "remote_pkg.remote_env",
+    "class": "RemoteTinyCounterEnv"
+  },
+  "runtime_extensions": {
+    "workspaces": [
+      {
+        "name": "custom_runtime_workspace",
+        "uri": "{{ file_server_base_url }}",
+        "remote_path": "{{ remote_workspace_remote_path }}",
+        "format": "http_directory",
+        "python_paths": [
+          "."
+        ],
+        "add_to_pythonpath": true,
+        "runtime_env": {
+          "working_dir": true,
+          "py_modules": false
+        }
+      }
+    ]
+  },
+  "storage": {
+    "enabled": true,
+    "backend": "http_file_server",
+    "root_dir": "{{ remote_workspace_storage_root }}",
+    "local_cache_dir": "{{ tmp_dir }}/remote_workspace_http_storage_local_cache",
+    "file_server": {
+      "base_url": "{{ file_server_base_url }}"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "training": {
+    "total_timesteps": 131072,
+    "learning_rate": 0.00007,
+    "ent_coef": 0.001,
+    "entropy_coeff_schedule": [
+      [0, 0.001],
+      [32768, 0.0003],
+      [131072, 0.0]
+    ],
+    "best_checkpoint_eval_interval": 2,
+    "best_checkpoint_num_episodes": 8,
+    "rllib": {
+      "train_batch_size": 16384,
+      "minibatch_size": 1024,
+      "rollout_fragment_length": 64
+    }
+  },
+  "environment": {
+    "capture_bonus": 120.0,
+    "timeout_penalty": 120.0,
+    "step_penalty": 0.03,
+    "reward_scale": 0.025,
+    "capture_requires_visibility": false,
+    "capture_relative_speed_threshold": 20.0,
+    "random_blue_distance_range": [1700.0, 2100.0],
+    "random_blue_speed_range": [0.0, 0.012],
+    "random_pair_distance_range": [1750.0, 2000.0]
+  }
+}

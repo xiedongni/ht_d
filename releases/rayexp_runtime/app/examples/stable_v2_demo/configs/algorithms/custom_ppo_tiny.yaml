@@ -1,0 +1,24 @@
+name: custom_ppo_tiny
+export_name: custom_ppo_tiny
+
+training:
+  module: demo_ext.custom_ppo
+  name: DemoCustomPPO
+  total_timesteps: 256
+  checkpoint_dir: ./outputs/checkpoints
+  tensorboard_log: false
+  n_eval_episodes: 8
+  deterministic_eval: true
+  seed: 7
+  n_steps: 32
+  batch_size: 32
+  n_epochs: 4
+  learning_rate: 0.003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  vf_coef: 0.5
+  ent_coef: 0.01
+  max_grad_norm: 0.5
+  hidden_sizes: [32, 32]
+

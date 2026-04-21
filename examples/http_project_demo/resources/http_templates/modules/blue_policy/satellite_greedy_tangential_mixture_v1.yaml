@@ -1,0 +1,40 @@
+name: blue_policy_satellite_greedy_tangential_mixture_v1
+slot: blue_policy
+replaceable: true
+title: 卫星混合机动蓝方策略模板
+description: 贪心追逃与切向逃逸加权混合的蓝方策略模板。
+tags: [project, blue_policy, satellite, mixture]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteWeightedMixturePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    components:
+      - policy: greedy
+        weight: 0.7
+      - policy: tangential
+        weight: 0.3
+        reference_axis: z
+        radial_mix: 0.1
+schema:
+  type: object
+  fields:
+    selector:
+      type: object
+      additional_properties: true
+    module:
+      type: string
+      enum: [demo_ext.blue_policies]
+    class:
+      type: string
+      enum: [SatelliteWeightedMixturePolicy]
+    inference_only:
+      type: boolean
+    params:
+      type: object
+      additional_properties: true

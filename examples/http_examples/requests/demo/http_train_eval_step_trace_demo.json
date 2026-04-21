@@ -1,0 +1,99 @@
+{
+  "task": "train_and_evaluate",
+  "ray": {
+    "address": null,
+    "remote": {
+      "num_cpus_per_task": 1,
+      "num_gpus_per_task": 0
+    }
+  },
+  "runtime_extensions": {
+    "workspaces": [
+      {
+        "path": "./examples/stable_v2_demo"
+      }
+    ]
+  },
+  "training": {
+    "module": "src.impl.rllib_rl",
+    "name": "RLlibRL",
+    "algorithm": "PPO",
+    "framework": "torch",
+    "total_timesteps": 32,
+    "n_envs": 1,
+    "n_steps": 8,
+    "batch_size": 16,
+    "n_epochs": 1,
+    "n_eval_episodes": 1,
+    "checkpoint_dir": "./outputs/checkpoints",
+    "tensorboard_log": true,
+    "rllib": {
+      "disable_env_checking": true,
+      "num_env_runners": 1,
+      "num_envs_per_env_runner": 1,
+      "num_cpus_per_env_runner": 1,
+      "num_gpus_per_env_runner": 0,
+      "num_learners": 0,
+      "num_gpus_per_learner": 0,
+      "train_batch_size": 16,
+      "minibatch_size": 16,
+      "rollout_fragment_length": 8
+    }
+  },
+  "storage": {
+    "enabled": true,
+    "backend": "filesystem",
+    "root_dir": "./examples/stable_v2_demo/artifacts/exported"
+  },
+  "environment": {
+    "module": "demo_ext.demo_env",
+    "class": "DemoCounterEnv",
+    "simulation": {
+      "module": "demo_ext.demo_env",
+      "class": "DemoCounterEnv",
+      "backend": "demo_counter",
+      "multi_agent_env": false,
+      "max_episode_steps": 4,
+      "reward_bonus": 0.25
+    },
+    "task": {
+      "type": "single_agent_counter",
+      "objective": "maximize_reward",
+      "observation": {
+        "mode": "biased_counter"
+      },
+      "reward": {
+        "dense_scale": 1.0
+      },
+      "success": {
+        "min_reward": 0.25
+      }
+    },
+    "backend": "demo_counter",
+    "multi_agent_env": false,
+    "max_episode_steps": 4,
+    "reward_bonus": 0.25,
+    "training_agent_key": "red_0",
+    "red_satellite": {
+      "body_quaternion": [1.0, 0.0, 0.0, 0.0]
+    },
+    "satellite_configs": {}
+  },
+  "evaluation": {
+    "num_episodes": 1,
+    "output_dir": "./examples/stable_v2_demo/outputs/evaluation",
+    "step_trace": {
+      "enabled": true,
+      "include_info": true,
+      "hooks": [
+        {
+          "name": "quat_to_axes",
+          "executor": {
+            "module": "src.hooks.step_trace_hooks",
+            "name": "quaternion_body_axes_hook"
+          }
+        }
+      ]
+    }
+  }
+}

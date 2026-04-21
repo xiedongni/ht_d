@@ -1,0 +1,117 @@
+{
+  "policy": "随机脉冲策略",
+  "policy_id": "satellite_random_impulse_v1",
+  "episode": 27,
+  "sample_role": "success_near_median_length",
+  "same_initial_condition_group": "ref_policy=切向逃逸策略;episode=27",
+  "series": [
+    {
+      "step": 1,
+      "sim_time": 10.0,
+      "action_mag": 0.29292118549346924,
+      "action_theta": -0.16224277019500732,
+      "action_phi": 3.0305566787719727,
+      "blue_fuel_remaining": 1.8376623376623376,
+      "red_fuel_remaining": 3.7070788145065308,
+      "rel_speed": 0.40655141683344126,
+      "visibility": true,
+      "done": false
+    },
+    {
+      "step": 2,
+      "sim_time": 20.0,
+      "action_mag": 0.4444616436958313,
+      "action_theta": -0.770264744758606,
+      "action_phi": 2.2904937267303467,
+      "blue_fuel_remaining": 1.675312459356325,
+      "red_fuel_remaining": 3.2626171708106995,
+      "rel_speed": 0.8050981952078404,
+      "visibility": true,
+      "done": false
+    },
+    {
+      "step": 3,
+      "sim_time": 30.0,
+      "action_mag": 0.44263577461242676,
+      "action_theta": -0.7495909929275513,
+      "action_phi": 2.1996610164642334,
+      "blue_fuel_remaining": 1.5129503632433114,
+      "red_fuel_remaining": 2.8199813961982727,
+      "rel_speed": 1.0597952177429777,
+      "visibility": true,
+      "done": false
+    },
+    {
+      "step": 4,
+      "sim_time": 40.0,
+      "action_mag": 0.4351254403591156,
+      "action_theta": -0.6885656714439392,
+      "action_phi": 2.131988286972046,
+      "blue_fuel_remaining": 1.3505760474842314,
+      "red_fuel_remaining": 2.384855955839157,
+      "rel_speed": 1.3796466923443913,
+      "visibility": true,
+      "done": false
+    },
+    {
+      "step": 5,
+      "sim_time": 50.0,
+      "action_mag": 0.43163377046585083,
+      "action_theta": -0.6400915384292603,
+      "action_phi": 2.081662654876709,
+      "blue_fuel_remaining": 1.188189510239604,
+      "red_fuel_remaining": 1.9532221853733063,
+      "rel_speed": 1.6881515543260677,
+      "visibility": true,
+      "done": false
+    },
+    {
+      "step": 6,
+      "sim_time": 60.0,
+      "action_mag": 0.4308593273162842,
+      "action_theta": -0.606666088104248,
+      "action_phi": 2.0464093685150146,
+      "blue_fuel_remaining": 1.0257907496695329,
+      "red_fuel_remaining": 1.522362858057022,
+      "rel_speed": 2.1746556050411954,
+      "visibility": true,
+      "done": false
+    },
+    {
+      "step": 7,
+      "sim_time": 70.0,
+      "action_mag": 0.43062931299209595,
+      "action_theta": -0.5191755294799805,
+      "action_phi": 1.8614104986190796,
+      "blue_fuel_remaining": 0.8633797639337062,
+      "red_fuel_remaining": 1.0917335450649261,
+      "rel_speed": 2.569097609496773,
+      "visibility": true,
+      "done": false
+    },
+    {
+      "step": 8,
+      "sim_time": 80.0,
+      "action_mag": 0.43798986077308655,
+      "action_theta": -0.46856391429901123,
+      "action_phi": 1.7946254014968872,
+      "blue_fuel_remaining": 0.7009565511913964,
+      "red_fuel_remaining": 0.6537436842918396,
+      "rel_speed": 3.07866972695796,
+      "visibility": true,
+      "done": true
+    }
+  ],
+  "series_fields": [
+    "step",
+    "sim_time",
+    "action_mag",
+    "action_theta",
+    "action_phi",
+    "blue_fuel_remaining",
+    "red_fuel_remaining",
+    "rel_speed",
+    "visibility",
+    "done"
+  ]
+}

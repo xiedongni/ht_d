@@ -1,0 +1,31 @@
+name: env_http_project_demo_satellite_remote_capture_easy
+slot: environment
+replaceable: true
+title: 卫星固定初始捕获评估环境模板
+description: 用于固定初始状态下快速验证捕获行为的卫星评估环境模板。
+tags: [project, environment, satellite, evaluate]
+tasks: [evaluate, train_and_evaluate, run]
+config_fragment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  simulation_ref: satellite_1v1_remote_capture_easy_simulation
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.envs.ob_gym_multi_satellite]
+    class:
+      type: string
+      enum: [MultiAgentOrbitalSatelliteGraphEnv]
+    training_agent_key:
+      type: string
+    multi_agent_env:
+      type: boolean
+    use_compute_graph_proxy:
+      type: boolean
+    simulation_ref:
+      type: string

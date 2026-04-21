@@ -1,0 +1,584 @@
+{
+  "base_config": "others/train_satellite_1v1_random_cpu_parallel_64_progress_best.json",
+  "n_trials": 4,
+  "total_timesteps": 32768,
+  "eval_episodes": 12,
+  "best_trial": {
+    "number": 1,
+    "value": 0.36683333333333334,
+    "params": {
+      "capture_requires_visibility": false,
+      "learning_rate": 7.314791453839064e-05,
+      "ent_coef": 0.00018559980846490597,
+      "mid_ent_coef": 2.2337537071469844e-05,
+      "reward_scale": 0.02216968971838151,
+      "capture_bonus": 92.4756431632238,
+      "timeout_penalty": 25.916701118526944,
+      "step_penalty": 0.014561457009902096,
+      "red_guidance_reward_weight": 1.223705789444759,
+      "capture_relative_speed_threshold": 7.9529140491285855
+    },
+    "result": {
+      "trial": 1,
+      "ok": true,
+      "elapsed_s": 40.397,
+      "value": 0.4166666666666667,
+      "mean_length": 49.833333333333336,
+      "params": {
+        "capture_requires_visibility": false,
+        "learning_rate": 7.314791453839064e-05,
+        "ent_coef": 0.00018559980846490597,
+        "mid_ent_coef": 2.2337537071469844e-05,
+        "reward_scale": 0.02216968971838151,
+        "capture_bonus": 92.4756431632238,
+        "timeout_penalty": 25.916701118526944,
+        "step_penalty": 0.014561457009902096,
+        "red_guidance_reward_weight": 1.223705789444759,
+        "capture_relative_speed_threshold": 7.9529140491285855
+      },
+      "override": {
+        "training": {
+          "total_timesteps": 32768,
+          "learning_rate": 7.314791453839064e-05,
+          "ent_coef": 0.00018559980846490597,
+          "entropy_coeff_schedule": [
+            [
+              0,
+              0.00018559980846490597
+            ],
+            [
+              16384,
+              2.2337537071469844e-05
+            ],
+            [
+              32768,
+              0.0
+            ]
+          ],
+          "n_eval_episodes": 12,
+          "best_checkpoint_metric": "win_rate",
+          "best_checkpoint_mode": "max",
+          "best_checkpoint_eval_interval": 1,
+          "best_checkpoint_num_episodes": 12,
+          "restore_best_checkpoint_after_training": true,
+          "checkpoint_dir": "tmp/optuna_satellite_search_trials/trial_001/checkpoints",
+          "log_dir": "tmp/optuna_satellite_search_trials/trial_001/logs",
+          "tensorboard_log": "tmp/optuna_satellite_search_trials/trial_001/tensorboard"
+        },
+        "evaluation": {
+          "num_episodes": 12,
+          "output_dir": "tmp/optuna_satellite_search_trials/trial_001/evaluation"
+        },
+        "environment": {
+          "reward_scale": 0.02216968971838151,
+          "capture_bonus": 92.4756431632238,
+          "timeout_penalty": 25.916701118526944,
+          "step_penalty": 0.014561457009902096,
+          "red_guidance_reward_weight": 1.223705789444759,
+          "capture_requires_visibility": false,
+          "capture_relative_speed_threshold": 7.9529140491285855
+        }
+      },
+      "evaluation": {
+        "mean_reward": -20.497052480641496,
+        "std_reward": 106.93399479371969,
+        "mean_length": 49.833333333333336,
+        "std_length": 26.93459155476879,
+        "episode_rewards": [
+          109.29065325373266,
+          111.04021457999018,
+          -88.0992159017062,
+          -71.45471997124936,
+          -52.10659332969988,
+          -129.87478462846346,
+          93.44019303692167,
+          101.2728305118774,
+          -113.65704587331274,
+          93.68185841422542,
+          -148.18111389083623,
+          -151.31690596917744
+        ],
+        "episode_lengths": [
+          25,
+          32,
+          72,
+          72,
+          72,
+          72,
+          8,
+          21,
+          72,
+          8,
+          72,
+          72
+        ],
+        "success_rate": 0.4166666666666667,
+        "win_rate": 0.4166666666666667,
+        "episode_successes": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "ok": true,
+      "elapsed_s": 54.386,
+      "value": 0.4166666666666667,
+      "mean_length": 52.0,
+      "params": {
+        "capture_requires_visibility": true,
+        "learning_rate": 0.00018559745019538265,
+        "ent_coef": 0.0007661100707771367,
+        "mid_ent_coef": 1.981150700813797e-05,
+        "reward_scale": 0.016239780813448106,
+        "capture_bonus": 45.80836121681995,
+        "timeout_penalty": 51.97056874649611,
+        "step_penalty": 0.03005575058716044,
+        "red_guidance_reward_weight": 1.416145155592091,
+        "capture_relative_speed_threshold": 6.288182920141234
+      },
+      "override": {
+        "training": {
+          "total_timesteps": 32768,
+          "learning_rate": 0.00018559745019538265,
+          "ent_coef": 0.0007661100707771367,
+          "entropy_coeff_schedule": [
+            [
+              0,
+              0.0007661100707771367
+            ],
+            [
+              16384,
+              1.981150700813797e-05
+            ],
+            [
+              32768,
+              0.0
+            ]
+          ],
+          "n_eval_episodes": 12,
+          "best_checkpoint_metric": "win_rate",
+          "best_checkpoint_mode": "max",
+          "best_checkpoint_eval_interval": 1,
+          "best_checkpoint_num_episodes": 12,
+          "restore_best_checkpoint_after_training": true,
+          "checkpoint_dir": "tmp/optuna_satellite_search_trials/trial_000/checkpoints",
+          "log_dir": "tmp/optuna_satellite_search_trials/trial_000/logs",
+          "tensorboard_log": "tmp/optuna_satellite_search_trials/trial_000/tensorboard"
+        },
+        "evaluation": {
+          "num_episodes": 12,
+          "output_dir": "tmp/optuna_satellite_search_trials/trial_000/evaluation"
+        },
+        "environment": {
+          "reward_scale": 0.016239780813448106,
+          "capture_bonus": 45.80836121681995,
+          "timeout_penalty": 51.97056874649611,
+          "step_penalty": 0.03005575058716044,
+          "red_guidance_reward_weight": 1.416145155592091,
+          "capture_requires_visibility": true,
+          "capture_relative_speed_threshold": 6.288182920141234
+        }
+      },
+      "evaluation": {
+        "mean_reward": -45.240869495971054,
+        "std_reward": 93.01907006628174,
+        "mean_length": 52.0,
+        "std_length": 24.13503677229434,
+        "episode_rewards": [
+          -157.8522843123747,
+          -109.16854548866934,
+          -131.25090795632894,
+          72.97044528813481,
+          66.35640993956581,
+          54.58791656531079,
+          -111.50703280266009,
+          65.98320936193606,
+          -95.93000465223524,
+          -110.58509754571674,
+          -142.3984278400937,
+          55.903885491478746
+        ],
+        "episode_lengths": [
+          72,
+          72,
+          72,
+          34,
+          28,
+          16,
+          72,
+          27,
+          72,
+          72,
+          72,
+          15
+        ],
+        "success_rate": 0.4166666666666667,
+        "win_rate": 0.4166666666666667,
+        "episode_successes": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "ok": true,
+      "elapsed_s": 40.397,
+      "value": 0.4166666666666667,
+      "mean_length": 49.833333333333336,
+      "params": {
+        "capture_requires_visibility": false,
+        "learning_rate": 7.314791453839064e-05,
+        "ent_coef": 0.00018559980846490597,
+        "mid_ent_coef": 2.2337537071469844e-05,
+        "reward_scale": 0.02216968971838151,
+        "capture_bonus": 92.4756431632238,
+        "timeout_penalty": 25.916701118526944,
+        "step_penalty": 0.014561457009902096,
+        "red_guidance_reward_weight": 1.223705789444759,
+        "capture_relative_speed_threshold": 7.9529140491285855
+      },
+      "override": {
+        "training": {
+          "total_timesteps": 32768,
+          "learning_rate": 7.314791453839064e-05,
+          "ent_coef": 0.00018559980846490597,
+          "entropy_coeff_schedule": [
+            [
+              0,
+              0.00018559980846490597
+            ],
+            [
+              16384,
+              2.2337537071469844e-05
+            ],
+            [
+              32768,
+              0.0
+            ]
+          ],
+          "n_eval_episodes": 12,
+          "best_checkpoint_metric": "win_rate",
+          "best_checkpoint_mode": "max",
+          "best_checkpoint_eval_interval": 1,
+          "best_checkpoint_num_episodes": 12,
+          "restore_best_checkpoint_after_training": true,
+          "checkpoint_dir": "tmp/optuna_satellite_search_trials/trial_001/checkpoints",
+          "log_dir": "tmp/optuna_satellite_search_trials/trial_001/logs",
+          "tensorboard_log": "tmp/optuna_satellite_search_trials/trial_001/tensorboard"
+        },
+        "evaluation": {
+          "num_episodes": 12,
+          "output_dir": "tmp/optuna_satellite_search_trials/trial_001/evaluation"
+        },
+        "environment": {
+          "reward_scale": 0.02216968971838151,
+          "capture_bonus": 92.4756431632238,
+          "timeout_penalty": 25.916701118526944,
+          "step_penalty": 0.014561457009902096,
+          "red_guidance_reward_weight": 1.223705789444759,
+          "capture_requires_visibility": false,
+          "capture_relative_speed_threshold": 7.9529140491285855
+        }
+      },
+      "evaluation": {
+        "mean_reward": -20.497052480641496,
+        "std_reward": 106.93399479371969,
+        "mean_length": 49.833333333333336,
+        "std_length": 26.93459155476879,
+        "episode_rewards": [
+          109.29065325373266,
+          111.04021457999018,
+          -88.0992159017062,
+          -71.45471997124936,
+          -52.10659332969988,
+          -129.87478462846346,
+          93.44019303692167,
+          101.2728305118774,
+          -113.65704587331274,
+          93.68185841422542,
+          -148.18111389083623,
+          -151.31690596917744
+        ],
+        "episode_lengths": [
+          25,
+          32,
+          72,
+          72,
+          72,
+          72,
+          8,
+          21,
+          72,
+          8,
+          72,
+          72
+        ],
+        "success_rate": 0.4166666666666667,
+        "win_rate": 0.4166666666666667,
+        "episode_successes": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "ok": true,
+      "elapsed_s": 42.706,
+      "value": 0.08333333333333333,
+      "mean_length": 67.33333333333333,
+      "params": {
+        "capture_requires_visibility": true,
+        "learning_rate": 0.00011320391141177729,
+        "ent_coef": 0.0014447746112718689,
+        "mid_ent_coef": 2.398817317843573e-05,
+        "reward_scale": 0.030569377536544463,
+        "capture_bonus": 99.24145688620425,
+        "timeout_penalty": 2.7870247631998635,
+        "step_penalty": 0.03037724259507192,
+        "red_guidance_reward_weight": 0.34104824737458306,
+        "capture_relative_speed_threshold": 6.910722301793913
+      },
+      "override": {
+        "training": {
+          "total_timesteps": 32768,
+          "learning_rate": 0.00011320391141177729,
+          "ent_coef": 0.0014447746112718689,
+          "entropy_coeff_schedule": [
+            [
+              0,
+              0.0014447746112718689
+            ],
+            [
+              16384,
+              2.398817317843573e-05
+            ],
+            [
+              32768,
+              0.0
+            ]
+          ],
+          "n_eval_episodes": 12,
+          "best_checkpoint_metric": "win_rate",
+          "best_checkpoint_mode": "max",
+          "best_checkpoint_eval_interval": 1,
+          "best_checkpoint_num_episodes": 12,
+          "restore_best_checkpoint_after_training": true,
+          "checkpoint_dir": "tmp/optuna_satellite_search_trials/trial_002/checkpoints",
+          "log_dir": "tmp/optuna_satellite_search_trials/trial_002/logs",
+          "tensorboard_log": "tmp/optuna_satellite_search_trials/trial_002/tensorboard"
+        },
+        "evaluation": {
+          "num_episodes": 12,
+          "output_dir": "tmp/optuna_satellite_search_trials/trial_002/evaluation"
+        },
+        "environment": {
+          "reward_scale": 0.030569377536544463,
+          "capture_bonus": 99.24145688620425,
+          "timeout_penalty": 2.7870247631998635,
+          "step_penalty": 0.03037724259507192,
+          "red_guidance_reward_weight": 0.34104824737458306,
+          "capture_requires_visibility": true,
+          "capture_relative_speed_threshold": 6.910722301793913
+        }
+      },
+      "evaluation": {
+        "mean_reward": -40.990555343350636,
+        "std_reward": 52.95803060239577,
+        "mean_length": 67.33333333333333,
+        "std_length": 15.477582354991865,
+        "episode_rewards": [
+          -22.39406174177638,
+          -75.63120475627025,
+          -25.784805456568634,
+          -34.37338424707028,
+          -100.93130247262035,
+          102.53734486419056,
+          -12.777846534823107,
+          -45.79315285643004,
+          -44.526269362674135,
+          -60.76762205307225,
+          -120.47981807181392,
+          -50.96454143127888
+        ],
+        "episode_lengths": [
+          72,
+          72,
+          72,
+          72,
+          72,
+          16,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72
+        ],
+        "success_rate": 0.08333333333333333,
+        "win_rate": 0.08333333333333333,
+        "episode_successes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "ok": true,
+      "elapsed_s": 42.897,
+      "value": 0.16666666666666666,
+      "mean_length": 67.75,
+      "params": {
+        "capture_requires_visibility": true,
+        "learning_rate": 0.00021282635719883225,
+        "ent_coef": 0.00028180680291847244,
+        "mid_ent_coef": 1.53418885023867e-05,
+        "reward_scale": 0.03736932106048628,
+        "capture_bonus": 84.01524937396013,
+        "timeout_penalty": 7.3222940906867295,
+        "step_penalty": 0.02475884550556351,
+        "red_guidance_reward_weight": 0.06877704223043679,
+        "capture_relative_speed_threshold": 18.73048562910295
+      },
+      "override": {
+        "training": {
+          "total_timesteps": 32768,
+          "learning_rate": 0.00021282635719883225,
+          "ent_coef": 0.00028180680291847244,
+          "entropy_coeff_schedule": [
+            [
+              0,
+              0.00028180680291847244
+            ],
+            [
+              16384,
+              1.53418885023867e-05
+            ],
+            [
+              32768,
+              0.0
+            ]
+          ],
+          "n_eval_episodes": 12,
+          "best_checkpoint_metric": "win_rate",
+          "best_checkpoint_mode": "max",
+          "best_checkpoint_eval_interval": 1,
+          "best_checkpoint_num_episodes": 12,
+          "restore_best_checkpoint_after_training": true,
+          "checkpoint_dir": "tmp/optuna_satellite_search_trials/trial_003/checkpoints",
+          "log_dir": "tmp/optuna_satellite_search_trials/trial_003/logs",
+          "tensorboard_log": "tmp/optuna_satellite_search_trials/trial_003/tensorboard"
+        },
+        "evaluation": {
+          "num_episodes": 12,
+          "output_dir": "tmp/optuna_satellite_search_trials/trial_003/evaluation"
+        },
+        "environment": {
+          "reward_scale": 0.03736932106048628,
+          "capture_bonus": 84.01524937396013,
+          "timeout_penalty": 7.3222940906867295,
+          "step_penalty": 0.02475884550556351,
+          "red_guidance_reward_weight": 0.06877704223043679,
+          "capture_requires_visibility": true,
+          "capture_relative_speed_threshold": 18.73048562910295
+        }
+      },
+      "evaluation": {
+        "mean_reward": -51.758994246161876,
+        "std_reward": 73.46820309679694,
+        "mean_length": 67.75,
+        "std_length": 10.117023607102372,
+        "episode_rewards": [
+          -100.24054682745992,
+          -116.10880285002028,
+          -51.18240081450155,
+          -41.55714336016142,
+          -84.06855360241799,
+          -75.82159471038013,
+          94.65038047795386,
+          -116.8139673700897,
+          102.81050715409816,
+          -37.160969827583344,
+          -62.17994126816109,
+          -133.43489795521904
+        ],
+        "episode_lengths": [
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          38,
+          72,
+          55,
+          72,
+          72,
+          72
+        ],
+        "success_rate": 0.16666666666666666,
+        "win_rate": 0.16666666666666666,
+        "episode_successes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  ]
+}

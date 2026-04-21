@@ -1,0 +1,3 @@
+module: "src.config_processors"
+name: "merge_template_processor"
+template_path: "configs/templates/environment/reward_scale_wrapper.yaml"

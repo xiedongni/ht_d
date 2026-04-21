@@ -1,0 +1,14 @@
+name: satellite_velocity_aware_escape_v1
+export_name: satellite_velocity_aware_escape_v1
+
+blue_policy:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  class: SatelliteVelocityAwareEscapePolicy
+  inference_only: true
+  params:
+    action_gain: 1.0
+    position_weight: 0.7
+    velocity_weight: 0.3

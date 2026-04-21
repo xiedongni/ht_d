@@ -1,0 +1,58 @@
+{
+  "roots": [
+    "s3://ht-artifacts/tutorial/http_quick_minio_train_eval/jobs"
+  ],
+  "storage": {
+    "backend": "minio",
+    "s3": {
+      "endpoint_url": "http://192.168.99.242:9000",
+      "access_key_id": "htminioadmin",
+      "secret_access_key": "0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3",
+      "region_name": "us-east-1",
+      "addressing_style": "path",
+      "verify_ssl": false
+    }
+  },
+  "query": {
+    "from": "evaluation_records",
+    "select": [
+      "job_id",
+      {
+        "expr": "task"
+      },
+      {
+        "expr": "metrics.win_rate",
+        "alias": "win_rate"
+      },
+      {
+        "expr": "metrics.success_rate",
+        "alias": "success_rate"
+      },
+      {
+        "expr": "metrics.mean_episode_length",
+        "alias": "mean_episode_length"
+      }
+    ],
+    "where": [
+      {
+        "expr": "task",
+        "op": "=",
+        "value": "evaluate"
+      },
+      {
+        "expr": "metrics.win_rate",
+        "op": ">=",
+        "value": 0.1
+      }
+    ],
+    "order_by": [
+      {
+        "expr": "win_rate",
+        "direction": "desc"
+      }
+    ]
+  },
+  "output": {
+    "path": "/tmp/http_evaluation_summary.csv"
+  }
+}

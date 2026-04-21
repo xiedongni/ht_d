@@ -1,0 +1,31 @@
+name: env_tiny_counter
+slot: environment
+replaceable: true
+title: TinyCounter 测试环境模板
+description: 适合接口调试和 smoke 测试的最小单智能体环境模块模板。
+tags: [module, environment, smoke]
+tasks: [train, evaluate, run, train_and_evaluate]
+config_fragment:
+  module: src.testing.dummy_env
+  class: TinyCounterEnv
+  max_episode_steps: 4
+  multi_agent_env: false
+schema:
+  type: object
+  fields:
+    module:
+      type: string
+      enum: [src.testing.dummy_env]
+    class:
+      type: string
+      enum: [TinyCounterEnv]
+    max_episode_steps:
+      type: integer
+      range:
+        kind: interval
+        minimum: 1
+        maximum: null
+        minimum_inclusive: true
+        maximum_inclusive: false
+    multi_agent_env:
+      type: boolean

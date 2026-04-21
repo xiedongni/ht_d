@@ -1,0 +1,19 @@
+name: benchmark_20260419T133100Z_round2_train_artifact2000
+
+experiment:
+  task: train
+  environment: demo_counter_env
+  task_definition: demo_reward_task
+  algorithm: benchmark_20260419T133100Z_round2_artifact2000_alg
+  storage: minio_remote_242
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process
+  ray:
+    address: ray://192.168.99.242:10001
+    dependency_strategy: cluster_preinstalled
+    include_default_service_pip: false
+    auto_required_pip: false

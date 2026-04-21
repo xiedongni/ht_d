@@ -1,0 +1,7 @@
+policy,kmeans_B,gmm_B,agglomerative_B,spectral_B,B_fused_score_0_100
+satellite_distance_switch_v1,89.12,95.08,89.28,85.56,90.23
+satellite_greedy_impulse_v1,84.83,92.98,85.07,81.04,86.57
+satellite_greedy_tangential_mixture_v1,87.9,95.08,87.9,84.54,89.38
+satellite_random_impulse_v1,91.62,97.47,91.73,87.38,92.55
+satellite_tangential_escape_v1,92.98,97.75,93.1,88.95,93.63
+satellite_velocity_aware_escape_v1,80.66,90.17,80.66,69.87,81.35

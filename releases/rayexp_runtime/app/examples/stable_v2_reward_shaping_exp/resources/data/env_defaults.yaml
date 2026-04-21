@@ -1,0 +1,7 @@
+name: stable-v2-demo
+max_episode_steps: 4
+reward_scale: 1.0
+reward_bonus: 0.25
+obs_bias: 0.5
+action_bias: 0.25
+

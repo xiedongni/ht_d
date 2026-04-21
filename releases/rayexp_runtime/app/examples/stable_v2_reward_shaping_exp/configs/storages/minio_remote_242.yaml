@@ -1,0 +1,17 @@
+name: minio_remote_242
+export_name: minio_remote_242
+
+storage:
+  enabled: true
+  backend: minio
+  bucket: ht-artifacts
+  root_dir: demo/stable_v2_remote
+  local_cache_dir: ./artifacts/cache/minio_remote_242
+  s3:
+    endpoint_url: http://192.168.99.242:9000
+    access_key_id: htminioadmin
+    secret_access_key: 0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3
+    region_name: us-east-1
+    addressing_style: path
+    presign_expiration_s: 604800
+    verify_ssl: false

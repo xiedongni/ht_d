@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TEST_ENV="${RAYEXP_TEST_ENV:-marl_ray_310}"
+
+cd "${ROOT_DIR}"
+if command -v conda >/dev/null 2>&1 && conda run --no-capture-output -n "${TEST_ENV}" python -c "import sys" >/dev/null 2>&1; then
+  exec conda run --no-capture-output -n "${TEST_ENV}" python -m src.testing.test_suite_runner "$@"
+fi
+exec python -m src.testing.test_suite_runner "$@"

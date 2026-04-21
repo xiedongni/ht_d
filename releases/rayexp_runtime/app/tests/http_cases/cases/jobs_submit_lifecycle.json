@@ -1,0 +1,133 @@
+{
+  "name": "jobs_submit_lifecycle",
+  "steps": [
+    {
+      "action": "request",
+      "request": {
+        "method": "POST",
+        "path": "/jobs/submit",
+        "json": {
+          "template": "../templates/payloads/tiny_train_base.json",
+          "training": {
+            "checkpoint_dir": "{{ tmp_dir }}/jobs_submit/checkpoints"
+          },
+          "evaluation": {
+            "output_dir": "{{ tmp_dir }}/jobs_submit/evaluation"
+          }
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "success": true,
+          "data.task": "train"
+        }
+      },
+      "capture": {
+        "job_id": "data.job_id"
+      }
+    },
+    {
+      "action": "poll",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "until": {
+        "path": "data.status",
+        "in": [
+          "succeeded"
+        ]
+      },
+      "timeout": 60.0,
+      "interval": 0.2,
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.job_id": "{{ job_id }}",
+          "data.status": "succeeded"
+        },
+        "exists": [
+          "data.result.checkpoint_path"
+        ]
+      },
+      "capture": {
+        "model_path": "data.result.checkpoint_path"
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}/result"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.jobId": "{{ job_id }}",
+          "data.status": "succeeded",
+          "data.result.train_success": true
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs"
+      },
+      "expect": {
+        "status_code": 200,
+        "text_contains": [
+          "{{ job_id }}"
+        ]
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}/logs",
+        "params": {
+          "tail": 50
+        }
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.job_id": "{{ job_id }}"
+        }
+      }
+    },
+    {
+      "action": "assert_path_exists",
+      "path": "{{ model_path }}"
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "DELETE",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "expect": {
+        "status_code": 200,
+        "json_equals": {
+          "data.deleted": true
+        }
+      }
+    },
+    {
+      "action": "request",
+      "request": {
+        "method": "GET",
+        "path": "/jobs/{{ job_id }}"
+      },
+      "expect": {
+        "status_code": 404,
+        "json_equals": {
+          "detail.type": "not_found"
+        }
+      }
+    }
+  ]
+}

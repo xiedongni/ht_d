@@ -1,0 +1,35 @@
+project:
+  name: http_project_demo
+  profile: http
+system:
+  execution:
+    mode: service
+    direct:
+      persistent_client: false
+    daemon:
+      enabled: false
+      auto_start: true
+      host: 0.0.0.0
+      port: 18084
+    service:
+      base_url: http://127.0.0.1:18083
+  python:
+    executable: null
+    conda_env: null
+  ray:
+    mode: local
+    address: ''
+  job_store:
+    enabled: true
+    backend: filesystem
+    root_dir: ./artifacts/job_store
+    index:
+      root_dir: ./artifacts/job_store/index
+      shard_count: 256
+      authoritative: true
+  artifact_storage:
+    enabled: true
+    backend: filesystem
+    root_dir: ./artifacts/persisted
+  artifact_policy:
+    mode: local_only

@@ -1,0 +1,22 @@
+{
+  "jobs": {
+    "a522b87e9eae409488f3456121d97402": {
+      "completed_iterations": 1,
+      "createdAt": "2026-04-10T13:39:16.919272+00:00",
+      "created_at": "2026-04-10T13:39:16.919272+00:00",
+      "finished_at": "2026-04-10T13:39:21.232021+00:00",
+      "jobId": "a522b87e9eae409488f3456121d97402",
+      "job_id": "a522b87e9eae409488f3456121d97402",
+      "logs_path": "/workspace/RayRL_2/HT-EXP/examples/http_project_demo/artifacts/job_store/jobs/a522b87e9eae409488f3456121d97402/logs.jsonl",
+      "message": "job completed",
+      "progress_percent": 100.0,
+      "snapshot_path": "/workspace/RayRL_2/HT-EXP/examples/http_project_demo/artifacts/job_store/jobs/a522b87e9eae409488f3456121d97402/snapshot.json",
+      "started_at": "2026-04-10T13:39:16.925248+00:00",
+      "status": "succeeded",
+      "task": "train",
+      "total_iterations": 1,
+      "updatedAt": "2026-04-10T13:39:21.232027+00:00",
+      "updated_at": "2026-04-10T13:39:21.232027+00:00"
+    }
+  }
+}

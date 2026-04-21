@@ -1,0 +1,85 @@
+project:
+  name: stable_v2_demo
+system:
+  execution:
+    mode: direct
+    service:
+      base_url: http://127.0.0.1:18083
+    direct:
+      persistent_client: false
+    daemon:
+      enabled: false
+      auto_start: false
+      host: 127.0.0.1
+      port: 18084
+  python:
+    executable: null
+    conda_env: marl_ray_310
+  ray:
+    mode: remote
+    address: ray://192.168.99.242:10001
+    jobs_api_py_executable: /opt/python31019/bin/python3.10
+    client_runtime_env:
+      enabled: true
+      storage:
+        backend: minio
+        bucket: ht-artifacts
+        root_dir: tutorial/rayexp_client_runtime_env
+        local_cache_dir: ./artifacts/cache/runtime_env_bundle
+        s3:
+          endpoint_url: http://192.168.99.242:9000
+          access_key_id: htminioadmin
+          secret_access_key: 0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3
+          region_name: us-east-1
+          addressing_style: path
+          presign_expiration_s: 604800
+          verify_ssl: false
+  job_store:
+    enabled: true
+    backend: minio
+    bucket: ht-artifacts
+    root_dir: tutorial/stable_v2_demo/job_store
+    local_cache_dir: ./artifacts/cache/job_store
+    s3:
+      endpoint_url: http://192.168.99.242:9000
+      access_key_id: htminioadmin
+      secret_access_key: 0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3
+      region_name: us-east-1
+      addressing_style: path
+      presign_expiration_s: 604800
+      verify_ssl: false
+    index:
+      root_dir: tutorial/stable_v2_demo/job_store/index
+      shard_count: 256
+      authoritative: true
+  artifact_storage:
+    enabled: true
+    backend: minio
+    bucket: ht-artifacts
+    root_dir: tutorial/stable_v2_demo/artifacts
+    local_cache_dir: ./artifacts/cache/artifact_storage
+    s3:
+      endpoint_url: http://192.168.99.242:9000
+      access_key_id: htminioadmin
+      secret_access_key: 0UQWhvEoAacrZFW6nZopZ3stuMoW2Yq3
+      region_name: us-east-1
+      addressing_style: path
+      presign_expiration_s: 604800
+      verify_ssl: false
+  artifact_policy:
+    mode: local_cache_and_remote_persist
+  runtime_guards:
+    parallelism:
+      enabled: true
+      mode: warn
+      max_estimated_inner_workers: 64
+      max_estimated_total_workers: 96
+    active_jobs:
+      enabled: false
+      mode: off
+      max_active_jobs: 64
+      max_running_jobs: 32
+      stale_after_seconds: 1800
+    progress_watchdog:
+      enabled: true
+      timeout_seconds: 1800

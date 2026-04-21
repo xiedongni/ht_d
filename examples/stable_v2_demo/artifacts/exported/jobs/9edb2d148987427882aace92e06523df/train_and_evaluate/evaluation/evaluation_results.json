@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "num_episodes": 1,
+  "mean_reward": 6.0,
+  "episode_rewards": [
+    6.0
+  ],
+  "mean_episode_length": 4.0,
+  "episode_lengths": [
+    4.0
+  ],
+  "success_rate": 0.0,
+  "win_rate": 0.0,
+  "metrics": {
+    "std_reward": 0.0,
+    "std_episode_length": 0.0
+  },
+  "raw": {
+    "mean_reward": 6.0,
+    "std_reward": 0.0,
+    "mean_length": 4.0,
+    "std_length": 0.0,
+    "episode_rewards": [
+      6.0
+    ],
+    "episode_lengths": [
+      4
+    ],
+    "success_rate": 0.0,
+    "win_rate": 0.0,
+    "episode_successes": [
+      false
+    ]
+  }
+}

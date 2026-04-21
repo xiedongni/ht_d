@@ -1,0 +1,14 @@
+name: demo_counter_env
+export_name: demo_counter_env
+
+environment:
+  module: demo_ext.demo_env
+  class: DemoCounterEnv
+  backend: demo_counter
+  multi_agent_env: false
+  training_agent_key: red_0
+  max_episode_steps: 4
+  reward_bonus: 0.25
+  red_satellite:
+    body_quaternion: [1.0, 0.0, 0.0, 0.0]
+  satellite_configs: {}

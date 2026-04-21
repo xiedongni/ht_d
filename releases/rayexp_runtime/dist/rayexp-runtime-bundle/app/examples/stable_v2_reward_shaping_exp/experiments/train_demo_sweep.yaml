@@ -1,0 +1,21 @@
+name: train_demo_sweep
+
+experiment:
+  task: train
+  environment: demo_counter_env
+  task_definition: demo_reward_task
+  algorithm: rllib_ppo_tiny
+  storage: local_default
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process
+  sweep:
+    training.total_timesteps:
+      kind: values
+      values: [2000, 4000]
+    training.lr:
+      kind: values
+      values: [0.0001, 0.0003]

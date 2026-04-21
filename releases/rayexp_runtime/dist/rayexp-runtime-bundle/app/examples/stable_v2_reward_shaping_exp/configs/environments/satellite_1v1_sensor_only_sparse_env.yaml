@@ -1,0 +1,11 @@
+name: satellite_1v1_sensor_only_sparse_env
+export_name: satellite_1v1_sensor_only_sparse_env
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+
+simulation_ref: satellite_1v1_sensor_only_sparse_simulation

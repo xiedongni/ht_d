@@ -1,0 +1,36 @@
+name: default_satellite_env
+export_name: default_satellite_env
+
+environment:
+  module: src.envs.ob_gym_multi_satellite
+  class: MultiAgentOrbitalSatelliteGraphEnv
+  training_agent_key: red_0
+  multi_agent_env: true
+  use_compute_graph_proxy: true
+  observation_mode: sensor_only
+  action_mode: thruster_control
+  initial_state_mode: random
+  random_seed: 20260411
+  random_red_distance_range: [0.0, 40.0]
+  random_blue_distance_range: [950.0, 1100.0]
+  random_red_speed_range: [0.0, 0.002]
+  random_blue_speed_range: [0.0, 0.005]
+  random_pair_distance_range: [950.0, 1100.0]
+  max_episode_steps: 24
+  R_cap: 900.0
+  capture_bonus: 1.0
+  capture_requires_visibility: false
+  capture_relative_speed_threshold: 8.0
+  timeout_penalty: 0.0
+  n: 0.0000001991 
+  have_sun: false
+  have_fuel_constraint: true
+  sun_visibility_angle: 0.1745329252
+  sun_phase: 1.57079632679
+  reference_orbit_radius: 6878.0
+  propagation_backend: ray_actors
+  propagation_workers: 4
+  
+  
+
+simulation_ref: default_satellite_simulation

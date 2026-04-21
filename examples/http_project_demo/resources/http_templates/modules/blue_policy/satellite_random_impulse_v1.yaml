@@ -1,0 +1,33 @@
+name: blue_policy_satellite_random_impulse_v1
+slot: blue_policy
+replaceable: true
+title: 卫星随机蓝方策略模板
+description: 随机冲量蓝方策略，适合做鲁棒性和基线对比。
+tags: [project, blue_policy, satellite]
+tasks: [train, evaluate, train_and_evaluate, run]
+config_fragment:
+  selector:
+    side: blue
+    mode: all
+  module: demo_ext.blue_policies
+  name: satellite_random_impulse_policy
+  inference_only: true
+  params:
+    action_gain: 1.0
+schema:
+  type: object
+  fields:
+    selector:
+      type: object
+      additional_properties: true
+    module:
+      type: string
+      enum: [demo_ext.blue_policies]
+    name:
+      type: string
+      enum: [satellite_random_impulse_policy]
+    inference_only:
+      type: boolean
+    params:
+      type: object
+      additional_properties: true

@@ -1,0 +1,9 @@
+stable_v2_remote/
+outputs/
+策略600/
+examples/stable_v2_demo/artifacts/
+examples/stable_v2_demo/outputs/
+src/hydra_ray_rl.egg-info/
+**/__pycache__/
+**/*.pyc
+**/.DS_Store

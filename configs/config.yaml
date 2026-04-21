@@ -1,0 +1,28 @@
+# Hydra + Ray RL Framework 主配置文件
+
+defaults:
+  - _self_
+  - ray: default
+  - components: default
+  # - environment: default
+  - environment: mul_env
+  # - training: default
+  - training: multi_agent
+  - compute_graph: default
+  - logging: default
+
+# 任务类型: train, evaluate, visualize
+task: "train"
+
+# 运行时覆盖配置
+# 可以通过命令行覆盖，例如: python src/entry.py task=evaluate
+
+# 通用设置
+hydra:
+  run:
+    dir: ./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: ./multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
+  job:
+    chdir: false

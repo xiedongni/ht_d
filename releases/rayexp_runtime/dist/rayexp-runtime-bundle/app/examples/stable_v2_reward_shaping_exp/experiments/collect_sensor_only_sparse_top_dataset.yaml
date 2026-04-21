@@ -1,0 +1,15 @@
+name: collect_sensor_only_sparse_top_dataset
+
+experiment:
+  task: train
+  environment: satellite_1v1_sensor_only_sparse_collect_dataset_env
+  task_definition: satellite_capture_eval_task
+  algorithm: reward_shaping_policy_trajectory_collector_top
+  storage: local_default
+  blue_policy: satellite_greedy_impulse_v1
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process

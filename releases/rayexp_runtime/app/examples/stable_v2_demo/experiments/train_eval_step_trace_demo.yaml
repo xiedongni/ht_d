@@ -1,0 +1,22 @@
+name: train_eval_step_trace_demo
+
+experiment:
+  task: train_and_evaluate
+  environment: demo_counter_env
+  task_definition: demo_reward_task
+  algorithm: rllib_ppo_tiny_tensorboard
+  storage: local_default
+  hooks:
+    - quaternion_body_axes_step_trace
+  logging:
+    tensorboard_export:
+      enabled: true
+      include_training_history: true
+      include_evaluation_results: true
+      include_text_logs: true
+  parallelism:
+    experiment_parallelism: 1
+    training_parallelism:
+      num_env_runners: 1
+    simulation_parallelism:
+      mode: local_process
